@@ -2,10 +2,10 @@ import { fieldTag } from './fields'
 import { updateWorld } from './world'
 import type { Entry } from './model'
 import { $, html, tier } from './helpers'
-import { type Occurrence, kindName, kst, DAY } from './time'
+import { type Occurrence, deadlineDay, kindName, kst, DAY } from './time'
 import { addMonths, dayName, daysInMonth, koreaDate, monthName, monthRange } from './month'
 import { homeLink, openAttrs } from './conference-row'
-import { dueChip, paperDeadline } from './paper-deadline'
+import { dueChip } from './paper-deadline'
 import { meetingText } from './meeting'
 
 let conferences: Entry[] = []
@@ -43,7 +43,7 @@ function listItem(o: Occurrence) {
     '">' +
     label(o) +
     '</span>' +
-    dueChip(o.r, Date.now(), o.estimated) +
+    dueChip(o.t, Date.now(), o.estimated, '', o.kind) +
     '</div><div class="agenda-item-title"><button ' +
     openAttrs(o.c, o.r, o.estimated) +
     '>' +
@@ -100,6 +100,7 @@ function paint() {
   $<HTMLButtonElement>('prev-month').disabled = month === available[0]
   $<HTMLButtonElement>('next-month').disabled = month === available.at(-1)
   $('month-total').textContent = '마감 ' + items.length + '건　한국 시간'
+  const now = Date.now()
   const mobile = window.matchMedia('(max-width: 639px)').matches
   const chipLimit = mobile ? 0 : window.innerWidth < 1100 ? 4 : 5
   const blanks = (n: number) => '<div class="calendar-blank" aria-hidden="true"></div>'.repeat(n)
@@ -112,7 +113,7 @@ function paint() {
         const chips = values
           .slice(0, chipLimit)
           .map((o) => {
-            const d = paperDeadline(o.r, Date.now()),
+            const d = deadlineDay(o.t, now),
               name = o.c.abbr + ' T' + o.c.tier
             return (
               '<span class="day-chip ' +
@@ -121,13 +122,11 @@ function paint() {
               '" data-band="' +
               d.band +
               '" title="' +
-              html(name + ' ' + label(o) + ' / 논문 마감 ' + d.text) +
+              html(name + ' ' + label(o) + ' / ' + d.text) +
               '"><b>' +
               html(o.c.abbr) +
               '</b><span>T' +
               o.c.tier +
-              ' ' +
-              d.text +
               '</span></span>'
             )
           })
@@ -155,7 +154,7 @@ function paint() {
           chips +
           (values.length
             ? '<span class="mobile-day-count"><i data-band="' +
-              paperDeadline(values[0].r, Date.now()).band +
+              deadlineDay(values.at(-1)!.t, now).band +
               '"></i>' +
               values.length +
               '건</span>'

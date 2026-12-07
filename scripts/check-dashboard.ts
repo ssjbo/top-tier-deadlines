@@ -2,21 +2,13 @@ import assert from 'node:assert/strict'
 import type { Page } from 'playwright'
 import type { Snapshot } from '../src/model'
 export async function checkDashboard(page: Page, data: Snapshot) {
-  const now = Date.now(),
-    day = 86400000
+  const now = await page.evaluate(() => Date.now())
   const counts: Record<string, number> = { all: data.conferences.length }
   counts.open = data.conferences.filter((c) =>
     c.rounds.some((r) => [r.abstract, r.paper].some((s) => s && Date.parse(s.utc) >= now)),
   ).length
-  for (const [key, n] of [
-    ['week', 7],
-    ['month', 30],
-  ] as const)
-    counts[key] = data.conferences.filter((c) =>
-      c.rounds.some(
-        (r) => r.paper && Date.parse(r.paper.utc) >= now && Date.parse(r.paper.utc) <= now + n * day,
-      ),
-    ).length
+  counts.week = await page.locator('#rows .conf-row[data-band="week"]').count()
+  counts.month = counts.week + (await page.locator('#rows .conf-row[data-band="month"]').count())
   for (const [scope, num] of Object.entries(counts)) {
     const tile = page.locator('button[data-scope="' + scope + '"]')
     assert.equal(Number(await tile.locator('strong').textContent()), num)

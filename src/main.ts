@@ -3,7 +3,17 @@ import { conferenceCard } from './conference-card'
 import { cardDates, downloadIcs, milestoneCalendar } from './card-dates'
 import type { Entry, Snapshot, Change } from './model'
 import { latestCollection, collectionDelay, type Collection } from './health'
-import { events, group, groupNames, kindName, kst, remaining, type Occurrence } from './time'
+import {
+  displayedOccurrence,
+  nextKoreaMidnight,
+  events,
+  group,
+  groupNames,
+  kindName,
+  kst,
+  remaining,
+  type Occurrence,
+} from './time'
 import { byHost, hostEditions } from './host-groups'
 import { updateAgenda } from './agenda'
 import { monthRange } from './month'
@@ -17,7 +27,8 @@ const params = new URLSearchParams(location.search)
 let snapshot: Snapshot | null = null,
   changes: Change[] = [],
   loading = false,
-  nextRender = 0
+  nextRender = 0,
+  nextDeadlineChange = 0
 let stars = new Set<string>()
 try {
   stars = new Set(JSON.parse(localStorage.getItem('starred-conferences') ?? '[]'))
@@ -97,13 +108,16 @@ function render() {
   controls()
   if (!snapshot) return
   const now = Date.now()
-  presentation.count(snapshot.conferences, now)
+  const displayed = new Map(
+    snapshot.conferences.map((c) => [c.id, displayedOccurrence(stamps.get(c.id)!, now)]),
+  )
+  presentation.count([...displayed.values()], now)
   const scope = (Object.hasOwn(tileNames, params.get('scope') ?? '') ? params.get('scope') : 'all') as Scope
   const query = (params.get('q') ?? '').trim().toLowerCase(),
     tiers = params.get('tier') ?? ''
   const entries = snapshot.conferences.filter(
     (c) =>
-      tileMatches(c, scope, now) &&
+      tileMatches(displayed.get(c.id), scope, now) &&
       (!tiers || tiers.includes(String(c.tier))) &&
       (!field.value || field.value === c.field) &&
       (!params.has('ai') || c.ai45) &&
@@ -117,10 +131,8 @@ function render() {
   const rows: { c: Entry; o: Occurrence | undefined; g: number }[] = [],
     all: Occurrence[] = []
   for (const c of entries) {
-    const es = stamps.get(c.id)!,
-      up = es.filter((o) => o.t >= now)
-    all.push(...es)
-    const chosen = up.find((o) => !o.estimated) ?? up[0] ?? es.filter((o) => !o.estimated).at(-1)
+    all.push(...stamps.get(c.id)!)
+    const chosen = displayed.get(c.id)
     rows.push({ c, o: chosen, g: group(chosen, now) })
   }
   all.sort((a, b) => a.t - b.t)
@@ -181,7 +193,8 @@ function render() {
     rowsContainer.innerHTML = listMarkup
     previousList = listMarkup
   }
-  nextRender = Math.min(now + 60000, ...upcoming.map((o) => o.t + 1))
+  nextDeadlineChange = Math.min(nextKoreaMidnight(now), ...upcoming.map((o) => o.t + 1))
+  nextRender = Math.min(nextDeadlineChange, now + 60000)
   tick()
 }
 function refreshSchedule() {
@@ -343,7 +356,9 @@ document.addEventListener('visibilitychange', () => {
 })
 setInterval(() => {
   if (snapshot && Date.now() >= nextRender) {
+    const deadlineChanged = Date.now() >= nextDeadlineChange
     refreshSchedule()
+    if (deadlineChanged) refreshDetails(snapshot.conferences, changes, snapshot.collectedAt, lastCollection)
     paintHealth()
   } else tick()
 }, 1000)

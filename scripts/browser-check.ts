@@ -1,3 +1,4 @@
+import { checkDday } from './check-dday'
 import { checkHealth } from './check-health'
 import { checkSchedule } from './check-schedule'
 import { chromium } from 'playwright'
@@ -60,6 +61,10 @@ const address = server.address() as { port: number }
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
   await checkHealth(browser, 'http://127.0.0.1:' + address.port)
+  console.log(
+    'KST calendar-day regression',
+    await checkDday(browser, 'http://127.0.0.1:' + address.port + prefix, snapshot),
+  )
   const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))

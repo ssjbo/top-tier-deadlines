@@ -1,8 +1,8 @@
 import { fieldTag } from './fields'
 import type { Entry, Round } from './model'
 import { html, tier } from './helpers'
-import { kst, type Occurrence } from './time'
-import { dueChip, paperDeadline } from './paper-deadline'
+import { deadlineDay, kst, type Occurrence } from './time'
+import { dueChip } from './paper-deadline'
 import { homepage, meetingText } from './meeting'
 export function homeLink(c: Entry, r?: Round, estimated = false) {
   const url = homepage(c, r, estimated)
@@ -68,11 +68,11 @@ export function conferenceRow(
   const status = g < 4 ? '확정' : g === 4 ? '작년 기준 예상' : g === 5 ? '지남' : '미정'
   return (
     '<article class="conf-row" data-band="' +
-    paperDeadline(r, now).band +
+    deadlineDay(r?.paper?.utc, now).band +
     '" id="row-' +
     c.id +
     '"><div class="row-head">' +
-    dueChip(r, now, estimated, 'when') +
+    dueChip(r?.paper?.utc, now, estimated, 'when') +
     '<button class="row-main" ' +
     openAttrs(c, r, estimated) +
     ' aria-label="' +

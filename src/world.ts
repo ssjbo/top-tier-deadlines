@@ -41,9 +41,9 @@ function conferencePanelRows(rows: HostEdition[]) {
           return (
             '<p>' +
             (editions.length > 1 ? r!.year + '년 ' + r!.slot + '차 ' : '') +
-            (due
-              ? '논문 마감 ' + kst(due.utc) + ' ' + dueChip(r, now)
-              : '논문 마감 미정 ' + dueChip(r, now)) +
+            '논문 마감 ' +
+            (due ? kst(due.utc) + ' ' : '') +
+            dueChip(due?.utc, now) +
             '</p>'
           )
         })

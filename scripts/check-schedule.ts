@@ -69,13 +69,22 @@ export async function checkSchedule(page: Page) {
     }),
   )
   assert.equal(new Set(checked.map((c) => c.id)).size, 194)
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'Asia/Seoul',
+  })
+  const now = await page.evaluate(() => Date.now())
+  const dayAt = (t: number) => Date.parse(fmt.format(new Date(t))) / 86400000
   for (const item of checked) {
     const c = byId.get(item.id)!
     const selected = c.rounds.find((r) => r.year === item.year && r.slot === item.slot)
     const r = (item.forecast ? c.estimates : c.rounds).find(
       (r) => r.year === item.year && r.slot === item.slot,
     )
-    const days = r?.paper ? (Date.parse(r.paper.utc) - Date.now()) / 86400000 : -1
+    const t = r?.paper && Date.parse(r.paper.utc)
+    const days = t && t >= now ? dayAt(t) - dayAt(now) : -1
     assert.equal(
       item.band,
       days < 0 ? 'inactive' : days <= 7 ? 'week' : days <= 30 ? 'month' : days <= 60 ? 'two-months' : 'later',
@@ -97,12 +106,6 @@ export async function checkSchedule(page: Page) {
   }
   const picker = page.locator('#month-picker'),
     original = await picker.inputValue()
-  const fmt = new Intl.DateTimeFormat('en-CA', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    timeZone: 'Asia/Seoul',
-  })
   const expected = (month: string, includeEstimates = true, tier = 0) =>
     data.conferences
       .filter((c) => !tier || c.tier === tier)
@@ -133,7 +136,6 @@ export async function checkSchedule(page: Page) {
     assert.ok(cells.every((c) => c.chips === Math.min(chipLimit, c.count)))
     return { month: value, data: expectedCount, grid: gridCount }
   }
-  const now = Date.now()
   const confirmed = checked
     .filter((i) => i.group < 4)
     .map((i) => {

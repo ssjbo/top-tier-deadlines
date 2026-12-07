@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { displayedOccurrence, events } from '../src/time'
 import { tileMatches } from '../src/dashboard'
 import { attachMilestones } from './milestones'
 import { fieldColors } from '../src/fields'
@@ -20,10 +21,14 @@ const round: Round = {
 }
 const c = { id: 'S001', abbr: 'Example', rounds: [round], estimates: [] } as unknown as Entry
 describe('Dashboard data and calendar exports', () => {
-  it('uses confirmed slots for tile counts, includes exactly seven days and ignores historical estimates', () => {
-    expect(tileMatches(c, 'week', now)).toBe(true)
-    expect(tileMatches(c, 'week', now - 1)).toBe(false)
-    expect(tileMatches({ ...c, rounds: [], estimates: [round] }, 'open', now)).toBe(false)
+  it('uses the displayed paper deadline for both period tiles and reserves the open tile for confirmed rounds', () => {
+    const confirmed = displayedOccurrence(events(c), now)
+    const estimated = displayedOccurrence(events({ ...c, rounds: [], estimates: [round] }), now)
+    expect(tileMatches(confirmed, 'week', now - 1)).toBe(true)
+    expect(tileMatches(confirmed, 'week', Date.parse('2026-09-30T23:59:59+09:00'))).toBe(false)
+    expect(tileMatches(estimated, 'week', now)).toBe(true)
+    expect(tileMatches(estimated, 'month', now)).toBe(true)
+    expect(tileMatches(estimated, 'open', now)).toBe(false)
   })
   it('assigns all 18 field labels to seven named color groups', () => {
     const fields = new Set(

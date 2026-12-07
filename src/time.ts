@@ -1,5 +1,22 @@
 import type { Entry, Round, Stamp } from './model'
 export const DAY = 86400000
+const KST_OFFSET = 9 * 3600000
+const koreaDayNumber = (instant: number) => Math.floor((instant + KST_OFFSET) / DAY)
+export const nextKoreaMidnight = (now: number) => (koreaDayNumber(now) + 1) * DAY - KST_OFFSET
+
+export function deadlineDay(target: number | string | undefined, now: number) {
+  // A date without a published time stays current for its entire Korean calendar day.
+  let instant = target
+  if (typeof target === 'string')
+    instant = Date.parse(target.length === 10 ? target + 'T23:59:59.999+09:00' : target)
+  if (typeof instant !== 'number' || !Number.isFinite(instant))
+    return { band: 'inactive', text: '미정' } as const
+  const days = koreaDayNumber(instant) - koreaDayNumber(now)
+  if (instant < now) return { band: 'inactive', text: days === 0 ? '마감됨' : 'D+' + Math.abs(days) } as const
+  const band = days <= 7 ? 'week' : days <= 30 ? 'month' : days <= 60 ? 'two-months' : 'later'
+  return { band, text: days === 0 ? '오늘' : 'D-' + days } as const
+}
+
 export type Occurrence = {
   c: Entry
   r: Round
@@ -9,14 +26,14 @@ export type Occurrence = {
   t: number
 }
 export const kindName = (kind: 'abstract' | 'paper') => (kind === 'abstract' ? '초록' : '논문')
-export function remaining(ms: number, clock = false) {
+export function remaining(ms: number, clock = false, now = Date.now()) {
   if (ms <= 0) return '마감 지남'
   const s = Math.floor(ms / 1000),
     d = Math.floor(s / 86400),
     h = Math.floor(s / 3600) % 24,
     m = Math.floor(s / 60) % 60
   if (clock) return (d ? d + '일 ' : '') + [h, m, s % 60].map((n) => String(n).padStart(2, '0')).join(':')
-  if (ms > 3 * DAY) return 'D-' + Math.ceil(ms / DAY)
+  if (ms > 3 * DAY) return deadlineDay(now + ms, now).text
   if (ms >= DAY) return d + '일 ' + h + '시간'
   return h + '시간 ' + m + '분'
 }
@@ -53,6 +70,13 @@ export function events(c: Entry): Occurrence[] {
     )
     .sort((a, b) => a.t - b.t)
 }
+export function displayedOccurrence(items: Occurrence[], now: number) {
+  return (
+    items.find((o) => !o.estimated && o.t >= now) ??
+    items.find((o) => o.t >= now) ??
+    items.findLast((o) => !o.estimated)
+  )
+}
 export function twoMonthsFrom(now: number) {
   const d = new Date(now + 9 * 3600000),
     y = d.getUTCFullYear(),
@@ -72,9 +96,9 @@ export function group(o: Occurrence | undefined, now: number) {
   if (!o) return 6
   if (o.t < now) return 5
   if (o.estimated) return 4
-  const delta = o.t - now
-  if (delta <= 7 * DAY) return 0
-  if (delta <= 30 * DAY) return 1
+  const { band } = deadlineDay(o.t, now)
+  if (band === 'week') return 0
+  if (band === 'month') return 1
   if (o.t < twoMonthsFrom(now)) return 2
   return 3
 }

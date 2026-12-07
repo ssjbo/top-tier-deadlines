@@ -57,9 +57,10 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
           (r.label ? '<p>' + html(r.label) + '</p>' : '') +
           '<dl><dt>초록 마감</dt><dd>' +
           stamp(r.abstract) +
+          (r.abstract ? dueChip(r.abstract.utc, now, expected, '', 'abstract') : '') +
           '</dd><dt>논문 마감</dt><dd>' +
           stamp(r.paper) +
-          dueChip(r, now, expected) +
+          dueChip(r.paper?.utc, now, expected) +
           '</dd>' +
           (['notification', 'cameraReady'] as const)
             .map((key) =>
@@ -106,7 +107,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
     html(c.name) +
     '</p>' +
     tier(c.tier) +
-    dueChip(displayed, now, expected) +
+    dueChip(displayed?.paper?.utc, now, expected) +
     (c.ai45 ? '　AI 45종' : '') +
     section(
       '개최 정보',

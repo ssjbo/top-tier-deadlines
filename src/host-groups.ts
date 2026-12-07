@@ -1,5 +1,5 @@
 import type { Entry, Round } from './model'
-import type { Occurrence } from './time'
+import { displayedOccurrence, type Occurrence } from './time'
 import { koreaDate } from './month'
 export type HostEdition = { c: Entry; r?: Round; estimated: boolean }
 export function hostEditions(entries: Entry[], occurrences: Occurrence[], month: string) {
@@ -21,8 +21,7 @@ export function hostEditions(entries: Entry[], occurrences: Occurrence[], month:
           editions.push({ c, r: o.r, estimated: o.estimated })
         }
     } else {
-      const future = items.filter((o) => o.t >= now)
-      const o = future.find((o) => !o.estimated) ?? future[0] ?? items.filter((o) => !o.estimated).at(-1)
+      const o = displayedOccurrence(items, now)
       editions.push({ c, r: o?.r, estimated: !!o?.estimated })
     }
   }

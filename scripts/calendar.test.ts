@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { classify, timestamp } from './engine'
 import { parseEventDates, placeLabel } from './venues'
 import { addMonths, daysInMonth, koreaDate, monthRange } from '../src/month'
-import { events } from '../src/time'
+import { DAY, deadlineDay, events } from '../src/time'
 import { homepage, meetingText } from '../src/meeting'
 import type { Conference, Round } from '../src/model'
 
@@ -85,36 +85,40 @@ describe('지도 개최국', () => {
     expect(hosts('Seoul, Korea; Tokyo, Japan').map((h) => h.code)).toEqual(['KR', 'JP']))
 })
 
-import { deadlineBand, paperDeadline } from '../src/paper-deadline'
-it('sets paper-deadline bands at the exact 7, 30 and 60 day instants', () => {
-  const now = Date.UTC(2026, 11, 7),
-    day = 86400000
-  for (const [ms, band] of [
-    [-1, 'inactive'],
-    [0, 'week'],
-    [7 * day, 'week'],
-    [7 * day + 1, 'month'],
-    [30 * day, 'month'],
-    [30 * day + 1, 'two-months'],
-    [60 * day, 'two-months'],
-    [60 * day + 1, 'later'],
-  ] as const)
-    expect(deadlineBand(now + ms, now)).toBe(band)
-  expect(deadlineBand(undefined, now)).toBe('inactive')
-})
-
-it('counts displayed D days across Korean midnight', () => {
-  const now = Date.parse('2026-12-07T13:00:00Z')
-  const withPaper = (utc: string) => ({ ...round, paper: { ...round.paper!, utc } })
-  expect(paperDeadline(withPaper('2026-12-07T14:30:00Z'), now).text).toBe('오늘 (D-0)')
-  expect(paperDeadline(withPaper('2026-12-07T15:00:00Z'), now).text).toBe('D-1')
-})
-
-it('keeps the displayed day number consistent with the color threshold', () => {
-  const now = Date.parse('2026-12-07T09:00:00Z')
-  for (const days of [7, 30, 60]) {
-    const until = now + days * 86400000 + 1
-    const r = { ...round, paper: { ...round.paper!, utc: new Date(until).toISOString() } }
-    expect(paperDeadline(r, now).text).toBe('D-' + (days + 1))
-  }
+describe('한국 달력 날짜 기준 D-day', () => {
+  const now = Date.parse('2026-12-07T17:40:00+09:00')
+  const thisEvening = Date.parse('2026-12-07T20:59:00+09:00')
+  it.each([
+    [0, '오늘', 'week'],
+    [1, 'D-1', 'week'],
+    [7, 'D-7', 'week'],
+    [8, 'D-8', 'month'],
+    [30, 'D-30', 'month'],
+    [31, 'D-31', 'two-months'],
+    [60, 'D-60', 'two-months'],
+    [61, 'D-61', 'later'],
+  ] as const)('%i일 뒤 마감은 %s, %s다', (days, text, band) => {
+    expect(deadlineDay(thisEvening + days * DAY, now)).toEqual({ text, band })
+  })
+  it('한국 시간 연말 23:59에서 새해 00:00이 될 때 날짜와 색을 바꾼다', () => {
+    const target = '2027-01-08T20:59:00+09:00'
+    expect(deadlineDay(target, Date.parse('2026-12-31T23:59:59.999+09:00'))).toEqual({
+      text: 'D-8',
+      band: 'month',
+    })
+    expect(deadlineDay(target, Date.parse('2027-01-01T00:00:00+09:00'))).toEqual({
+      text: 'D-7',
+      band: 'week',
+    })
+  })
+  it('당일 마감이 지나면 비활성으로 표시하고 이후 날짜는 D+로 센다', () => {
+    expect(deadlineDay(thisEvening, thisEvening)).toEqual({ text: '오늘', band: 'week' })
+    expect(deadlineDay(thisEvening, thisEvening + 1)).toEqual({ text: '마감됨', band: 'inactive' })
+    expect(deadlineDay('2026-12-03T00:01:00+09:00', now)).toEqual({ text: 'D+4', band: 'inactive' })
+    expect(deadlineDay(undefined, now)).toEqual({ text: '미정', band: 'inactive' })
+  })
+  it('시각 미발표 일정은 당일 전체를 오늘로 표시한다', () => {
+    expect(deadlineDay('2026-12-07', Date.parse('2026-12-07T23:59:59.999+09:00')).text).toBe('오늘')
+    expect(deadlineDay('2026-12-07', Date.parse('2026-12-08T00:00:00+09:00')).text).toBe('D+1')
+  })
 })

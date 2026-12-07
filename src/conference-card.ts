@@ -4,8 +4,7 @@ import { fieldTag } from './fields'
 import { html, tier } from './helpers'
 import { homepage } from './meeting'
 import { openAttrs } from './conference-row'
-import { paperDeadline, deadlineBand } from './paper-deadline'
-import { DAY, type Occurrence } from './time'
+import { deadlineDay, type Occurrence } from './time'
 import type { Entry } from './model'
 const paths = {
   home: 'M14 4h6v6m0-6L10 14M10 5H5v14h14v-5',
@@ -32,28 +31,18 @@ export function conferenceCard(
   const name = html(c.abbr) + (r ? ' ' + r.year : '')
   const dateRows = dates
     .map((d) => {
-      const paperTime = Date.parse(d.start)
-      const target = d.dateOnly ? Date.parse(d.start + 'T00:00:00Z') : paperTime
-      const today = d.dateOnly ? Date.parse(koreaDate(now) + 'T00:00:00Z') : now
-      const band = deadlineBand(target, today)
-      const running =
-        d.kind === 'meeting' && d.start <= koreaDate(now) && (d.end ?? d.start) >= koreaDate(now)
-      const text = running
-        ? '개최 중'
-        : target < today
-          ? d.kind === 'meeting'
-            ? '개최 지남'
-            : '마감됨'
-          : target === today
-            ? '오늘 (D-0)'
-            : 'D-' + Math.ceil((target - today) / DAY)
+      const due = deadlineDay(d.start, now)
+      const today = koreaDate(now)
+      let text = due.text
+      if (d.kind === 'meeting' && d.start <= today)
+        text = (d.end ?? d.start) >= today ? '개최 중' : '개최 지남'
       return (
         '<li><div><b>' +
         d.title +
         '</b><span class="due-chip' +
         (est ? ' predicted' : '') +
         '" data-band="' +
-        band +
+        due.band +
         '">' +
         text +
         '</span></div><time datetime="' +
@@ -76,7 +65,7 @@ export function conferenceCard(
     '<article class="conf-row conf-card" id="row-' +
     c.id +
     '" data-band="' +
-    paperDeadline(r, now).band +
+    deadlineDay(r?.paper?.utc, now).band +
     '"><header><button class="row-main" ' +
     attrs +
     '>' +

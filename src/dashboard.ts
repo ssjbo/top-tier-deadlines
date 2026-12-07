@@ -1,5 +1,4 @@
-import type { Entry } from './model'
-import { DAY } from './time'
+import { deadlineDay, type Occurrence } from './time'
 export const tileNames = {
   all: '전체 학회',
   open: '접수 진행·예정',
@@ -7,13 +6,11 @@ export const tileNames = {
   week: '7일 이내 마감',
 }
 export type Scope = keyof typeof tileNames
-export function tileMatches(c: Entry, scope: Scope, now: number) {
+export function tileMatches(o: Occurrence | undefined, scope: Scope, now: number) {
   if (scope === 'all') return true
-  return c.rounds.some((r) => {
-    const paper = r.paper ? Date.parse(r.paper.utc) : NaN
-    if (scope === 'open') return paper >= now || (!!r.abstract && Date.parse(r.abstract.utc) >= now)
-    return paper >= now && paper - now <= (scope === 'week' ? 7 : 30) * DAY
-  })
+  if (scope === 'open') return !!o && !o.estimated && o.t >= now
+  const { band } = deadlineDay(o?.r.paper?.utc, now)
+  return band === 'week' || (scope === 'month' && band === 'month')
 }
 export function setupPresentation(params: URLSearchParams, update: (key: string, value: string) => void) {
   const stored = () => {
@@ -70,10 +67,10 @@ export function setupPresentation(params: URLSearchParams, update: (key: string,
   return {
     sync,
     view,
-    count(entries: Entry[], now: number) {
+    count(displayed: (Occurrence | undefined)[], now: number) {
       for (const b of tiles)
         b.querySelector('strong')!.textContent = String(
-          entries.filter((c) => tileMatches(c, b.dataset.scope as Scope, now)).length,
+          displayed.filter((o) => tileMatches(o, b.dataset.scope as Scope, now)).length,
         )
     },
   }
