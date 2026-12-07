@@ -271,8 +271,8 @@
       <section class="section" id="schedule" aria-labelledby="schedule-title" style="--h: 1">
         <div class="wrap">
           <div class="section-head">
-            <p class="eyebrow">Schedule · 한국 시간</p>
             <h2 id="schedule-title">학회별 투고 일정</h2>
+            <p class="lead">논문·초록 마감과 개최지를 마감이 가까운 순서로 봅니다.</p>
           </div>
           <dl class="due-key" aria-label="논문 마감까지 남은 기간">
             <dt>논문 마감까지</dt>
@@ -374,6 +374,21 @@
         </div>
       </div>
     </footer>
+    <nav class="dock" aria-label="바로가기">
+      <button type="button" data-go="calendar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M8 3.5v3M16 3.5v3M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></svg
+        >달력</button
+      ><button type="button" data-go="map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.200 3.900 8.500s-1.300 6.100-3.900 8.500c-2.600-2.400-3.900-5.200-3.900-8.500s1.300-6.100 3.900-8.500z" /></svg
+        >세계지도</button
+      ><a href="#schedule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500h11M9 12h11M9 17.500h11" /><circle cx="4.700" cy="6.500" r="0.900" /><circle cx="4.700" cy="12" r="0.900" /><circle cx="4.700" cy="17.500" r="0.900" /></svg
+        >학회 목록</a
+      ><a href="#sources">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500" /><path d="M12 11v5.500M12 7.600v.2" /></svg
+        >자료 출처</a
+      >
+    </nav>
     <dialog id="detail" aria-labelledby="detail-title">
       <button id="detail-close" class="close-detail" aria-label="상세 창 닫기">닫기</button>
       <div id="detail-content"></div>
