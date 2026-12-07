@@ -1,8 +1,9 @@
-import { geoEqualEarth, geoPath } from 'd3-geo'
+import { geoEqualEarth, geoGraticule10, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
 import numericCodes from './country-codes.json'
 import type { HostEdition } from './host-groups'
+import { mapNavigation } from './map-navigation'
 import { $, html } from './helpers'
 const projection = geoEqualEarth().fitExtent(
     [
@@ -21,6 +22,7 @@ export async function initDrawing() {
   const res = await fetch(new URL('geography/countries-50m.json', document.baseURI))
   if (!res.ok) throw Error(String(res.status))
   const atlas = (await res.json()) as Topology<{ countries: GeometryCollection }>
+  $('map-grid').setAttribute('d', path(geoGraticule10()) ?? '')
   const shapes = feature(atlas, atlas.objects.countries).features
   $('map-land').innerHTML = shapes
     .map((f) => {
@@ -64,7 +66,7 @@ export function updateCountries(groups: Map<string, HostEdition[]>) {
             code +
             '" transform="translate(' +
             xy.join(' ') +
-            ')"><circle r="7" class="hit-dot"/><circle r="2.4" class="city-dot"/><title>' +
+            ')"><circle r="7" class="hit-dot"/><circle r="2.9" class="city-dot"/><title>' +
             html(h.city) +
             '</title></g>',
         )
@@ -73,29 +75,33 @@ export function updateCountries(groups: Map<string, HostEdition[]>) {
   }
   $('map-points').innerHTML = dots.join('')
 }
-export function highlight(code: string, zoom: boolean) {
-  if (!geometry.size) return
+const svg = document.querySelector<SVGSVGElement>('#world-map')!
+const camera = mapNavigation(svg, ({ k, x, y }) => {
+  const group = layer()
+  group.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + k + ')')
+  group.style.setProperty('--city-radius', 2.9 / k + 'px')
+  group.style.setProperty('--hit-radius', 7 / k + 'px')
+  group.dataset.zoom = String(k)
+  $('zoom-value').textContent = Number(k.toFixed(1)) + '×'
+  $<HTMLButtonElement>('zoom-in').disabled = k >= 8
+  $<HTMLButtonElement>('zoom-out').disabled = k <= 1
+})
+camera.reset()
+$('zoom-in').onclick = () => camera.scale(1.5)
+$('zoom-out').onclick = () => camera.scale(1 / 1.5)
+export const resetCamera = camera.reset
+export const dragged = camera.suppressClick
+export function highlight(code: string) {
   selected?.classList.remove('active')
   selected = geometry.get(code)
   selected?.classList.add('active')
-  const group = layer()
-  const bounds = selected?.getBBox(),
-    hostPoints = points.get(code) ?? []
-  let scale = 1,
-    x = 320,
-    y = 170
-  if (zoom && (bounds || hostPoints.length)) {
-    const extent = bounds ? Math.max(bounds.width, bounds.height) : 30
-    scale = Math.min(7, Math.max(1.8, 280 / Math.max(1, extent)))
-    if (hostPoints.length) {
-      x = hostPoints.reduce((s, p) => s + p[0], 0) / hostPoints.length
-      y = hostPoints.reduce((s, p) => s + p[1], 0) / hostPoints.length
-    } else if (bounds) {
-      x = bounds.x + bounds.width / 2
-      y = bounds.y + bounds.height / 2
-    }
-  }
-  group.style.transform =
-    'translate(' + (320 - scale * x) + 'px,' + (170 - scale * y) + 'px) scale(' + scale + ')'
-  group.dataset.zoom = String(scale)
+}
+export function focusCountry(code: string) {
+  const bounds = geometry.get(code)?.getBBox(),
+    hosts = points.get(code) ?? []
+  if (!bounds && !hosts.length) return
+  const k = Math.min(7, Math.max(1.8, 280 / Math.max(1, bounds ? Math.max(bounds.width, bounds.height) : 30)))
+  const x = hosts.length ? hosts.reduce((n, p) => n + p[0], 0) / hosts.length : bounds!.x + bounds!.width / 2
+  const y = hosts.length ? hosts.reduce((n, p) => n + p[1], 0) / hosts.length : bounds!.y + bounds!.height / 2
+  camera.focus(k, x, y)
 }

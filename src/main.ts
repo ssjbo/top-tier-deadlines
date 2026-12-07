@@ -1,11 +1,14 @@
+import { setupPresentation, tileMatches, tileNames, type Scope } from './dashboard'
+import { conferenceCard } from './conference-card'
+import { cardDates, downloadIcs, milestoneCalendar } from './card-dates'
 import type { Entry, Snapshot, Change } from './model'
-import { latestCollection } from './health'
-import { DAY, events, group, groupNames, kindName, kst, remaining, type Occurrence } from './time'
+import { latestCollection, collectionDelay, type Collection } from './health'
+import { events, group, groupNames, kindName, kst, remaining, type Occurrence } from './time'
 import { byHost, hostEditions } from './host-groups'
 import { updateAgenda } from './agenda'
-import { daysInMonth, koreaDate, monthName, monthRange } from './month'
+import { monthRange } from './month'
 import { conferenceRow } from './conference-row'
-import { $, html, tier } from './helpers'
+import { $, html } from './helpers'
 import { changeText, recent, refreshDetails, setupDialog, showDetails } from './details'
 const input = $<HTMLInputElement>('q'),
   field = $<HTMLSelectElement>('field'),
@@ -19,18 +22,14 @@ let stars = new Set<string>()
 try {
   stars = new Set(JSON.parse(localStorage.getItem('starred-conferences') ?? '[]'))
 } catch {}
-const groupOpen = new Map<number, boolean>()
 const rowsContainer = $('rows')
-const toggleGroups = $<HTMLButtonElement>('toggle-groups')
-const visibleGroups = () => rowsContainer.querySelectorAll<HTMLDetailsElement>('details[data-group]')
-function updateGroupButton() {
-  toggleGroups.hidden = !rowsContainer.querySelector('details')
-  toggleGroups.textContent = rowsContainer.querySelector('details:not([open])') ? '모두 펼치기' : '모두 접기'
-}
+let previousList = ''
 const stamps = new Map<string, Occurrence[]>()
 let months: string[] = [],
   lastSync = 0,
   lastCollection = ''
+let lastRun: Collection | null = null,
+  healthVerified = false
 function setFilter(key: string, value: string) {
   if (value) params.set(key, value)
   else params.delete(key)
@@ -39,24 +38,23 @@ function setFilter(key: string, value: string) {
   history.replaceState(null, '', url)
   render()
 }
+const presentation = setupPresentation(params, setFilter)
+const folded = new Map<number, boolean>()
+rowsContainer.addEventListener(
+  'toggle',
+  (e) => {
+    const el = e.target as HTMLDetailsElement
+    if (el.matches('details[data-group]') && el.isConnected) folded.set(Number(el.dataset.group), !el.open)
+  },
+  true,
+)
 function toggle(key: string) {
   setFilter(key, params.get(key) === '1' ? '' : '1')
 }
 function reset() {
-  for (const k of [...params.keys()]) params.delete(k)
+  for (const k of [...params.keys()]) if (!['tab', 'view'].includes(k)) params.delete(k)
   setFilter('q', '')
 }
-const shortDate = (t: number) => kst(t, { month: 'short', day: 'numeric' })
-const localizePause = () => {
-  const b = $('collage').querySelector<HTMLButtonElement>('.loop-pause')
-  if (b) {
-    const label = b.classList.contains('is-paused') ? '화면 움직임 재생' : '화면 움직임 일시정지'
-    b.setAttribute('aria-label', label)
-    b.title = label
-  }
-}
-new MutationObserver(localizePause).observe($('collage'), { childList: true, subtree: true })
-$('collage').addEventListener('click', () => queueMicrotask(localizePause))
 let noteTimer = 0
 function notice(s: string) {
   $('notice').textContent = s
@@ -71,78 +69,41 @@ function controls() {
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-tier]'))
     btn.setAttribute('aria-pressed', String((params.get('tier') ?? '').includes(btn.dataset.tier!)))
   for (const k of ['ai', 'stars']) $(k).setAttribute('aria-pressed', String(params.get(k) === '1'))
-  $('clear').hidden = !params.size
+  $('clear').hidden = ![...params.keys()].some((k) => !['tab', 'view'].includes(k))
+  presentation.sync()
 }
-function paintHero(all: Occurrence[], monthItems: Occurrence[], now: number) {
+function paintNext(all: Occurrence[]) {
   const first = all.find((o) => !o.estimated) ?? all[0]
-  const m = koreaDate(now).slice(0, 7),
-    days = daysInMonth(m)
-  const counts = new Map<string, number>()
-  for (const o of monthItems) {
-    const key = koreaDate(o.t)
-    counts.set(key, (counts.get(key) ?? 0) + 1)
-  }
-  $('calendar-face').innerHTML =
-    '<div class="cal-head"><b>' +
-    monthName(m) +
-    '</b><span>전체 달력 보기</span></div><div class="cal-grid">' +
-    [...'일월화수목금토'].map((x) => '<small>' + x + '</small>').join('') +
-    '<i></i>'.repeat(new Date(days[0] + 'T00:00:00Z').getUTCDay()) +
-    days
-      .map(
-        (d) =>
-          '<span' +
-          (counts.has(d) ? ' class="circled"' : '') +
-          ' title="' +
-          Number(d.slice(8)) +
-          '일 마감 ' +
-          (counts.get(d) ?? 0) +
-          '건">' +
-          Number(d.slice(8)) +
-          '</span>',
-      )
-      .join('') +
-    '</div>'
   $('next-face').innerHTML = first
-    ? '<span class="sheet-label"><i></i> 다음 ' +
+    ? '<span>다음 ' +
+      (first.estimated ? '예상 ' : '') +
       kindName(first.kind) +
-      ' 마감' +
-      (first.estimated ? ' (예상)' : '') +
-      '</span><button class="face-link" data-open="' +
+      ' 마감</span>' +
+      '<button class="face-link" data-open="' +
       first.c.id +
       '">' +
       html(first.c.abbr) +
-      '</button><p>' +
-      tier(first.c.tier) +
-      ' <span>' +
-      html(first.c.field) +
-      '</span></p><strong class="live-clock" data-clock="' +
+      '</button><strong class="live-clock" data-clock="' +
       first.t +
-      '"></strong><small>' +
+      '"></strong>' +
+      '<time datetime="' +
+      first.stamp.utc +
+      '">' +
       kst(first.t) +
-      '</small>'
-    : '<p>선택한 조건에 다가오는 마감이 없습니다.</p>'
-  const week = all.filter((o) => !o.estimated && o.t <= now + 7 * DAY)
-  $('mini-face').innerHTML =
-    '<div class="mini-head">이번 주 확정 마감 <b>' +
-    week.length +
-    '건</b></div>' +
-    week
-      .slice(0, 3)
-      .map(
-        (o) => '<div class="mini-row"><b>' + html(o.c.abbr) + '</b><span>' + shortDate(o.t) + '</span></div>',
-      )
-      .join('') +
-    (week.length ? '' : '<p>등록된 일정이 없습니다.</p>')
+      '</time>'
+    : '<span>선택한 조건에 다가오는 마감이 없습니다.</span>'
 }
 function render() {
   controls()
   if (!snapshot) return
   const now = Date.now()
+  presentation.count(snapshot.conferences, now)
+  const scope = (Object.hasOwn(tileNames, params.get('scope') ?? '') ? params.get('scope') : 'all') as Scope
   const query = (params.get('q') ?? '').trim().toLowerCase(),
     tiers = params.get('tier') ?? ''
   const entries = snapshot.conferences.filter(
     (c) =>
+      tileMatches(c, scope, now) &&
       (!tiers || tiers.includes(String(c.tier))) &&
       (!field.value || field.value === c.field) &&
       (!params.has('ai') || c.ai45) &&
@@ -164,7 +125,7 @@ function render() {
   }
   all.sort((a, b) => a.t - b.t)
   const upcoming = all.filter((o) => o.t >= now)
-  paintHero(upcoming, all, now)
+  paintNext(upcoming)
   updateAgenda(all, months, entries)
   const missing = params.get('missing')
   if (missing) {
@@ -181,49 +142,80 @@ function render() {
   )
   const changed = new Set(changes.filter((ch) => recent(ch, now)).map((ch) => ch.id))
   const total = snapshot.conferences.length
-  const filtered = missing || query || tiers || field.value || params.has('ai') || params.has('stars')
+  const filtered =
+    scope !== 'all' || missing || query || tiers || field.value || params.has('ai') || params.has('stars')
   const count = filtered ? `${total}개 중 ${rows.length}개` : `학회 ${total}개`
   $('result-count').textContent = count
-  for (const group of visibleGroups()) groupOpen.set(Number(group.dataset.group), group.open)
-  rowsContainer.innerHTML =
+  const listMarkup =
     groupNames
       .map((name, i) => {
-        const rs = rows.filter((x) => x.g === i)
-        if (!rs.length) return ''
-        const open = groupOpen.get(i) ?? true
+        const members = rows.filter((row) => row.g === i)
+        if (!members.length) return ''
         return (
-          '<details class="group" data-group="' +
+          '<details class="schedule-group" ' +
+          (folded.get(i) ? '' : 'open ') +
+          'data-group="' +
           i +
-          '" ' +
-          (open ? 'open' : '') +
-          '><summary>' +
+          '"><summary class="group-heading">' +
           name +
-          ' (' +
-          rs.length +
-          ')</summary>' +
-          rs.map(({ c, o, g }) => conferenceRow(c, o, g, now, changed.has(c.id), stars.has(c.id))).join('') +
-          '</details>'
+          ' <small>' +
+          members.length +
+          '</small></summary><div class="group-members">' +
+          members
+            .map(({ c, o, g }) =>
+              (presentation.view() === 'cards' ? conferenceCard : conferenceRow)(
+                c,
+                o,
+                g,
+                now,
+                changed.has(c.id),
+                stars.has(c.id),
+              ),
+            )
+            .join('') +
+          '</div></details>'
         )
       })
       .join('') || '<p>선택한 조건에 맞는 학회가 없습니다. 필터를 초기화해 전체 일정을 확인하세요.</p>'
-  updateGroupButton()
+  if (listMarkup !== previousList) {
+    rowsContainer.innerHTML = listMarkup
+    previousList = listMarkup
+  }
   nextRender = Math.min(now + 60000, ...upcoming.map((o) => o.t + 1))
   tick()
 }
 function refreshSchedule() {
   const focused = document.activeElement as HTMLElement | null
   const row = focused?.closest<HTMLElement>('.conf-row')
-  const group = focused?.closest<HTMLElement>('[data-group]')
   render()
   if (!focused || focused.isConnected) return
   let restore: HTMLElement | null = null
   if (row)
     restore =
       document.getElementById(row.id)?.querySelector(focused.matches('.star') ? '.star' : '.row-main') ?? null
-  else if (focused.matches('summary') && group)
-    restore = document.querySelector('[data-group="' + group.dataset.group + '"] summary')
   else if (focused.dataset.open) restore = document.querySelector('#next-face button')
   restore?.focus({ preventScroll: true })
+}
+function paintHealth() {
+  if (!snapshot || !lastSync) return
+  const anchor = $<HTMLAnchorElement>('collection-link')
+  anchor.hidden = !lastRun
+  if (lastRun) anchor.href = 'https://github.com/ssjbo/top-tier-deadlines/actions/runs/' + lastRun.runId
+  $('checked').textContent = lastRun
+    ? '마지막 성공 수집　' + kst(lastRun.time)
+    : '마지막 저장　' + kst(snapshot.collectedAt)
+  $('browser-checked').textContent = '브라우저 확인　' + kst(lastSync)
+  const hours = collectionDelay(lastRun?.time ?? snapshot.collectedAt)
+  const delay = $('collection-delay')
+  const status =
+    lastRun && healthVerified
+      ? hours
+        ? '마지막 확인 ' + hours + '시간 전. 자동 수집이 지연되고 있습니다.'
+        : ''
+      : '최근 수집 기록을 확인할 수 없습니다.' +
+        (hours ? ' 마지막으로 확인된 자료는 ' + hours + '시간 전입니다.' : '')
+  if (delay.textContent !== status) delay.textContent = status
+  delay.hidden = !status
 }
 function tick() {
   for (const el of document.querySelectorAll<HTMLElement>('[data-clock]'))
@@ -238,6 +230,17 @@ document.addEventListener('click', (e) => {
     return
   }
   const { star, open, tier: n } = btn.dataset
+  if (btn.dataset.ics && snapshot) {
+    const head = btn.closest('article')?.querySelector<HTMLElement>('.row-main')
+    const c = snapshot.conferences.find((x) => x.id === head?.dataset.open)
+    const est = head?.dataset.estimate === '1'
+    const r = (est ? c?.estimates : c?.rounds)?.find(
+      (x) => x.year === Number(head?.dataset.year) && x.slot === Number(head?.dataset.slot),
+    )
+    const d = cardDates(r, est).find((x) => x.kind === btn.dataset.ics)
+    if (c && r && d) downloadIcs(c.abbr + '-' + r.year + '-' + d.kind, milestoneCalendar(c, r, d, est))
+    return
+  }
   if (n) {
     const t = new Set(params.get('tier') ?? '')
     if (t.has(n)) t.delete(n)
@@ -265,22 +268,14 @@ document.addEventListener('click', (e) => {
     }
   }
 })
-rowsContainer.addEventListener('toggle', updateGroupButton, true)
-toggleGroups.onclick = () => {
-  const open = !!rowsContainer.querySelector('details:not([open])')
-  for (const group of visibleGroups()) group.open = open
-  updateGroupButton()
-}
 input.oninput = () => setFilter('q', input.value)
 field.onchange = () => setFilter('field', field.value)
 sort.onchange = () => setFilter('sort', sort.value)
 $('ai').onclick = () => toggle('ai')
 $('stars').onclick = () => toggle('stars')
 $('clear').onclick = reset
-$('nav-stars').onclick = () => setFilter('stars', '1')
 $('missing-hosts').onclick = () => {
   setFilter('missing', $('missing-hosts').dataset.mode ?? 'all')
-  for (const g of visibleGroups()) g.open = true
 }
 setupDialog()
 async function fetchJson<T>(path: string): Promise<T> {
@@ -322,13 +317,10 @@ async function sync() {
     }
     lastSync = Date.now()
     const checked = await latestCollection()
-    lastCollection = checked ?? data.collectedAt
-    $('checked').textContent =
-      '마지막 자료 확인　' +
-      kst(lastCollection) +
-      (checked ? ' (수집 작업)' : ' (저장된 자료)') +
-      '　|　브라우저 확인　' +
-      kst(lastSync)
+    lastRun = checked.record
+    healthVerified = checked.verified
+    lastCollection = lastRun?.time ?? ''
+    paintHealth()
     refreshDetails(data.conferences, log, data.collectedAt, lastCollection)
     tick()
   } catch {
@@ -350,6 +342,8 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) void sync()
 })
 setInterval(() => {
-  if (snapshot && Date.now() >= nextRender) refreshSchedule()
-  else tick()
+  if (snapshot && Date.now() >= nextRender) {
+    refreshSchedule()
+    paintHealth()
+  } else tick()
 }, 1000)

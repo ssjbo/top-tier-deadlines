@@ -84,3 +84,37 @@ describe('지도 개최국', () => {
   it('복수 개최지를 보존한다', () =>
     expect(hosts('Seoul, Korea; Tokyo, Japan').map((h) => h.code)).toEqual(['KR', 'JP']))
 })
+
+import { deadlineBand, paperDeadline } from '../src/paper-deadline'
+it('sets paper-deadline bands at the exact 7, 30 and 60 day instants', () => {
+  const now = Date.UTC(2026, 11, 7),
+    day = 86400000
+  for (const [ms, band] of [
+    [-1, 'inactive'],
+    [0, 'week'],
+    [7 * day, 'week'],
+    [7 * day + 1, 'month'],
+    [30 * day, 'month'],
+    [30 * day + 1, 'two-months'],
+    [60 * day, 'two-months'],
+    [60 * day + 1, 'later'],
+  ] as const)
+    expect(deadlineBand(now + ms, now)).toBe(band)
+  expect(deadlineBand(undefined, now)).toBe('inactive')
+})
+
+it('counts displayed D days across Korean midnight', () => {
+  const now = Date.parse('2026-12-07T13:00:00Z')
+  const withPaper = (utc: string) => ({ ...round, paper: { ...round.paper!, utc } })
+  expect(paperDeadline(withPaper('2026-12-07T14:30:00Z'), now).text).toBe('오늘 (D-0)')
+  expect(paperDeadline(withPaper('2026-12-07T15:00:00Z'), now).text).toBe('D-1')
+})
+
+it('keeps the displayed day number consistent with the color threshold', () => {
+  const now = Date.parse('2026-12-07T09:00:00Z')
+  for (const days of [7, 30, 60]) {
+    const until = now + days * 86400000 + 1
+    const r = { ...round, paper: { ...round.paper!, utc: new Date(until).toISOString() } }
+    expect(paperDeadline(r, now).text).toBe('D-' + (days + 1))
+  }
+})

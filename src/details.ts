@@ -1,6 +1,8 @@
+import { fieldTag } from './fields'
 import type { Entry, Change } from './model'
 import { DAY, calendar, events, kst, kindName } from './time'
 import { homeLink } from './conference-row'
+import { dueChip } from './paper-deadline'
 import { meetingText } from './meeting'
 import { $, html, link, sourceName, tier } from './helpers'
 const dialog = () => $<HTMLDialogElement>('detail')
@@ -56,7 +58,22 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
           stamp(r.abstract) +
           '</dd><dt>논문 마감</dt><dd>' +
           stamp(r.paper) +
-          '</dd></dl>' +
+          dueChip(r, now, expected) +
+          '</dd>' +
+          (['notification', 'cameraReady'] as const)
+            .map((key) =>
+              r[key] && !expected
+                ? '<dt>' +
+                  (key === 'notification' ? '심사 결과 통지' : '최종본 마감') +
+                  '</dt><dd>' +
+                  stamp(r[key]) +
+                  ' ' +
+                  link(r[key].source, '일정 출처') +
+                  '</dd>'
+                : '',
+            )
+            .join('') +
+          '</dl>' +
           '<p>' +
           html(meetingText(r, expected)) +
           '</p>' +
@@ -81,13 +98,14 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
       : undefined
   $('detail-content').innerHTML =
     '<p class="t-label">' +
-    html(c.field) +
+    fieldTag(c.field) +
     '</p><h2 id="detail-title">' +
     html(c.abbr) +
     '</h2><p>' +
     html(c.name) +
     '</p>' +
     tier(c.tier) +
+    dueChip(displayed, now, expected) +
     (c.ai45 ? '　AI 45종' : '') +
     section(
       '개최 정보',
@@ -141,8 +159,8 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
     section(
       '자료 출처',
       link(c.url, '학회 공식 사이트') +
-        '<p>마지막 자료 확인　' +
-        kst(lastCheck || at) +
+        '<p>마지막 성공 수집　' +
+        (lastCheck ? kst(lastCheck) : '확인할 수 없음') +
         '<br>자료 스냅샷　' +
         kst(at) +
         '</p>',

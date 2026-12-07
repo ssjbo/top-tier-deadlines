@@ -8,8 +8,7 @@ export function homepage(c: Entry, r?: Round, estimated = false) {
   }
   return ''
 }
-export function meetingText(r?: Round, estimated = false) {
-  if (!r || estimated) return '개최 정보 미정'
+export function meetingDates(r: Round) {
   const parts = (s: string) => s.split('-').map(Number)
   const format = (s: string) => {
     const [y, m, d] = parts(s)
@@ -25,6 +24,11 @@ export function meetingText(r?: Round, estimated = false) {
         : (month !== parts(r.eventStart!)[1] ? month + '월 ' : '') + day + '일')
   }
   if (date && /to be confirmed|tentative/i.test(r.event)) date += ' (잠정)'
+  return date
+}
+export function meetingText(r?: Round, estimated = false) {
+  if (!r || estimated) return '개최 정보 미정'
+  const date = meetingDates(r)
   if (!date && !r.placeKo) return '개최 정보 미정'
   return [date || '개최일 미정', r.placeKo || '장소 미정'].join(', ')
 }

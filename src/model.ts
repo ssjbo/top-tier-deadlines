@@ -23,6 +23,8 @@ export interface VenuePoint {
   lat?: number
 }
 export interface Round {
+  notification?: Stamp & { source: string }
+  cameraReady?: Stamp & { source: string }
   hosts?: VenuePoint[]
   year: number
   slot: number

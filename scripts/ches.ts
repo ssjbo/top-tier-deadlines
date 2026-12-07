@@ -26,8 +26,25 @@ export function chesSchedule(markup: string, rounds: Round[]): Round[] {
       ? DateTime.fromFormat(raw, 'd MMM yyyy', { locale: 'en', zone: 'UTC' })
       : DateTime.fromFormat(raw, 'd MMMM yyyy', { locale: 'en', zone: 'UTC' })
     if (!date.isValid) throw Error('CHES date format changed')
+    const milestones: Pick<Round, 'notification' | 'cameraReady'> = {}
+    $(h)
+      .nextUntil('h5')
+      .filter('.customCardRow')
+      .each((_, el) => {
+        const type = $(el).find('p').text().trim().toLowerCase()
+        const key = type === 'notification' ? 'notification' : type === 'camera ready' ? 'cameraReady' : null
+        if (!key) return
+        const text = $(el).find('h6').text().trim().replace(/\./g, '').replace(/Sept /, 'Sep ')
+        const parsed = ['d MMM yyyy', 'd MMMM yyyy']
+          .map((f) => DateTime.fromFormat(text, f, { locale: 'en', zone: 'UTC' }))
+          .find((x) => x.isValid)
+        if (parsed) milestones[key] = { ...timestamp(parsed.toISODate())!, source: chesSource }
+      })
     result.push({
       ...base,
+      notification: undefined,
+      cameraReady: undefined,
+      ...milestones,
       slot: Number(slot),
       label: 'TCHES 2027/' + slot,
       abstract: null,

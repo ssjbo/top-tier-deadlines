@@ -82,7 +82,7 @@ export function calendar(c: Entry, items: Occurrence[], now = new Date()) {
   const esc = (x: string) =>
     x.replaceAll('\\', '\\\\').replaceAll('\n', '\\n').replaceAll(',', '\\,').replaceAll(';', '\\;')
   const utc = (s: string) => s.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Top Tier Deadlines//KO', 'CALSCALE:GREGORIAN']
+  const lines: string[] = []
   for (const e of items)
     lines.push(
       'BEGIN:VEVENT',
@@ -105,7 +105,17 @@ export function calendar(c: Entry, items: Occurrence[], now = new Date()) {
       'URL:' + e.r.url,
       'END:VEVENT',
     )
-  lines.push('END:VCALENDAR')
+  return serializeCalendar(lines)
+}
+export function serializeCalendar(events: string[]) {
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Top Tier Deadlines//KO',
+    'CALSCALE:GREGORIAN',
+    ...events,
+    'END:VCALENDAR',
+  ]
   return (
     lines
       .map((l) => {

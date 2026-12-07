@@ -1,7 +1,8 @@
+import { fieldTag } from './fields'
 import type { Entry, Round } from './model'
 import { html, tier } from './helpers'
-import { DAY, kst, remaining, type Occurrence } from './time'
-import { koreaDate } from './month'
+import { kst, type Occurrence } from './time'
+import { dueChip, paperDeadline } from './paper-deadline'
 import { homepage, meetingText } from './meeting'
 export function homeLink(c: Entry, r?: Round, estimated = false) {
   const url = homepage(c, r, estimated)
@@ -32,13 +33,6 @@ const dateOpts: Intl.DateTimeFormatOptions = {
   minute: '2-digit',
   hourCycle: 'h23',
 }
-export function rowClock(o: Occurrence | undefined, now: number) {
-  if (!o) return '미정'
-  if (o.t <= now) return '마감 지남'
-  if (koreaDate(o.t) === koreaDate(now)) return '오늘'
-  if (o.t - now < DAY) return remaining(o.t - now)
-  return 'D-' + Math.round((Date.parse(koreaDate(o.t)) - Date.parse(koreaDate(now))) / DAY)
-}
 export function conferenceRow(
   c: Entry,
   o: Occurrence | undefined,
@@ -56,7 +50,9 @@ export function conferenceRow(
     const s = r?.[k]
     return s
       ? [
-          '<span><b>' +
+          '<span class="fact-' +
+            k +
+            '"><b>' +
             (k === 'paper' ? '논문 마감' : '초록 마감') +
             '</b> ' +
             (estimated ? '예상 ' : '') +
@@ -71,30 +67,27 @@ export function conferenceRow(
   const meeting = meetingText(r, estimated)
   const status = g < 4 ? '확정' : g === 4 ? '작년 기준 예상' : g === 5 ? '지남' : '미정'
   return (
-    '<article class="conf-row" id="row-' +
+    '<article class="conf-row" data-band="' +
+    paperDeadline(r, now).band +
+    '" id="row-' +
     c.id +
     '"><div class="row-head">' +
-    '<span class="when' +
-    (o && o.t >= now && o.t - now <= 7 * DAY ? ' soon' : '') +
-    '">' +
-    rowClock(o, now) +
-    '</span>' +
+    dueChip(r, now, estimated, 'when') +
     '<button class="row-main" ' +
     openAttrs(c, r, estimated) +
     ' aria-label="' +
-    html(c.abbr + ' 상세 보기') +
+    html([c.abbr, r?.year, 'T' + c.tier, c.field, '상세 보기'].filter(Boolean).join(' ')) +
     '"><strong>' +
     html(c.abbr) +
     (r ? ' ' + r.year : '') +
-    '</strong></button>' +
+    '</strong>' +
     tier(c.tier) +
-    '<span class="field-name">' +
-    html(c.field) +
-    '</span>' +
+    fieldTag(c.field) +
+    '' +
     (multi ? '<span class="round-name">' + r.slot + '차 투고</span>' : '') +
-    '<span class="row-status">' +
-    (c.ai45 ? '<span>AI 45종</span>' : '') +
-    '<span>' +
+    '</button><span class="row-status">' +
+    (c.ai45 ? '<span class="ai-flag">AI 45종</span>' : '') +
+    '<span class="state-name">' +
     status +
     '</span>' +
     (changed ? '<span class="changed">변경됨</span>' : '') +
@@ -110,7 +103,7 @@ export function conferenceRow(
     html(c.name) +
     '</p><div class="row-facts">' +
     dates.join('') +
-    '<span>' +
+    '<span class="fact-meeting">' +
     (meeting === '개최 정보 미정' ? '' : '<b>개최</b> ') +
     html(meeting) +
     '</span>' +

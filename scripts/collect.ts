@@ -67,6 +67,7 @@ const conferences = cs.map((c) => {
   for (const o of overrides.filter((o) => o.id === c.id)) {
     const old = rounds.find((r) => r.year === o.year && r.slot === o.slot)
     const r: Round = {
+      ...old,
       year: o.year,
       slot: o.slot,
       label: o.label ?? old?.label ?? '',

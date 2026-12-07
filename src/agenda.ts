@@ -1,10 +1,11 @@
-import { pagedList } from './paged-list'
+import { fieldTag } from './fields'
 import { updateWorld } from './world'
 import type { Entry } from './model'
 import { $, html, tier } from './helpers'
 import { type Occurrence, kindName, kst, DAY } from './time'
 import { addMonths, dayName, daysInMonth, koreaDate, monthName, monthRange } from './month'
 import { homeLink, openAttrs } from './conference-row'
+import { dueChip, paperDeadline } from './paper-deadline'
 import { meetingText } from './meeting'
 
 let conferences: Entry[] = []
@@ -16,9 +17,8 @@ let available: string[] = [],
   filtered: Occurrence[] = [],
   byDay = new Map<string, Occurrence[]>()
 const picker = $<HTMLSelectElement>('month-picker'),
-  dialog = $<HTMLDialogElement>('day-dialog')
-const estimated = $<HTMLInputElement>('include-estimates')
-const pageMonth = pagedList('month-events', 'month-pages', () => '이달의 마감')
+  estimated = $<HTMLInputElement>('include-estimates'),
+  dayPanel = $('day-panel')
 const label = (o: Occurrence) => kindName(o.kind) + ' ' + (o.estimated ? '예상' : '확정')
 const byTime = (a: Occurrence, b: Occurrence) =>
   a.t - b.t || a.c.abbr.localeCompare(b.c.abbr) || a.kind.localeCompare(b.kind)
@@ -42,15 +42,16 @@ function listItem(o: Occurrence) {
     (o.estimated ? ' forecast' : '') +
     '">' +
     label(o) +
-    '</span></div><div class="agenda-item-title"><button ' +
+    '</span>' +
+    dueChip(o.r, Date.now(), o.estimated) +
+    '</div><div class="agenda-item-title"><button ' +
     openAttrs(o.c, o.r, o.estimated) +
     '>' +
     html(o.c.abbr) +
     '</button>' +
     tier(o.c.tier) +
-    '<span class="field-name">' +
-    html(o.c.field) +
-    '</span></div>' +
+    fieldTag(o.c.field) +
+    '</div>' +
     '<p lang="en">' +
     html(o.c.name) +
     '</p><div class="agenda-info"><span>' +
@@ -60,23 +61,27 @@ function listItem(o: Occurrence) {
     '</div></li>'
   )
 }
-function dayDialog(day: string, show = true) {
+function showDay(day: string, scroll = true) {
+  document.querySelector('.date-cell.selected')?.classList.remove('selected')
   selectedDay = day
+  document
+    .querySelector('[data-day="' + day + '"]')
+    ?.closest('.date-cell')
+    ?.classList.add('selected')
   const entries = byDay.get(day) ?? []
   $('day-title').textContent = dayName(day) + ' 마감 ' + entries.length + '건'
   $('day-items').innerHTML = entries.length
     ? entries.map(listItem).join('')
     : '<li>이 날짜에 해당하는 마감이 없습니다.</li>'
-  if (show && !dialog.open) dialog.showModal()
+  for (const el of document.querySelectorAll<HTMLButtonElement>('[data-day][aria-expanded="true"]'))
+    el.setAttribute('aria-expanded', 'false')
+  document.querySelector('[data-day="' + day + '"]')?.setAttribute('aria-expanded', 'true')
+  dayPanel.hidden = false
+  if (scroll) dayPanel.scrollIntoView({ block: 'nearest', behavior: 'instant' })
 }
 function paint() {
   updateWorld(conferences, filtered, month)
-  const list = $('month-events'),
-    previousScroll = list.scrollTop
-  const focus = document.activeElement as HTMLElement | null
-  const focusedDay = focus?.dataset.day
-  const keepItem = focus?.closest<HTMLElement>('#month-events [data-occurrence]')?.dataset.occurrence
-  const focusHome = focus?.classList.contains('home-link')
+  const focusedDay = (document.activeElement as HTMLElement | null)?.dataset.day
   const days = daysInMonth(month),
     weekday = new Date(days[0] + 'T00:00:00Z').getUTCDay()
   const items = filtered
@@ -94,101 +99,85 @@ function paint() {
   picker.value = month
   $<HTMLButtonElement>('prev-month').disabled = month === available[0]
   $<HTMLButtonElement>('next-month').disabled = month === available.at(-1)
-  $('month-count').textContent = '이달의 마감 ' + items.length + '건'
-  $('month-days').innerHTML = days
-    .map((day, i) => {
-      const values = byDay.get(day) ?? [],
-        first = values[0]
-      const desc = dayName(day) + ', 마감 ' + values.length + '건'
-      return (
-        '<div class="date-cell" data-count="' +
-        values.length +
-        '"' +
-        (!i ? ' style="grid-column-start:' + (weekday + 1) + '"' : '') +
-        '><button class="date-button" data-day="' +
-        day +
-        '" tabindex="' +
-        (cursor === day ? 0 : -1) +
-        '" aria-label="' +
-        desc +
-        '"' +
-        (day === today() ? ' aria-current="date"' : '') +
-        '><span>' +
-        Number(day.slice(8)) +
-        '</span>' +
-        (values.length ? '<small>마감 ' + values.length + '건</small>' : '') +
-        (first
-          ? '<span aria-hidden="true" data-long="' +
-            Number(first.c.abbr.length > 5) +
-            '" class="day-preview' +
-            (first.estimated ? ' forecast' : '') +
-            '"><b>' +
-            html(first.c.abbr) +
-            '</b> T' +
-            first.c.tier +
-            '<small>' +
-            label(first) +
-            '</small>' +
-            (values.length > 1 ? '+' + (values.length - 1) : '') +
-            '</span>'
-          : '') +
-        '</button>' +
-        (first
-          ? '<button class="cell-event' +
-            (first.estimated ? ' forecast' : '') +
-            '" data-wide="' +
-            Number(first.c.abbr.length > 6) +
-            '" ' +
-            openAttrs(first.c, first.r, first.estimated) +
-            ' aria-label="' +
-            html(first.c.abbr + ' T' + first.c.tier + ' ' + label(first)) +
-            '"><b>' +
-            html(first.c.abbr) +
-            '</b> T' +
-            first.c.tier +
-            '<small>' +
-            label(first) +
-            '</small></button>'
-          : '') +
-        (values.length > 1
-          ? '<button class="more-day" tabindex="-1" data-more="' +
-            day +
-            '" aria-label="' +
-            desc +
-            ' 모두 보기">+' +
-            (values.length - 1) +
-            '</button>'
-          : '') +
-        '</div>'
-      )
-    })
-    .join('')
-  list.innerHTML = items.length
-    ? items.map(listItem).join('')
-    : '<li class="agenda-empty">이달에 조건에 맞는 마감이 없습니다.</li>'
-  const pageSize =
-    innerWidth > 1100
-      ? Math.max(2, Math.floor(innerHeight / 155))
-      : innerWidth > 820
-        ? 3
-        : innerWidth >= 640
-          ? 2
-          : 1
-  pageMonth(month + '/' + items.map((o) => o.c.id + o.kind + o.t).join(','), pageSize)
-  list.scrollTop = previousScroll
+  $('month-total').textContent = '마감 ' + items.length + '건　한국 시간'
+  const mobile = window.matchMedia('(max-width: 639px)').matches
+  const chipLimit = mobile ? 0 : window.innerWidth < 1100 ? 4 : 5
+  const blanks = (n: number) => '<div class="calendar-blank" aria-hidden="true"></div>'.repeat(n)
+  $('month-days').innerHTML =
+    blanks(weekday) +
+    days
+      .map((day) => {
+        const values = byDay.get(day) ?? []
+        const desc = dayName(day) + ', 마감 ' + values.length + '건'
+        const chips = values
+          .slice(0, chipLimit)
+          .map((o) => {
+            const d = paperDeadline(o.r, Date.now()),
+              name = o.c.abbr + ' T' + o.c.tier
+            return (
+              '<span class="day-chip ' +
+              o.kind +
+              (o.estimated ? ' predicted' : '') +
+              '" data-band="' +
+              d.band +
+              '" title="' +
+              html(name + ' ' + label(o) + ' / 논문 마감 ' + d.text) +
+              '"><b>' +
+              html(o.c.abbr) +
+              '</b><span>T' +
+              o.c.tier +
+              ' ' +
+              d.text +
+              '</span></span>'
+            )
+          })
+          .join('')
+        return (
+          '<div class="date-cell' +
+          (day === selectedDay ? ' selected' : '') +
+          (day < today() ? ' past-day' : '') +
+          '" data-count="' +
+          values.length +
+          '"' +
+          '><button class="date-button" data-day="' +
+          day +
+          '" tabindex="' +
+          (cursor === day ? 0 : -1) +
+          '" aria-controls="day-panel" aria-expanded="' +
+          String(day === selectedDay) +
+          '" aria-label="' +
+          desc +
+          '"' +
+          (day === today() ? ' aria-current="date"' : '') +
+          '><span class="day-number">' +
+          Number(day.slice(8)) +
+          '</span>' +
+          chips +
+          (values.length
+            ? '<span class="mobile-day-count"><i data-band="' +
+              paperDeadline(values[0].r, Date.now()).band +
+              '"></i>' +
+              values.length +
+              '건</span>'
+            : '') +
+          (chipLimit && values.length > chipLimit
+            ? '<span class="day-extra">+' + (values.length - chipLimit) + '</span>'
+            : '') +
+          '</button></div>'
+        )
+      })
+      .join('') +
+    blanks((7 - ((weekday + days.length) % 7)) % 7)
   if (focusedDay)
     document.querySelector<HTMLButtonElement>('[data-day="' + cursor + '"]')?.focus({ preventScroll: true })
-  if (keepItem)
-    list
-      .querySelector<HTMLElement>('[data-occurrence="' + keepItem + '"] ' + (focusHome ? 'a' : 'button'))
-      ?.focus({ preventScroll: true })
-  if (dialog.open) dayDialog(selectedDay, false)
+  if (selectedDay && selectedDay.startsWith(month)) showDay(selectedDay, false)
+  else dayPanel.hidden = true
 }
 function go(m: string, d?: string) {
   if (!available.includes(m)) return
   month = m
   cursor = d ?? (m === today().slice(0, 7) ? today() : m + '-01')
-  $('month-events').scrollTop = 0
+  if (selectedDay && !selectedDay.startsWith(m)) selectedDay = ''
   paint()
 }
 export function updateAgenda(items: Occurrence[], months: string[], entries: Entry[]) {
@@ -205,14 +194,13 @@ export { monthRange }
 $('prev-month').onclick = () => go(addMonths(month, -1))
 $('next-month').onclick = () => go(addMonths(month, 1))
 $('this-month').onclick = () => go(today().slice(0, 7))
-$('hero-month').onclick = () => go(today().slice(0, 7))
 picker.onchange = () => go(picker.value)
 estimated.onchange = paint
 $('month-days').onclick = (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-day],[data-more]')
   if (b) {
     cursor = b.dataset.day ?? b.dataset.more!
-    dayDialog(cursor)
+    showDay(cursor)
   }
 }
 $('month-days').onkeydown = (e) => {
@@ -233,7 +221,13 @@ $('month-days').onkeydown = (e) => {
   const next = new Date(t + offsets[e.key] * DAY).toISOString().slice(0, 10)
   go(next.slice(0, 7), next)
 }
-$('day-close').onclick = () => dialog.close()
+$('day-close').onclick = () => {
+  dayPanel.hidden = true
+  document.querySelector<HTMLButtonElement>('[data-day="' + selectedDay + '"]')?.focus()
+  selectedDay = ''
+  document.querySelector('.date-cell.selected [data-day]')?.setAttribute('aria-expanded', 'false')
+  document.querySelector('.date-cell.selected')?.classList.remove('selected')
+}
 
 let lastWidth = innerWidth
 window.addEventListener('resize', () => {

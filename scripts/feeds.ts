@@ -2,6 +2,7 @@ import { unzipSync, strFromU8 } from 'fflate'
 import { parse } from 'yaml'
 import type { Conference, Round } from '../src/model'
 import { canonical, eligible } from '../src/model'
+import { attachMilestones } from './milestones'
 import { timestamp } from './engine'
 const repos = {
   ccf: 'ccfddl/ccf-deadlines',
@@ -12,6 +13,7 @@ export type Feed = Map<string, Round[]>
 interface TimeLine {
   deadline?: string
   abstract_deadline?: string
+  decision_deadline?: string
   comment?: string
 }
 interface Item {
@@ -101,7 +103,16 @@ export async function readFeed(kind: keyof typeof repos, cs: Conference[]): Prom
             rows = abstracts.map((d, i) =>
               make({ abstract_deadline: d.date, comment: d.label }, i + 1, d.timezone),
             )
-        } else rows = (e.timeline ?? [e]).map((t, i) => make(t, i + 1))
+          for (const round of rows)
+            if (round.paper || round.abstract) attachMilestones(round, e.deadlines, rows.length)
+        } else
+          rows = (e.timeline ?? [e]).map((t: TimeLine, i) => {
+            const round = make(t, i + 1)
+            const decision = timestamp(t.decision_deadline, e.timezone)
+            if (decision && decision.utc >= (round.paper?.utc ?? round.abstract?.utc ?? ''))
+              round.notification = { ...decision, source }
+            return round
+          })
         const result = out.get(c.id) ?? []
         for (const r of rows.filter((r) => r.paper || r.abstract)) {
           if (

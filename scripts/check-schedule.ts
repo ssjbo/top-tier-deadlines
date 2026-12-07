@@ -1,3 +1,4 @@
+import { checkDashboard } from './check-dashboard'
 import { checkMap } from './check-map'
 import assert from 'node:assert/strict'
 import type { Page } from 'playwright'
@@ -7,6 +8,17 @@ import type { Snapshot } from '../src/model'
 export async function checkSchedule(page: Page) {
   const data: Snapshot = await (await page.request.get(new URL('deadlines.json', page.url()).href)).json()
   const byId = new Map(data.conferences.map((c) => [c.id, c]))
+  const sections = await page.locator('main > section').evaluateAll((nodes) => nodes.map((e) => e.id))
+  assert.deepEqual(sections, ['calendar', 'schedule'])
+  assert.equal(await page.locator('.hero-text, .hero, #collage, #toggle-groups, #month-events').count(), 0)
+  const opening = await page.evaluate(() => {
+    const grid = document.querySelector('#month-days')!.getBoundingClientRect()
+    const wrap = document.querySelector('#calendar > .wrap')!.getBoundingClientRect()
+    const map = document.querySelector('#map-section')!.getBoundingClientRect()
+    return { grid: grid.width, container: wrap.width, bottom: grid.bottom + scrollY, map: map.top + scrollY }
+  })
+  assert.ok(Math.abs(opening.grid - opening.container) < 1)
+  const counts = await checkDashboard(page, data)
   const rows = page.locator('#rows .conf-row:visible')
   assert.equal(await rows.count(), 194)
   const checked = await rows.evaluateAll((items) =>
@@ -39,8 +51,10 @@ export async function checkSchedule(page: Page) {
       )
       return {
         id: row.id.slice(4),
+        group: Number(row.closest('[data-group]')?.getAttribute('data-group')),
         year: Number(row.querySelector<HTMLElement>('.row-main')!.dataset.year),
         slot: Number(row.querySelector<HTMLElement>('.row-main')!.dataset.slot),
+        band: row.querySelector<HTMLElement>('.when')!.dataset.band,
         forecast: row.querySelector<HTMLElement>('.row-main')!.dataset.estimate === '1',
         name: title.innerText,
         field: field.innerText,
@@ -58,6 +72,14 @@ export async function checkSchedule(page: Page) {
   for (const item of checked) {
     const c = byId.get(item.id)!
     const selected = c.rounds.find((r) => r.year === item.year && r.slot === item.slot)
+    const r = (item.forecast ? c.estimates : c.rounds).find(
+      (r) => r.year === item.year && r.slot === item.slot,
+    )
+    const days = r?.paper ? (Date.parse(r.paper.utc) - Date.now()) / 86400000 : -1
+    assert.equal(
+      item.band,
+      days < 0 ? 'inactive' : days <= 7 ? 'week' : days <= 30 ? 'month' : days <= 60 ? 'two-months' : 'later',
+    )
     const official =
       !item.forecast && selected?.url && /^https?:\/\//.test(selected.url) ? selected.url : c.url
     assert.equal(item.href, new URL(official).href)
@@ -95,23 +117,36 @@ export async function checkSchedule(page: Page) {
     const gridCount = await page
       .locator('#month-days [data-count]')
       .evaluateAll((cells) => cells.reduce((a, c) => a + Number(c.getAttribute('data-count')), 0))
-    const listed = await page.locator('#month-events [data-occurrence]').count()
     assert.equal(gridCount, expectedCount)
-    assert.equal(listed, expectedCount)
-    assert.equal(await page.locator('#month-events .home-link').count(), expectedCount)
-    return { month: value, data: expectedCount, grid: gridCount, list: listed }
+    assert.equal(
+      (await page.locator('#month-total').innerText()).replace(/\s+/g, ' '),
+      '마감 ' + expectedCount + '건 한국 시간',
+    )
+    const cells = await page.locator('#month-days .date-cell').evaluateAll((es) =>
+      es.map((e) => ({
+        count: Number(e.getAttribute('data-count')),
+        chips: e.querySelectorAll('.day-chip').length,
+      })),
+    )
+    const width = page.viewportSize()!.width
+    const chipLimit = width < 640 ? 0 : width < 1100 ? 4 : 5
+    assert.ok(cells.every((c) => c.chips === Math.min(chipLimit, c.count)))
+    return { month: value, data: expectedCount, grid: gridCount }
   }
+  const now = Date.now()
+  const confirmed = checked
+    .filter((i) => i.group < 4)
+    .map((i) => {
+      const r = byId.get(i.id)!.rounds.find((r) => r.year === i.year && r.slot === i.slot)!
+      return Math.min(
+        ...[r.abstract, r.paper].filter((x) => x && Date.parse(x.utc) >= now).map((x) => Date.parse(x!.utc)),
+      )
+    })
+  assert.deepEqual(
+    confirmed,
+    [...confirmed].sort((a, b) => a - b),
+  )
   const current = await monthCount()
-  if (await page.locator('#month-pages').isVisible()) {
-    const top = page.locator('#month-events [data-occurrence]:visible').first()
-    const first = await top.getAttribute('data-occurrence')
-    await page.locator('#month-pages [data-next]').click()
-    assert.notEqual(await top.getAttribute('data-occurrence'), first)
-    await page.locator('#month-pages [data-prev]').click()
-    await page.locator('#month-pages [data-all]').click()
-    assert.equal(await page.locator('#all-items-content [data-occurrence]:visible').count(), current.data)
-    await page.locator('#all-items-close').click()
-  }
   let other
   if (await page.locator('#next-month').isEnabled()) {
     await page.locator('#next-month').click()
@@ -152,15 +187,18 @@ export async function checkSchedule(page: Page) {
   await monthCount(true, 1)
   assert.equal(await rows.count(), data.conferences.filter((c) => c.tier === 1).length)
   await page.locator('#clear').click()
+  await page.locator('#map-tab').click()
   const map = await checkMap(page, data)
+  await page.locator('#calendar-tab').click()
   return {
+    counts,
     map,
     width: page.viewportSize()?.width,
     visibleRows: checked.length,
     fullNames: checked.length,
     fields: checked.length,
     homeLinks: checked.length,
-    openGroups: await page.locator('#rows details[open]').count(),
+    confirmedAscending: confirmed.length,
     current,
     other,
   }

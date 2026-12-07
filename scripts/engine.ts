@@ -42,6 +42,14 @@ export function mergeRounds(...feeds: Round[][]) {
         merged.eventStart = old.eventStart
         merged.eventEnd = old.eventEnd
       }
+      if (
+        old &&
+        ((r.paper?.utc && old.paper?.utc === r.paper.utc) ||
+          (r.abstract?.utc && old.abstract?.utc === r.abstract.utc))
+      ) {
+        for (const kind of ['notification', 'cameraReady'] as const)
+          if (!merged[kind] && old[kind]) merged[kind] = old[kind]
+      }
       rounds.set(key, merged)
     }
   return [...rounds.values()].sort((a, b) => a.year - b.year || a.slot - b.slot)
@@ -62,6 +70,8 @@ export function classify(c: Conference, all: Round[], now: string, cancelled = n
         year,
         abstract: nextYear(r.abstract),
         paper: nextYear(r.paper),
+        notification: undefined,
+        cameraReady: undefined,
         event: '',
         place: '',
         eventStart: null,
