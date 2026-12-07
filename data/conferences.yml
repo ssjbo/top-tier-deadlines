@@ -1,0 +1,2742 @@
+- id: S001
+  abbr: AAAI
+  name: AAAI Conference on Artificial Intelligence
+  tier: 1
+  ai45: true
+  field: AI·기계학습
+  summary: 추론과 계획부터 학습과 응용까지 인공지능 전반을 다룬다.
+  keywords:
+    - 지식표현
+    - 탐색
+    - 기계학습
+    - 계획
+  url: https://aaai.org/conference/aaai/aaai-27/
+  aliases: []
+- id: S002
+  abbr: ACL
+  name: Annual Meeting of the Association for Computational Linguistics
+  tier: 1
+  ai45: true
+  field: 자연어처리·음성
+  summary: 언어의 구조와 의미를 계산 모델로 분석하고 생성하는 방법을 다룬다.
+  keywords:
+    - 자연어처리
+    - 기계번역
+    - 구문분석
+    - 언어모델
+  url: https://2027.aclweb.org/
+  aliases: []
+- id: S003
+  abbr: ASPLOS
+  name: Architectural Support for Programming Languages and Operating Systems
+  tier: 1
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 하드웨어 구조와 프로그래밍 언어, 운영체제를 함께 설계하는 방법을 연구한다.
+  keywords:
+    - 컴퓨터 구조
+    - 운영체제
+    - 컴파일러
+    - 공동 설계
+  url: https://www.asplos-conference.org/asplos2027/cfp/
+  aliases: []
+- id: S004
+  abbr: CAV
+  name: International Conference on Computer-Aided Verification
+  tier: 1
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 컴퓨터가 하드웨어와 소프트웨어의 성질을 자동 검증하는 방법을 연구한다.
+  keywords:
+    - 모델 검사
+    - 정리 증명
+    - 형식 검증
+    - 프로그램 합성
+  url: https://conferences.i-cav.org/2027/
+  aliases: []
+- id: S005
+  abbr: CCS
+  name: ACM Conference on Computer and Communications Security
+  tier: 1
+  ai45: false
+  field: 보안·암호
+  summary: 컴퓨팅 시스템과 통신의 보안 및 프라이버시를 연구한다.
+  keywords:
+    - 시스템 보안
+    - 프라이버시
+    - 인증
+    - 보안 분석
+  url: https://www.sigsac.org/ccs/CCS2027/
+  aliases: []
+- id: S006
+  abbr: CHI
+  name: ACM Conference on Human Factors in Computing Systems
+  tier: 1
+  ai45: false
+  field: HCI·VR/AR
+  summary: 사람이 컴퓨터를 쓰는 방식과 경험을 조사하고 새로운 인터페이스를 설계한다.
+  keywords:
+    - 사용자 경험
+    - HCI
+    - 접근성
+    - 상호작용 설계
+  url: https://chi2027.acm.org/
+  aliases: []
+- id: S007
+  abbr: CRYPTO
+  name: International Cryptology Conference
+  tier: 1
+  ai45: false
+  field: 보안·암호
+  summary: 암호 방식의 구성과 안전성을 증명하는 기초 연구를 다룬다.
+  keywords:
+    - 암호이론
+    - 영지식 증명
+    - 전자서명
+    - 안전성 증명
+  url: https://crypto.iacr.org/2026/
+  aliases: []
+- id: S008
+  abbr: CVPR
+  name: Conference on Computer Vision and Pattern Recognition
+  tier: 1
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 영상에서 물체와 장면을 인식하고 3차원 구조를 복원하는 방법을 연구한다.
+  keywords:
+    - 객체 인식
+    - 영상 분할
+    - 3D 비전
+    - 패턴인식
+  url: https://cvpr.thecvf.com/Conferences/2027
+  aliases: []
+- id: S009
+  abbr: EUROCRYPT
+  name: International Conference on the Theory and Applications of Cryptographic Techniques
+  tier: 1
+  ai45: false
+  field: 보안·암호
+  summary: 암호 프로토콜과 기본 암호 도구의 수학적 성질을 연구한다.
+  keywords:
+    - 공개키 암호
+    - 다자 계산
+    - 암호이론
+    - 양자내성 암호
+  url: https://eurocrypt.iacr.org/2027/
+  aliases: []
+- id: S010
+  abbr: FOCS
+  name: IEEE Symposium on Foundations of Computer Science
+  tier: 1
+  ai45: false
+  field: 이론·알고리즘
+  summary: 알고리즘과 계산 복잡도를 비롯한 컴퓨터과학의 수학적 토대를 연구한다.
+  keywords:
+    - 복잡도 이론
+    - 알고리즘
+    - 계산 한계
+    - 조합론
+  url: https://sanjeevkhanna.org/FOCS2026_CFP.html
+  aliases: []
+- id: S011
+  abbr: FSE
+  name: ACM International Conference on the Foundations of Software Engineering
+  tier: 1
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어를 체계적으로 만들고 진화시키는 원리와 실무 방법을 다룬다.
+  keywords:
+    - 개발 방법론
+    - 프로그램 분석
+    - 테스팅
+    - 소프트웨어 진화
+  url: https://conf.researchr.org/home/fse-2027
+  aliases:
+    - ESEC/FSE
+- id: S012
+  abbr: HPCA
+  name: IEEE International Symposium on High-Performance Computer Architecture
+  tier: 1
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 고성능 프로세서와 메모리 시스템의 구조적 개선을 다룬다.
+  keywords:
+    - 프로세서
+    - 메모리 계층
+    - 병렬 구조
+    - 가속기
+  url: https://conf.researchr.org/home/hpca-2027
+  aliases: []
+- id: S013
+  abbr: ICCV
+  name: International Conference on Computer Vision
+  tier: 1
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 이미지와 동영상의 시각 정보를 해석하고 생성하는 기법을 다룬다.
+  keywords:
+    - 장면 이해
+    - 동작 인식
+    - 다중 시점
+    - 영상 생성
+  url: https://iccv.thecvf.com/Conferences/2027
+  aliases: []
+- id: S014
+  abbr: ICML
+  name: International Conference on Machine Learning
+  tier: 1
+  ai45: true
+  field: AI·기계학습
+  summary: 데이터에서 학습하는 알고리즘의 원리와 성능을 연구한다.
+  keywords:
+    - 일반화
+    - 최적화
+    - 강화학습
+    - 표현학습
+  url: https://icml.cc/Conferences/2027
+  aliases: []
+- id: S015
+  abbr: ICSE
+  name: International Conference on Software Engineering
+  tier: 1
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어 개발과 유지보수를 개선하는 방법을 실증적·기술적으로 연구한다.
+  keywords:
+    - 소프트웨어 공학
+    - 테스팅
+    - 개발 도구
+    - 실증 연구
+  url: https://conf.researchr.org/home/icse-2027
+  aliases: []
+- id: S016
+  abbr: INFOCOM
+  name: IEEE Conference on Computer Communications
+  tier: 1
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 통신 네트워크의 성능과 자원 배분을 이론 및 실험으로 분석한다.
+  keywords:
+    - 통신망
+    - 라우팅
+    - 자원 할당
+    - 네트워크 최적화
+  url: https://infocom2027.ieee-infocom.org/
+  aliases: []
+- id: S017
+  abbr: ISCA
+  name: International Symposium on Computer Architecture
+  tier: 1
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 컴퓨터 시스템의 명령 실행과 데이터 이동을 좌우하는 구조를 연구한다.
+  keywords:
+    - 컴퓨터 구조
+    - 프로세서 설계
+    - 메모리
+    - 가속기
+  url: https://iscaconf.org/isca2027/
+  aliases: []
+- id: S018
+  abbr: KDD
+  name: ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+  tier: 1
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 대규모 데이터에서 의미 있는 패턴을 발견하고 실제 문제에 적용한다.
+  keywords:
+    - 지식발견
+    - 데이터마이닝
+    - 그래프 학습
+    - 추천
+  url: https://kdd2027.kdd.org/
+  aliases:
+    - SIGKDD
+- id: S019
+  abbr: MICRO
+  name: IEEE/ACM International Symposium on Microarchitecture
+  tier: 1
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 명령을 실행하는 프로세서 내부 구조와 최적화 기법을 다룬다.
+  keywords:
+    - 마이크로아키텍처
+    - 캐시
+    - 명령 실행
+    - 분기 예측
+  url: https://microarch.org/micro59/
+  aliases: []
+- id: S020
+  abbr: MobiCom
+  name: ACM International Conference on Mobile Computing and Networking
+  tier: 1
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 이동 환경에서 컴퓨팅과 무선 통신이 동작하는 방식을 연구한다.
+  keywords:
+    - 모바일 컴퓨팅
+    - 무선 통신
+    - 이동성
+    - 센싱
+  url: https://www.sigmobile.org/mobicom/2027/
+  aliases: []
+- id: S021
+  abbr: NeurIPS
+  name: Conference on Neural Information Processing Systems
+  tier: 1
+  ai45: true
+  field: AI·기계학습
+  summary: 신경망과 통계학습의 원리에서 대규모 학습 시스템까지 다룬다.
+  keywords:
+    - 딥러닝
+    - 확률모형
+    - 생성모델
+    - 최적화
+  url: https://neurips.cc/Conferences/2026
+  aliases:
+    - NIPS
+- id: S022
+  abbr: OOPSLA
+  name: Conference on Object-Oriented Programming, System, Languages, and Applications
+  tier: 1
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 프로그래밍 언어의 추상화와 이를 구현·분석하는 도구를 연구한다.
+  keywords:
+    - 언어 설계
+    - 객체지향
+    - 프로그램 분석
+    - 런타임
+  url: https://2027.splashcon.org/track/splashoopsla2027
+  aliases: []
+- id: S023
+  abbr: PLDI
+  name: SIGPLAN Conference on Programming Language Design and Implementation
+  tier: 1
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 프로그래밍 언어를 설계하고 컴파일러와 런타임으로 구현하는 방법을 다룬다.
+  keywords:
+    - 언어 설계
+    - 컴파일러
+    - 최적화
+    - 프로그램 분석
+  url: https://pldi27.sigplan.org/
+  aliases: []
+- id: S024
+  abbr: POPL
+  name: Symposium on Principles of Programming Languages
+  tier: 1
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 프로그램의 의미와 성질을 논리·수학적으로 설명하고 검증한다.
+  keywords:
+    - 의미론
+    - 타입 이론
+    - 프로그램 논리
+    - 검증
+  url: https://popl27.sigplan.org/
+  aliases: []
+- id: S025
+  abbr: RTSS
+  name: IEEE Real-Time Systems Symposium
+  tier: 1
+  ai45: false
+  field: 실시간·임베디드
+  summary: 주어진 시간 제약을 만족하도록 연산과 자원을 배치하는 방법을 다룬다.
+  keywords:
+    - 실시간 시스템
+    - 스케줄링
+    - 시간 보장
+    - 응답시간 분석
+  url: http://2026.rtss.org/
+  aliases: []
+- id: S026
+  abbr: S&P
+  name: IEEE Symposium on Security and Privacy
+  tier: 1
+  ai45: false
+  field: 보안·암호
+  summary: 안전한 시스템의 설계와 보안·프라이버시 속성의 검증을 다룬다.
+  keywords:
+    - 시스템 보안
+    - 프라이버시
+    - 프로토콜
+    - 형식 검증
+  url: https://sp2027.ieee-security.org/index.html
+  aliases:
+    - IEEE S&P
+- id: S027
+  abbr: SIGCOMM
+  name: ACM SIGCOMM Conference
+  tier: 1
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 네트워크의 구조와 프로토콜을 설계하고 실험으로 검증한다.
+  keywords:
+    - 인터넷 구조
+    - 혼잡 제어
+    - 라우팅
+    - 네트워크 측정
+  url: https://conferences.sigcomm.org/sigcomm/2027/
+  aliases: []
+- id: S028
+  abbr: SIGGRAPH (ASIA)
+  name: ACM SIG International Conference on Computer Graphics and Interactive Techniques (Asia)
+  tier: 1
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 컴퓨터 그래픽스와 인터랙티브 기술의 연구 및 제작 기법을 다룬다.
+  keywords:
+    - 렌더링
+    - 애니메이션
+    - 기하 모델링
+    - 물리 시뮬레이션
+  url: https://asia.siggraph.org/2026/about-the-event/siggraph-asia-2027/
+  aliases:
+    - ACM SIGGRAPH ASIA
+    - SIGGRAPH Asia
+- id: S029
+  abbr: SIGIR
+  name: ACM SIGIR Conference on Information Retrieval
+  tier: 1
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 사용자의 정보 요구에 맞는 자료를 찾아 순위를 정하는 방법을 연구한다.
+  keywords:
+    - 정보검색
+    - 랭킹
+    - 검색 평가
+    - 질의 이해
+  url: https://sigir2027.org/
+  aliases: []
+- id: S030
+  abbr: SIGMOD
+  name: International Conference on Management of Data
+  tier: 1
+  ai45: false
+  field: 데이터베이스
+  summary: 데이터를 효율적으로 저장하고 질의하는 시스템의 설계와 구현을 다룬다.
+  keywords:
+    - 쿼리 처리
+    - 트랜잭션
+    - 인덱스
+    - 데이터 관리
+  url: https://2027.sigmod.org/
+  aliases: []
+- id: S031
+  abbr: SOSP
+  name: ACM Symposium on Operating Systems Principles
+  tier: 1
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 운영체제와 분산 시스템의 구조적 원리 및 구현을 다룬다.
+  keywords:
+    - 운영체제
+    - 분산 시스템
+    - 스토리지
+    - 동시성
+  url: https://sigops.org/s/conferences/sosp/2026/index.html
+  aliases: []
+- id: S032
+  abbr: STOC
+  name: ACM Symposium on Theory of Computing
+  tier: 1
+  ai45: false
+  field: 이론·알고리즘
+  summary: 계산 문제를 효율적으로 풀 수 있는 조건과 근본적인 한계를 연구한다.
+  keywords:
+    - 계산 이론
+    - 알고리즘
+    - 복잡도
+    - 무작위화
+  url: https://acm-stoc.org/stoc2027/
+  aliases: []
+- id: S033
+  abbr: USENIX NSDI
+  name: USENIX Symposium on Networked Systems Design and Implementation
+  tier: 1
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 네트워크 기반 분산 시스템의 실제 설계와 구현을 연구한다.
+  keywords:
+    - 분산 시스템
+    - 네트워크 시스템
+    - 데이터센터
+    - 측정
+  url: https://www.usenix.org/conferences/byname/178
+  aliases:
+    - NSDI
+- id: S034
+  abbr: USENIX OSDI
+  name: USENIX Symposium on Operating Systems Design and Implementation
+  tier: 1
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 운영체제와 인프라의 설계 결정을 구현과 실험으로 평가한다.
+  keywords:
+    - 시스템 설계
+    - 운영체제
+    - 분산 처리
+    - 성능 측정
+  url: https://www.usenix.org/conference/osdi27
+  aliases:
+    - OSDI
+- id: S035
+  abbr: VIS
+  name: IEEE Visualization
+  tier: 1
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 데이터의 구조와 패턴을 시각적으로 탐색하고 이해하는 방법을 연구한다.
+  keywords:
+    - 정보 시각화
+    - 과학 시각화
+    - 시각 분석
+    - 지각
+  url: https://ieeevis.org/year/2026/welcome
+  aliases:
+    - IEEE VIS
+- id: S036
+  abbr: VLDB
+  name: International Conference on Very Large Databases
+  tier: 1
+  ai45: false
+  field: 데이터베이스
+  summary: 대용량 데이터베이스의 구조와 처리 성능, 운영 방식을 다룬다.
+  keywords:
+    - 분산 데이터베이스
+    - 질의 최적화
+    - 저장 엔진
+    - 분석 처리
+  url: https://www.vldb.org/2027/
+  aliases: []
+- id: S037
+  abbr: WWW
+  name: ACM Web Conference
+  tier: 1
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 웹의 구조와 정보 유통, 웹 기반 서비스의 동작을 분석한다.
+  keywords:
+    - 웹 마이닝
+    - 웹 그래프
+    - 웹 검색
+    - 소셜 웹
+  url: https://www2027.thewebconf.org/
+  aliases:
+    - The Web Conference
+- id: S038
+  abbr: ASE
+  name: IEEE/ACM International Conference on Automated Software Engineering
+  tier: 2
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어 개발 활동을 자동화하는 기법과 도구를 연구한다.
+  keywords:
+    - 자동화
+    - 프로그램 수리
+    - 테스트 생성
+    - 코드 분석
+  url: https://conf.researchr.org/home/ase-2026
+  aliases: []
+- id: S039
+  abbr: CIKM
+  name: ACM Conference on Information and Knowledge Management
+  tier: 2
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 다양한 정보원에서 지식을 추출하고 관리하며 검색하는 방법을 다룬다.
+  keywords:
+    - 지식 관리
+    - 정보검색
+    - 지식 그래프
+    - 데이터마이닝
+  url: https://cikm2026.diag.uniroma1.it/
+  aliases: []
+- id: S040
+  abbr: COLT
+  name: Annual Conference on Computational Learning Theory
+  tier: 2
+  ai45: true
+  field: AI·기계학습
+  summary: 어떤 조건에서 얼마나 많은 데이터로 학습할 수 있는지 분석한다.
+  keywords:
+    - 표본 복잡도
+    - 온라인 학습
+    - 학습 이론
+    - 일반화 경계
+  url: https://learningtheory.org/colt2027/
+  aliases: []
+- id: S041
+  abbr: CoNEXT
+  name: International Conference on Emerging Networking Experiments and Technologies
+  tier: 2
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 차세대 네트워크 기술을 실험하고 새 구조와 프로토콜을 평가한다.
+  keywords:
+    - 네트워크 실험
+    - 프로토콜
+    - 인터넷 구조
+    - 전송 제어
+  url: https://conferences.sigcomm.org/co-next/2027/#!/home
+  aliases: []
+- id: S042
+  abbr: CSCW
+  name: ACM Conference on Computer-Supported Cooperative Work
+  tier: 2
+  ai45: false
+  field: HCI·VR/AR
+  summary: 사람들이 기술을 매개로 협업하고 공동체를 이루는 과정을 연구한다.
+  keywords:
+    - 협업
+    - 소셜 컴퓨팅
+    - 온라인 공동체
+    - 현장 연구
+  url: https://cscw.acm.org/2027/
+  aliases: []
+- id: S043
+  abbr: DAC
+  name: Design Automation Conference
+  tier: 2
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 칩과 전자 시스템 설계를 자동화하는 도구와 방법론을 연구한다.
+  keywords:
+    - EDA
+    - 논리 합성
+    - 물리 설계
+    - 설계 검증
+  url: https://dac.com/2027/authors/call-for-contributions
+  aliases: []
+- id: S044
+  abbr: ECCV
+  name: European Conference on Computer Vision
+  tier: 2
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 시각적 표현과 영상 기하를 바탕으로 장면을 이해하는 연구를 다룬다.
+  keywords:
+    - 영상 기하
+    - 3D 복원
+    - 표현학습
+    - 비디오 이해
+  url: https://eccv.ecva.net/
+  aliases: []
+- id: S045
+  abbr: EMNLP
+  name: Empirical Methods in Natural Language Processing
+  tier: 2
+  ai45: true
+  field: 자연어처리·음성
+  summary: 언어 데이터를 이용해 가설과 모델을 실험적으로 검증한다.
+  keywords:
+    - 말뭉치
+    - 언어모델
+    - 정보추출
+    - 평가
+  url: https://2026.emnlp.org/
+  aliases: []
+- id: S046
+  abbr: EuroSys
+  name: European Conference on Computer Systems
+  tier: 2
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 컴퓨팅 시스템의 구조와 운영을 실제 구현 및 워크로드로 연구한다.
+  keywords:
+    - 운영체제
+    - 클라우드
+    - 분산 시스템
+    - 스토리지
+  url: https://2027.eurosys.org/
+  aliases: []
+- id: S047
+  abbr: HPDC
+  name: IEEE International Symposium on High Performance Distributed Computing
+  tier: 2
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 분산된 자원을 모아 고성능 작업을 처리하는 인프라를 연구한다.
+  keywords:
+    - 고성능 분산 처리
+    - 자원 관리
+    - 워크플로
+    - 과학 계산
+  url: https://hpdc.sci.utah.edu/2027/
+  aliases: []
+- id: S048
+  abbr: ICCAD
+  name: IEEE/ACM International Conference on Computer-Aided Design
+  tier: 2
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 집적회로 설계를 위한 알고리즘과 컴퓨터 지원 도구를 다룬다.
+  keywords:
+    - 회로 설계
+    - 배치 배선
+    - 설계 최적화
+    - 타이밍 분석
+  url: https://iccad.com/2026
+  aliases: []
+- id: S049
+  abbr: ICDCS
+  name: IEEE International Conference on Distributed Computing Systems
+  tier: 2
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 분산 환경에서 서비스를 구축하고 자원을 배치하는 기술을 다룬다.
+  keywords:
+    - 분산 컴퓨팅
+    - 클라우드
+    - 분산 저장
+    - 자원 관리
+  url: https://icdcs2027.icdcs.org/
+  aliases: []
+- id: S050
+  abbr: ICDE
+  name: IEEE International Conference on Data Engineering
+  tier: 2
+  ai45: false
+  field: 데이터베이스
+  summary: 데이터 파이프라인과 데이터베이스 시스템을 설계하고 평가한다.
+  keywords:
+    - 데이터 공학
+    - 질의 처리
+    - 데이터 통합
+    - 스트림 처리
+  url: https://icde2027.github.io/
+  aliases: []
+- id: S051
+  abbr: ICDM
+  name: IEEE International Conference on Data Mining
+  tier: 2
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 복잡한 데이터에서 패턴을 추출하는 알고리즘과 그 응용을 다룬다.
+  keywords:
+    - 군집화
+    - 이상 탐지
+    - 그래프 마이닝
+    - 패턴 분석
+  url: https://icdm2027-website.onrender.com/
+  aliases: []
+- id: S052
+  abbr: ICFP
+  name: International Conference on Functional Programming
+  tier: 2
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 함수형 프로그래밍의 언어 원리와 구현, 응용을 다룬다.
+  keywords:
+    - 함수형 언어
+    - 타입 시스템
+    - 의미론
+    - 컴파일러
+  url: https://icfp27.sigplan.org/
+  aliases: []
+- id: S053
+  abbr: IJCAI
+  name: International Joint Conference on Artificial Intelligence
+  tier: 2
+  ai45: true
+  field: AI·기계학습
+  summary: 학습과 논리적 추론을 결합해 지능적인 의사결정 문제를 푼다.
+  keywords:
+    - 탐색
+    - 계획
+    - 멀티에이전트
+    - 지식표현
+  url: https://2027.ijcai.org/
+  aliases: []
+- id: S054
+  abbr: IPSN
+  name: ACM/IEEE International Conference on Information Processing in Sensor Networks
+  tier: 2
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 네트워크로 연결된 센서의 데이터를 수집하고 처리하는 방법을 다룬다.
+  keywords:
+    - 분산 센싱
+    - 정보처리
+    - 위치 추정
+    - 센서 시스템
+  url: https://ipsn.acm.org/2024/
+  aliases: []
+- id: S055
+  abbr: ISSTA
+  name: ACM International Symposium on Software Testing and Analysis
+  tier: 2
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어 결함을 찾고 동작을 분석하는 테스트 방법을 연구한다.
+  keywords:
+    - 소프트웨어 테스트
+    - 프로그램 분석
+    - 테스트 생성
+    - 검증
+  url: https://conf.researchr.org/home/issta-2027
+  aliases: []
+- id: S056
+  abbr: LICS
+  name: ACM/IEEE Symposium on Logic in Computer Science
+  tier: 2
+  ai45: false
+  field: 이론·알고리즘
+  summary: 계산 문제를 기술하고 증명하기 위한 논리학적 방법을 연구한다.
+  keywords:
+    - 계산 논리
+    - 증명 이론
+    - 유한 모델
+    - 의미론
+  url: https://lics.siglog.org/lics27/
+  aliases: []
+- id: S057
+  abbr: MM
+  name: ACM Multimedia Conference
+  tier: 2
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 영상과 음성, 텍스트를 함께 표현하고 처리하는 멀티미디어 기술을 다룬다.
+  keywords:
+    - 멀티모달 학습
+    - 미디어 검색
+    - 영상 이해
+    - 미디어 시스템
+  url: https://2027.acmmm.org/
+  aliases:
+    - ACM MM
+- id: S058
+  abbr: MobiHoc
+  name: ACM International Symposium on Mobile Ad Hoc Networking and Computing
+  tier: 2
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 이동하는 노드가 스스로 구성하는 네트워크의 동작을 다룬다.
+  keywords:
+    - 애드혹 네트워크
+    - 이동성
+    - 무선 자원
+    - 분산 알고리즘
+  url: https://www.sigmobile.org/mobihoc/2026/
+  aliases: []
+- id: S059
+  abbr: MobiSys
+  name: ACM International Conference on Mobile Systems, Application and Services
+  tier: 2
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 모바일 장치와 무선 인프라에서 작동하는 시스템과 응용을 연구한다.
+  keywords:
+    - 모바일 시스템
+    - 에너지 효율
+    - 센싱
+    - 무선 장치
+  url: https://www.sigmobile.org/mobisys/2027/
+  aliases: []
+- id: S060
+  abbr: NAACL
+  name: Conference of the North American Chapter of the Association for Computational Linguistics
+  tier: 2
+  ai45: true
+  field: 자연어처리·음성
+  summary: 자연어를 이해하고 생성하는 시스템과 언어학적 분석을 다룬다.
+  keywords:
+    - 언어 이해
+    - 대화
+    - 기계번역
+    - 다국어 처리
+  url: https://2027.naacl.org/
+  aliases: []
+- id: S061
+  abbr: NDSS
+  name: Network and Distributed System Security Symposium
+  tier: 2
+  ai45: false
+  field: 보안·암호
+  summary: 네트워크와 분산 시스템의 안전성을 분석하고 보호하는 방법을 다룬다.
+  keywords:
+    - 네트워크 보안
+    - 분산 시스템
+    - 인터넷 측정
+    - 인증
+  url: https://www.ndss-symposium.org/ndss2027/
+  aliases: []
+- id: S062
+  abbr: PACT
+  name: International Conference on Parallel Architectures and Compilation Techniques
+  tier: 2
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 병렬 아키텍처와 컴파일 기술을 결합해 프로그램 실행을 개선한다.
+  keywords:
+    - 병렬 아키텍처
+    - 컴파일러
+    - 코드 최적화
+    - 가속기
+  url: https://pact2026.github.io/
+  aliases: []
+- id: S063
+  abbr: PerCom
+  name: IEEE International Conference on Pervasive Computing and Communications
+  tier: 2
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 생활 환경에서 상황을 감지하고 연결되는 퍼베이시브 시스템을 연구한다.
+  keywords:
+    - 퍼베이시브 컴퓨팅
+    - 상황 인식
+    - 모바일 센싱
+    - 무선 통신
+  url: https://percom.org/
+  aliases: []
+- id: S064
+  abbr: PODC
+  name: ACM Symposium on Principles of Distributed Computing
+  tier: 2
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 여러 노드가 정보를 교환하며 협력하는 분산 계산의 이론을 연구한다.
+  keywords:
+    - 합의
+    - 분산 알고리즘
+    - 통신 복잡도
+    - 결함 허용
+  url: https://www.podc.org/podc2026/
+  aliases: []
+- id: S065
+  abbr: PODS
+  name: ACM Symposium on Principles of Database Systems
+  tier: 2
+  ai45: false
+  field: 데이터베이스
+  summary: 데이터베이스의 언어와 질의, 일관성을 수학적으로 분석한다.
+  keywords:
+    - 질의 복잡도
+    - 관계 이론
+    - 데이터 논리
+    - 일관성
+  url: https://2027.sigmod.org/
+  aliases: []
+- id: S066
+  abbr: PPoPP
+  name: ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming
+  tier: 2
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 병렬 프로그램을 쉽게 작성하고 효율적으로 실행하는 원리와 기법을 다룬다.
+  keywords:
+    - 병렬 프로그래밍
+    - 동기화
+    - 런타임
+    - 동시성
+  url: https://ppopp27.sigplan.org/
+  aliases: []
+- id: S067
+  abbr: RTAS
+  name: IEEE Real-Time and Embedded Technology and Applications Symposium
+  tier: 2
+  ai45: false
+  field: 실시간·임베디드
+  summary: 실시간 요구사항을 갖는 임베디드 시스템의 구현과 평가를 다룬다.
+  keywords:
+    - 실시간 응용
+    - 임베디드 시스템
+    - 지연 분석
+    - 스케줄링
+  url: https://rtas.org/
+  aliases: []
+- id: S068
+  abbr: SC
+  name: ACM/IEEE International Conference for High Performance Computing, Networking, Storage, and Analysis
+  tier: 2
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 슈퍼컴퓨터에서 대규모 과학 계산을 실행하는 기술과 성능을 연구한다.
+  keywords:
+    - 슈퍼컴퓨팅
+    - 병렬 계산
+    - 고속 네트워크
+    - 과학 응용
+  url: https://sc27.supercomputing.org/
+  aliases: []
+- id: S069
+  abbr: SenSys
+  name: ACM Conference on Embedded Networked Sensor Systems
+  tier: 2
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 현장에 배치하는 센서 네트워크와 임베디드 시스템의 동작을 연구한다.
+  keywords:
+    - 센서 네트워크
+    - 저전력 통신
+    - 임베디드 시스템
+    - 현장 측정
+  url: https://sensys.acm.org/2027/
+  aliases: []
+- id: S070
+  abbr: SIGMETRICS
+  name: ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems
+  tier: 2
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 컴퓨팅 시스템의 성능을 측정하고 확률적 모델로 설명한다.
+  keywords:
+    - 대기행렬
+    - 성능 모델링
+    - 측정
+    - 워크로드
+  url: https://www.sigmetrics.org/sigmetrics2027/
+  aliases: []
+- id: S071
+  abbr: SoCG
+  name: (ACM) Annual Symposium on Computational Geometry
+  tier: 2
+  ai45: false
+  field: 이론·알고리즘
+  summary: 점과 선, 곡면 등 기하 객체에 대한 계산 문제를 연구한다.
+  keywords:
+    - 계산기하
+    - 기하 알고리즘
+    - 위상
+    - 자료구조
+  url: https://cgweek27.computational-geometry.org/
+  aliases: []
+- id: S072
+  abbr: SODA
+  name: ACM-SIAM Symposium on Discrete Algorithms
+  tier: 2
+  ai45: false
+  field: 이론·알고리즘
+  summary: 이산 구조에 관한 문제를 푸는 알고리즘의 설계와 분석을 다룬다.
+  keywords:
+    - 이산 알고리즘
+    - 그래프
+    - 근사 알고리즘
+    - 자료구조
+  url: https://www.siam.org/conferences-events/siam-conferences/soda27/
+  aliases: []
+- id: S073
+  abbr: SPAA
+  name: ACM Symposium on Parallelism in Algorithms and Architectures
+  tier: 2
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 병렬 프로그램의 성능을 알고리즘과 아키텍처 관점에서 분석한다.
+  keywords:
+    - 병렬 알고리즘
+    - 작업 복잡도
+    - 병렬 아키텍처
+    - 동시성
+  url: https://spaa.acm.org/
+  aliases: []
+- id: S074
+  abbr: UAI
+  name: Conference on Uncertainty in Artificial Intelligence
+  tier: 2
+  ai45: true
+  field: AI·기계학습
+  summary: 불확실한 관측을 바탕으로 추론하고 결정하는 방법을 연구한다.
+  keywords:
+    - 인과추론
+    - 그래프 모형
+    - 베이즈 추론
+    - 의사결정
+  url: https://www.auai.org/uai2026/
+  aliases: []
+- id: S075
+  abbr: UbiComp
+  name: ACM International Joint Conference on Pervasive and Ubiquitous Computing
+  tier: 2
+  ai45: false
+  field: HCI·VR/AR
+  summary: 일상 환경에 스며든 센서와 컴퓨팅이 사람의 활동을 지원하는 방식을 다룬다.
+  keywords:
+    - 유비쿼터스 컴퓨팅
+    - 웨어러블
+    - 상황 인식
+    - 센싱
+  url: https://sigchi.org/events/ubicomp-2027/
+  aliases:
+    - UbiComp/ISWC
+- id: S076
+  abbr: UIST
+  name: ACM Symposium on User Interface Software and Technology
+  tier: 2
+  ai45: false
+  field: HCI·VR/AR
+  summary: 새로운 입력 장치와 상호작용 기술, 인터페이스 도구를 만든다.
+  keywords:
+    - 입력 장치
+    - 인터페이스 도구
+    - 혼합현실
+    - 상호작용
+  url: https://uist.acm.org/2027/
+  aliases: []
+- id: S077
+  abbr: USENIX ATC
+  name: USENIX Annual Technical Conference
+  tier: 2
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 실제 환경에서 검증한 시스템 소프트웨어와 운영 경험을 공유한다.
+  keywords:
+    - 시스템 구현
+    - 운영체제
+    - 성능 측정
+    - 인프라
+  url: https://www.usenix.org/conferences/byname/131
+  aliases:
+    - ATC
+    - SIGOPS ATC
+- id: S078
+  abbr: USENIX FAST
+  name: USENIX Conference on File and Storage Technologies
+  tier: 2
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 파일 시스템과 저장 장치의 성능, 일관성, 신뢰성을 연구한다.
+  keywords:
+    - 파일 시스템
+    - 스토리지
+    - 데이터 복구
+    - 입출력
+  url: https://www.usenix.org/conference/fast28
+  aliases:
+    - FAST
+- id: S079
+  abbr: USENIX Security
+  name: USENIX Security Symposium
+  tier: 2
+  ai45: false
+  field: 보안·암호
+  summary: 실제로 운영되는 시스템의 보안과 방어 기술을 측정하고 평가한다.
+  keywords:
+    - 운영체제 보안
+    - 네트워크 방어
+    - 보안 측정
+    - 프라이버시
+  url: https://www.usenix.org/conference/usenixsecurity27
+  aliases:
+    - USENIX Security Symposium
+- id: S080
+  abbr: VR
+  name: IEEE Virtual Reality Conference
+  tier: 2
+  ai45: false
+  field: HCI·VR/AR
+  summary: 가상환경의 몰입과 지각을 높이는 디스플레이 및 상호작용 기법을 연구한다.
+  keywords:
+    - 가상현실
+    - 몰입
+    - 입체 디스플레이
+    - 3D 상호작용
+  url: https://ieeevr.org/2027/
+  aliases:
+    - IEEE VR
+- id: S081
+  abbr: WSDM
+  name: ACM International Conference on Web Search and Data Mining
+  tier: 2
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 웹 규모의 검색과 데이터 분석을 사용자 행동 자료와 함께 연구한다.
+  keywords:
+    - 웹 검색
+    - 랭킹
+    - 추천
+    - 사용자 모델
+  url: https://wsdm-conference.org/2027/
+  aliases: []
+- id: S082
+  abbr: AAMAS
+  name: International Conference on Autonomous Agents and Multi-agent Systems
+  tier: 3
+  ai45: true
+  field: AI·기계학습
+  summary: 독립적으로 행동하는 에이전트들이 협력하고 경쟁하는 과정을 연구한다.
+  keywords:
+    - 멀티에이전트
+    - 게임이론
+    - 협상
+    - 분산 의사결정
+  url: https://warwick.ac.uk/fac/sci/dcs/aamas2027/
+  aliases: []
+- id: S083
+  abbr: ACCV
+  name: Asian Conference on Computer Vision
+  tier: 3
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 아시아 컴퓨터 비전 커뮤니티를 중심으로 영상 분석 이론과 응용을 공유한다.
+  keywords:
+    - 객체 검출
+    - 영상 분할
+    - 동작 분석
+    - 3D 인식
+  url: https://accv2026.org/
+  aliases: []
+- id: S084
+  abbr: ACSAC
+  name: ACM Annual Computer Security Applications Conference
+  tier: 3
+  ai45: false
+  field: 보안·암호
+  summary: 현장에서 사용할 수 있는 정보보호 기술의 설계와 평가를 다룬다.
+  keywords:
+    - 응용 보안
+    - 접근 제어
+    - 방어 체계
+    - 보안 평가
+  url: https://www.acsac.org/2026/
+  aliases: []
+- id: S085
+  abbr: AISTATS
+  name: International Conference on Artificial Intelligence and Statistics
+  tier: 3
+  ai45: true
+  field: AI·기계학습
+  summary: 통계적 추론과 기계학습이 만나는 이론 및 알고리즘을 다룬다.
+  keywords:
+    - 베이즈 통계
+    - 확률모형
+    - 인과추론
+    - 통계학습
+  url: https://virtual.aistats.org/Conferences/2027
+  aliases: []
+- id: S086
+  abbr: ASIACCS
+  name: ACM Symposium on Information, Computer and Communications Security
+  tier: 3
+  ai45: false
+  field: 보안·암호
+  summary: 컴퓨팅 및 통신 환경에서 정보를 보호하는 방법과 그 효과를 연구한다.
+  keywords:
+    - 통신 보안
+    - 프라이버시
+    - 인증
+    - 시스템 방어
+  url: https://asiaccs2027.cityu.edu.mo/index.html
+  aliases: []
+- id: S087
+  abbr: ASIACRYPT
+  name: International Conference on the Theory and Application of Cryptology and Information Security
+  tier: 3
+  ai45: false
+  field: 보안·암호
+  summary: 대칭키·공개키 암호에서 고급 암호 프로토콜까지 다룬다.
+  keywords:
+    - 대칭키 암호
+    - 공개키 암호
+    - 암호 프로토콜
+    - 안전성
+  url: https://asiacrypt.iacr.org/2026/
+  aliases: []
+- id: S088
+  abbr: CASES
+  name: International Conference on Compilers, Architecture, and Synthesis for Embedded Systems
+  tier: 3
+  ai45: false
+  field: 실시간·임베디드
+  summary: 임베디드 컴퓨팅을 위한 컴파일러와 아키텍처, 합성 기법을 연구한다.
+  keywords:
+    - 임베디드 컴파일러
+    - 아키텍처 합성
+    - 최적화
+    - 가속기
+  url: https://esweek.org/cases/
+  aliases: []
+- id: S089
+  abbr: CC
+  name: International Conference on Compiler Construction
+  tier: 3
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 프로그램을 다른 표현으로 번역하고 효율적인 실행 코드를 생성하는 기법을 다룬다.
+  keywords:
+    - 컴파일러
+    - 중간 표현
+    - 코드 생성
+    - 최적화
+  url: https://conf.researchr.org/home/CC-2027
+  aliases: []
+- id: S090
+  abbr: CCC
+  name: Computational Complexity Conference
+  tier: 3
+  ai45: false
+  field: 이론·알고리즘
+  summary: 계산을 수행하는 데 필요한 시간과 공간 등 자원의 한계를 분석한다.
+  keywords:
+    - 계산 복잡도
+    - 회로 복잡도
+    - 하한
+    - 계산 모형
+  url: https://computationalcomplexity.org/Archive/2027/cfp.html
+  aliases: []
+- id: S091
+  abbr: CGO
+  name: International Symposium on Code Generation and Optimization
+  tier: 3
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 소프트웨어 실행을 개선하는 코드 생성과 최적화 기법을 연구한다.
+  keywords:
+    - 코드 생성
+    - 동적 최적화
+    - 프로파일링
+    - 컴파일러
+  url: https://conf.researchr.org/home/cgo-2027
+  aliases:
+    - IEEE/ACM CGO
+- id: S092
+  abbr: CODES
+  name: International Conference on Hardware/Software Codesign and System Synthesis
+  tier: 3
+  ai45: false
+  field: 실시간·임베디드
+  summary: 임베디드 시스템의 하드웨어와 소프트웨어를 함께 설계하고 합성한다.
+  keywords:
+    - 공동 설계
+    - 시스템 합성
+    - 기능 분할
+    - 설계 공간 탐색
+  url: https://esweek.org/codes_isss_cfp/
+  aliases:
+    - CODES+ISSS
+- id: S093
+  abbr: COLING
+  name: International Conference on Computational Linguistics
+  tier: 3
+  ai45: true
+  field: 자연어처리·음성
+  summary: 언어학과 컴퓨터과학을 연결해 언어의 형태와 의미를 모델링한다.
+  keywords:
+    - 전산언어학
+    - 의미 분석
+    - 형태 분석
+    - 다국어 모델
+  url: https://2027.coling-iccl.org/
+  aliases: []
+- id: S094
+  abbr: DATE
+  name: Design Automation and Test in Europe Conference
+  tier: 3
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 전자 시스템의 설계에서 검증과 테스트까지 이어지는 과정을 연구한다.
+  keywords:
+    - 설계 자동화
+    - 회로 테스트
+    - 시스템 설계
+    - 검증
+  url: https://www.date-conference.com/call-for-papers
+  aliases: []
+- id: S095
+  abbr: DISC
+  name: International Symposium on Distributed Computing
+  tier: 3
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 분산 알고리즘의 정확성과 효율, 계산 가능성의 경계를 분석한다.
+  keywords:
+    - 분산 이론
+    - 공유 메모리
+    - 메시지 전달
+    - 동기화
+  url: https://www.disc-conference.org/
+  aliases: []
+- id: S096
+  abbr: DSN
+  name: IEEE/IFIP International Conference on Dependable Systems and Networks
+  tier: 3
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 장애가 발생해도 동작하는 시스템과 네트워크를 설계하고 검증한다.
+  keywords:
+    - 결함 허용
+    - 신뢰성
+    - 가용성
+    - 장애 분석
+  url: https://dsn2027-berlin.github.io/
+  aliases: []
+- id: S097
+  abbr: EACL
+  name: European Association for Computational Linguistics
+  tier: 3
+  ai45: true
+  field: 자연어처리·음성
+  summary: 다양한 언어의 의미와 구조를 분석하는 전산언어학 연구를 다룬다.
+  keywords:
+    - 다국어 처리
+    - 언어모델
+    - 형태론
+    - 자연어 생성
+  url: https://2027.eacl.org/
+  aliases: []
+- id: S098
+  abbr: ECOOP
+  name: European Conference on Object Oriented Programming
+  tier: 3
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 객체지향을 비롯한 언어 추상화와 프로그램 구성 방식을 연구한다.
+  keywords:
+    - 객체지향
+    - 언어 설계
+    - 프로그램 분석
+    - 타입 시스템
+  url: https://2027.ecoop.org/
+  aliases: []
+- id: S099
+  abbr: EDBT
+  name: International Conference on Extending Database Technology
+  tier: 3
+  ai45: false
+  field: 데이터베이스
+  summary: 데이터베이스 기술을 확장하는 저장·검색·분석 기법을 연구한다.
+  keywords:
+    - 데이터 관리
+    - 질의 최적화
+    - 색인
+    - 데이터 통합
+  url: https://edbticdt2027.github.io/
+  aliases: []
+- id: S100
+  abbr: EG
+  name: European Association for Computer Graphics
+  tier: 3
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 기하 모델링과 영상 합성, 애니메이션 등 그래픽스 전반을 다룬다.
+  keywords:
+    - 컴퓨터 그래픽스
+    - 렌더링
+    - 기하 처리
+    - 애니메이션
+  url: https://eg2027.isti.cnr.it/
+  aliases:
+    - Eurographics
+- id: S101
+  abbr: EMSOFT
+  name: ACM Conference on Embedded Software
+  tier: 3
+  ai45: false
+  field: 실시간·임베디드
+  summary: 임베디드 소프트웨어의 모델링과 설계, 분석 기법을 연구한다.
+  keywords:
+    - 임베디드 소프트웨어
+    - 모델 기반 설계
+    - 검증
+    - 제어
+  url: https://esweek.org/emsoft/
+  aliases: []
+- id: S102
+  abbr: ESA
+  name: European Symposium on Algorithms
+  tier: 3
+  ai45: false
+  field: 이론·알고리즘
+  summary: 알고리즘을 설계하고 이론적인 성능과 실제 구현 결과를 분석한다.
+  keywords:
+    - 알고리즘 설계
+    - 자료구조
+    - 그래프 알고리즘
+    - 알고리즘 공학
+  url: https://algo-conference.org/2026/esa/
+  aliases: []
+- id: S103
+  abbr: ESOP
+  name: European Symposium on Programming
+  tier: 3
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 프로그래밍 언어와 시스템의 원리 및 그 수학적 기초를 연구한다.
+  keywords:
+    - 프로그래밍 언어
+    - 의미론
+    - 프로그램 논리
+    - 타입 이론
+  url: https://etaps.org/conferences/esop/
+  aliases: []
+- id: S104
+  abbr: ESORICS
+  name: European Symposium on Research in Computer Security
+  tier: 3
+  ai45: false
+  field: 보안·암호
+  summary: 컴퓨터 시스템과 데이터의 기밀성·무결성을 확보하는 연구를 다룬다.
+  keywords:
+    - 정보보호
+    - 접근 제어
+    - 보안 프로토콜
+    - 프라이버시
+  url: https://sites.google.com/di.uniroma1.it/esorics2026/home
+  aliases: []
+- id: S105
+  abbr: EuroS&P
+  name: IEEE European Symposium on Security and Privacy
+  tier: 3
+  ai45: false
+  field: 보안·암호
+  summary: 컴퓨터 보안과 프라이버시 문제를 이론과 실험으로 분석한다.
+  keywords:
+    - 보안 측정
+    - 프라이버시
+    - 시스템 보안
+    - 인증
+  url: https://eurosp2027.ieee-security.org/
+  aliases: []
+- id: S106
+  abbr: EuroVis
+  name: Eurographics Conference on Visualization
+  tier: 3
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 시각적 표현이 데이터 분석과 의사결정에 미치는 효과를 연구한다.
+  keywords:
+    - 시각화 설계
+    - 과학 시각화
+    - 시각 분석
+    - 사용자 평가
+  url: https://eurovis27.github.io/web/
+  aliases: []
+- id: S107
+  abbr: FC
+  name: Financial Cryptography and Data Security
+  tier: 3
+  ai45: false
+  field: 보안·암호
+  summary: 금융과 상거래에 쓰이는 암호 프로토콜과 신뢰 구조를 연구한다.
+  keywords:
+    - 금융 암호
+    - 디지털 결제
+    - 블록체인
+    - 프라이버시
+  url: https://fc27.ifca.ai/
+  aliases: []
+- id: S108
+  abbr: ICALP
+  name: International Colloquium on Automata, Languages and Programming
+  tier: 3
+  ai45: false
+  field: 이론·알고리즘
+  summary: 알고리즘과 자동자, 프로그래밍의 이론적 기반을 폭넓게 다룬다.
+  keywords:
+    - 알고리즘
+    - 자동자
+    - 형식 언어
+    - 계산 복잡도
+  url: https://icalp.uj.edu.pl/
+  aliases: []
+- id: S109
+  abbr: ICLR
+  name: International Conference on Learning Representations
+  tier: 3
+  ai45: true
+  field: AI·기계학습
+  summary: 모델이 데이터의 구조를 어떻게 표현하고 학습하는지 살핀다.
+  keywords:
+    - 표현학습
+    - 딥러닝
+    - 생성모델
+    - 자기지도학습
+  url: https://iclr.cc/Conferences/2027
+  aliases: []
+- id: S110
+  abbr: ICNP
+  name: IEEE International Conference on Network Protocols
+  tier: 3
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 통신 규약의 설계와 구현, 정확성 및 성능 분석을 다룬다.
+  keywords:
+    - 네트워크 프로토콜
+    - 라우팅
+    - 전송 계층
+    - 성능 평가
+  url: https://icnp26.cs.ucr.edu/
+  aliases: []
+- id: S111
+  abbr: ICPP
+  name: International Conference on Parallel Processing
+  tier: 3
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 병렬 계산을 지원하는 알고리즘과 아키텍처, 응용을 다룬다.
+  keywords:
+    - 병렬 처리
+    - 프로세서 구조
+    - 스케줄링
+    - 분산 실행
+  url: https://icpp2026.github.io/
+  aliases: []
+- id: S112
+  abbr: ICRA
+  name: IEEE International Conference on Robotics and Automation
+  tier: 3
+  ai45: true
+  field: 로보틱스
+  summary: 로봇의 감지와 제어부터 자동화 시스템의 구현까지 다룬다.
+  keywords:
+    - 로봇 조작
+    - 경로 계획
+    - 제어
+    - 자율주행
+  url: https://2027.ieee-icra.org/
+  aliases: []
+- id: S113
+  abbr: ICS
+  name: ACM International Conference on Supercomputing
+  tier: 3
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 슈퍼컴퓨팅 시스템의 구조와 병렬 소프트웨어 및 응용 성능을 연구한다.
+  keywords:
+    - 고성능 컴퓨팅
+    - 병렬 알고리즘
+    - 컴파일러
+    - 성능 최적화
+  url: https://klab-ai3.github.io/ics2027/
+  aliases: []
+- id: S114
+  abbr: ICSME
+  name: IEEE International Conference on Software Maintenance and Evolution
+  tier: 3
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 기존 소프트웨어의 구조와 변경 이력을 분석해 유지보수 과정을 개선한다.
+  keywords:
+    - 소프트웨어 진화
+    - 리팩터링
+    - 레거시 시스템
+    - 변경 분석
+  url: https://conf.researchr.org/home/icsme-2027
+  aliases: []
+- id: S115
+  abbr: ICWS
+  name: IEEE International Conference on Web Services
+  tier: 3
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 웹 서비스의 설계와 조합, 운영 방법을 다룬다.
+  keywords:
+    - 서비스 컴퓨팅
+    - 서비스 조합
+    - API
+    - 품질 관리
+  url: https://services.conferences.computer.org/2026/icws-2026/
+  aliases: []
+- id: S116
+  abbr: IMC
+  name: ACM Internet Measurement Conference
+  tier: 3
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 실제 인터넷을 관측해 연결 구조와 트래픽, 서비스 동작을 분석한다.
+  keywords:
+    - 인터넷 측정
+    - 트래픽 분석
+    - 토폴로지
+    - 측정 방법론
+  url: https://conferences.sigcomm.org/imc/2027/
+  aliases: []
+- id: S117
+  abbr: InterSpeech
+  name: Conference of the International Speech Communication Association
+  tier: 3
+  ai45: true
+  field: 자연어처리·음성
+  summary: 사람의 말을 인식하고 합성하는 기술과 음성 과학을 다룬다.
+  keywords:
+    - 음성인식
+    - 음성합성
+    - 운율
+    - 화자 분석
+  url: https://interspeech2027.org/
+  aliases: []
+- id: S118
+  abbr: IPDPS
+  name: IEEE International Parallel and Distributed Processing Symposium
+  tier: 3
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 병렬·분산 계산의 알고리즘과 시스템 수준 구현을 연구한다.
+  keywords:
+    - 병렬 계산
+    - 분산 시스템
+    - 가속기
+    - 자원 배분
+  url: https://www.ipdps.org/
+  aliases: []
+- id: S119
+  abbr: ISMAR
+  name: IEEE International Symposium on Mixed and Augmented Reality
+  tier: 3
+  ai45: false
+  field: HCI·VR/AR
+  summary: 현실 장면에 가상 정보를 정합해 표시하고 조작하는 방법을 연구한다.
+  keywords:
+    - 증강현실
+    - 혼합현실
+    - 추적
+    - 정합
+  url: https://www.ieeeismar.net/2027/
+  aliases: []
+- id: S120
+  abbr: ISMB
+  name: Intelligent Systems for Molecular Biology
+  tier: 3
+  ai45: false
+  field: 바이오인포매틱스
+  summary: 생명과학 데이터를 해석하는 통계적·계산적 방법을 연구한다.
+  keywords:
+    - 생물정보학
+    - 유전체 분석
+    - 통계 모형
+    - 생물 네트워크
+  url: https://www.iscb.org/ismbeccb2027/
+  aliases: []
+- id: S121
+  abbr: ISWC
+  name: International Semantic Web Conference
+  tier: 3
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 웹 데이터를 기계가 해석하고 연결할 수 있도록 의미를 표현한다.
+  keywords:
+    - 시맨틱 웹
+    - 온톨로지
+    - 지식 그래프
+    - 연결 데이터
+  url: https://iswc2027.semanticweb.org/
+  aliases: []
+- id: S122
+  abbr: IUI
+  name: ACM International Conference on Intelligent User Interfaces
+  tier: 3
+  ai45: false
+  field: HCI·VR/AR
+  summary: 사용자와 AI가 상호작용하는 지능형 인터페이스를 설계하고 평가한다.
+  keywords:
+    - 인간 AI 상호작용
+    - 개인화
+    - 설명가능성
+    - 사용자 모델
+  url: https://iui.hosting.acm.org/2027/
+  aliases: []
+- id: S123
+  abbr: LCTES
+  name: ACM SIGPLAN/SIGBED Conference on Languages, Compilers and Tools for Embedded Systems
+  tier: 3
+  ai45: false
+  field: 실시간·임베디드
+  summary: 제약된 장치에서 프로그램을 실행하기 위한 언어와 도구를 다룬다.
+  keywords:
+    - 임베디드 언어
+    - 컴파일러
+    - 런타임
+    - 도구 체인
+  url: https://pldi26.sigplan.org/home/LCTES-2026
+  aliases: []
+- id: S124
+  abbr: MASCOTS
+  name: IEEE International Symposium Modeling, Analysis and Simulation of Computer and Telecommunications Systems
+  tier: 3
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 컴퓨터와 통신 시스템을 시뮬레이션하고 성능을 분석한다.
+  keywords:
+    - 시뮬레이션
+    - 성능 분석
+    - 시스템 모델
+    - 네트워크 측정
+  url: https://mascots-conference.org/
+  aliases: []
+- id: S125
+  abbr: MIDDLEWARE
+  name: ACM/IFIP/USENIX International Middleware Conference
+  tier: 3
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 분산 응용과 운영체제 사이에서 통신과 자원을 관리하는 계층을 연구한다.
+  keywords:
+    - 미들웨어
+    - 메시징
+    - 서비스 관리
+    - 분산 컴퓨팅
+  url: https://middleware-conf.github.io/2027/
+  aliases: []
+- id: S126
+  abbr: MLSys
+  name: Conference on Machine Learning and Systems
+  tier: 3
+  ai45: false
+  field: AI·기계학습
+  summary: 학습과 추론을 실제 컴퓨팅 시스템에서 효율적으로 실행하는 방법을 다룬다.
+  keywords:
+    - 분산 학습
+    - 추론 최적화
+    - ML 컴파일러
+    - 가속기
+  url: https://mlsys.org/
+  aliases: []
+- id: S127
+  abbr: MODELS
+  name: ACM/IEEE International Conference on Model Driven Engineering Languages and Systems
+  tier: 3
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 모델을 중심으로 소프트웨어와 시스템을 설계하고 변환하는 방법을 다룬다.
+  keywords:
+    - 모델 주도 공학
+    - 모델 변환
+    - 모델링 언어
+    - 메타모델
+  url: https://conf.researchr.org/home/models-2027
+  aliases: []
+- id: S128
+  abbr: PG
+  name: Pacific Conference on Computer Graphics and Applications
+  tier: 3
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 형상과 장면을 모델링하고 합성하는 컴퓨터 그래픽스 연구를 다룬다.
+  keywords:
+    - 형상 모델링
+    - 영상 합성
+    - 렌더링
+    - 애니메이션
+  url: https://pacificgraphics2027.github.io/
+  aliases:
+    - Pacific Graphics
+- id: S129
+  abbr: RAID
+  name: International Symposium on Recent Advances in Intrusion Detection
+  tier: 3
+  ai45: false
+  field: 보안·암호
+  summary: 시스템의 비정상 행위를 측정하고 침입을 탐지·분석하는 연구를 다룬다.
+  keywords:
+    - 침입 탐지
+    - 이상 탐지
+    - 시스템 관측
+    - 방어 평가
+  url: https://raid2026.org
+  aliases: []
+- id: S130
+  abbr: RECOMB
+  name: Research in Computational Molecular Biology
+  tier: 3
+  ai45: false
+  field: 바이오인포매틱스
+  summary: 분자생물학에서 나오는 계산 문제를 풀기 위한 알고리즘을 연구한다.
+  keywords:
+    - 계산생물학
+    - 서열 분석
+    - 조합 알고리즘
+    - 계통 추론
+  url: https://recomb.org/
+  aliases: []
+- id: S131
+  abbr: RecSys
+  name: ACM Conference on Recommender Systems
+  tier: 3
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 개인에게 적절한 항목을 추천하는 알고리즘과 사용자 경험을 평가한다.
+  keywords:
+    - 개인화
+    - 협업 필터링
+    - 순위학습
+    - 추천 평가
+  url: https://recsys.acm.org/recsys27/
+  aliases: []
+- id: S132
+  abbr: RSS
+  name: "Robotics: Science and Systems Conference"
+  tier: 3
+  ai45: true
+  field: 로보틱스
+  summary: 실세계에서 움직이고 판단하는 로봇의 알고리즘과 시스템을 연구한다.
+  keywords:
+    - 로봇 학습
+    - 상태 추정
+    - 운동 계획
+    - 로봇 조작
+  url: https://roboticsconference.org/
+  aliases: []
+- id: S133
+  abbr: SDM
+  name: SIAM International Conference on Data Mining
+  tier: 3
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 대규모·고차원 데이터 분석을 위한 수학적 기법을 연구한다.
+  keywords:
+    - 수치 최적화
+    - 행렬 분해
+    - 그래프 분석
+    - 군집화
+  url: https://www.siam.org/conferences-events/siam-conferences/sdm26/
+  aliases: []
+- id: S134
+  abbr: SOCC
+  name: ACM Symposium on Cloud Computing
+  tier: 3
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 클라우드 인프라의 자원을 배치하고 서비스를 안정적으로 운영하는 방법을 다룬다.
+  keywords:
+    - 클라우드
+    - 자원 관리
+    - 서버리스
+    - 분산 서비스
+  url: https://acmsocc.org/2026/
+  aliases: []
+- id: S135
+  abbr: TACAS
+  name: International Conference on Tools and Algorithms for Construction and Analysis of Systems
+  tier: 3
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 시스템 모델을 구축하고 성질을 분석하는 자동화 도구와 알고리즘을 다룬다.
+  keywords:
+    - 모델 검사
+    - 도구 검증
+    - 형식 분석
+    - 자동 추론
+  url: https://etaps.org/conferences/tacas/
+  aliases: []
+- id: S136
+  abbr: ANCS
+  name: ACM/IEEE Symposium on Architectures for Networking and Communications Systems
+  tier: 4
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 고속 패킷 처리에 필요한 네트워크 장비의 구조와 구현을 연구한다.
+  keywords:
+    - 네트워크 아키텍처
+    - 스위치
+    - 패킷 처리
+    - 프로그래머블 장비
+  url: https://www.ancsconf.org/
+  aliases: []
+- id: S137
+  abbr: APSEC
+  name: Asia-Pacific Software Engineering Conference
+  tier: 4
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어의 개발·운영에 필요한 공학 기법과 경험적 근거를 공유한다.
+  keywords:
+    - 요구공학
+    - 소프트웨어 품질
+    - 개발 프로세스
+    - 테스팅
+  url: https://conf.researchr.org/home/apsec-2026
+  aliases: []
+- id: S138
+  abbr: BIBM
+  name: IEEE Conference on Bioinformatics and Biomedicine
+  tier: 4
+  ai45: false
+  field: 바이오인포매틱스
+  summary: 생물학 및 의생명 데이터의 통합과 분석을 위한 정보기술을 다룬다.
+  keywords:
+    - 생물정보학
+    - 의생명 정보학
+    - 데이터 통합
+    - 통계 분석
+  url: https://ieeebibm.org/BIBM2026/
+  aliases: []
+- id: S139
+  abbr: BIGDATA
+  name: IEEE International Conference on Big Data
+  tier: 4
+  ai45: false
+  field: 데이터마이닝·정보검색·웹
+  summary: 큰 규모와 다양한 형태의 데이터를 저장하고 처리하는 기술을 연구한다.
+  keywords:
+    - 빅데이터
+    - 분산 분석
+    - 데이터 관리
+    - 스트림 처리
+  url: https://bigdataieee.org/BigData2026/
+  aliases: []
+- id: S140
+  abbr: BMVC
+  name: British Machine Vision Conference
+  tier: 4
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 기계가 영상 속 패턴과 장면을 인식하는 방법을 다룬다.
+  keywords:
+    - 기계 비전
+    - 특징 추출
+    - 추적
+    - 장면 인식
+  url: https://bmvc2026.bmva.org/
+  aliases: []
+- id: S141
+  abbr: CCGrid
+  name: IEEE/ACM International Symposium on Cluster, Cloud, and Grid Computing
+  tier: 4
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 클러스터와 클라우드, 그리드를 연결해 작업을 실행하는 방법을 연구한다.
+  keywords:
+    - 클러스터
+    - 그리드
+    - 클라우드
+    - 작업 스케줄링
+  url: https://hpcclab.org/ccgrid27/
+  aliases: []
+- id: S142
+  abbr: CHES
+  name: Conference on Cryptographic Hardware and Embedded Systems
+  tier: 4
+  ai45: false
+  field: 보안·암호
+  summary: 제약된 하드웨어에서 암호를 안전하고 효율적으로 구현하는 방법을 연구한다.
+  keywords:
+    - 암호 하드웨어
+    - 임베디드 보안
+    - 구현 안전성
+    - 내성 평가
+  url: https://ches.iacr.org/2027/
+  aliases: []
+- id: S143
+  abbr: CLOUD
+  name: IEEE International Conference on Cloud Computing
+  tier: 4
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 클라우드 서비스를 구축하고 운영하는 플랫폼과 관리 기술을 다룬다.
+  keywords:
+    - 클라우드 서비스
+    - 가상화
+    - 자원 할당
+    - 서비스 품질
+  url: https://services.conferences.computer.org/2026/cloud/
+  aliases: []
+- id: S144
+  abbr: CLUSTER
+  name: IEEE International Conference on Cluster Computing
+  tier: 4
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 여러 컴퓨터를 하나의 계산 자원으로 운영하는 기술을 다룬다.
+  keywords:
+    - 클러스터
+    - 병렬 파일 시스템
+    - 작업 관리
+    - 인터커넥트
+  url: https://clustercomp.org/2026
+  aliases: []
+- id: S145
+  abbr: CODASPY
+  name: ACM Conference on Data and Application Security and Privacy
+  tier: 4
+  ai45: false
+  field: 보안·암호
+  summary: 응용과 데이터의 수명 주기 전반에서 보안과 프라이버시를 다룬다.
+  keywords:
+    - 데이터 보호
+    - 접근 정책
+    - 응용 보안
+    - 프라이버시
+  url: https://www.codaspy.org/2027/
+  aliases: []
+- id: S146
+  abbr: CoG
+  name: IEEE Conference on Games
+  tier: 4
+  ai45: true
+  field: AI·기계학습
+  summary: 게임을 대상으로 에이전트 학습과 콘텐츠 생성, 플레이 경험을 연구한다.
+  keywords:
+    - 게임 AI
+    - 절차적 생성
+    - 플레이어 모델
+    - 강화학습
+  url: https://cog2027.u-aizu.ac.jp/
+  aliases:
+    - IEEE CoG
+- id: S147
+  abbr: CoNLL
+  name: Conference on Natural Language Learning
+  tier: 4
+  ai45: true
+  field: 자연어처리·음성
+  summary: 자연어 자료에서 언어적 구조와 지식을 학습하는 방법을 다룬다.
+  keywords:
+    - 언어 습득
+    - 구문 학습
+    - 계산 모형
+    - 일반화
+  url: https://www.conll.org/
+  aliases: []
+- id: S148
+  abbr: DASFAA
+  name: International Conference on Database Systems for Advanced Applications
+  tier: 4
+  ai45: false
+  field: 데이터베이스
+  summary: 고급 응용을 뒷받침하는 데이터베이스 기술과 데이터 분석을 다룬다.
+  keywords:
+    - 데이터 시스템
+    - 데이터 모델
+    - 검색
+    - 대규모 분석
+  url: https://dasfaa2027.github.io/
+  aliases: []
+- id: S149
+  abbr: DIS
+  name: Designing Interactive Systems
+  tier: 4
+  ai45: false
+  field: HCI·VR/AR
+  summary: 디자인 실무와 연구를 통해 상호작용 시스템을 구상하고 평가한다.
+  keywords:
+    - 디자인 연구
+    - 프로토타이핑
+    - 참여 디자인
+    - 사용자 경험
+  url: https://dis.acm.org/
+  aliases: []
+- id: S150
+  abbr: ECAI
+  name: European Conference on Artificial Intelligence
+  tier: 4
+  ai45: true
+  field: AI·기계학습
+  summary: 지능적인 시스템을 만들기 위한 학습과 추론 기법을 폭넓게 다룬다.
+  keywords:
+    - 계획
+    - 지식추론
+    - 기계학습
+    - AI 응용
+  url: https://ecai2027.org/
+  aliases: []
+- id: S151
+  abbr: ECRTS
+  name: Euromicro Conferenceon Real-Time Systems
+  tier: 4
+  ai45: false
+  field: 실시간·임베디드
+  summary: 시간적으로 예측 가능한 시스템의 이론과 검증을 다룬다.
+  keywords:
+    - 시간 예측성
+    - 실시간 스케줄링
+    - 최악 실행시간
+    - 자원 공유
+  url: https://www.ecrts.org/
+  aliases: []
+- id: S152
+  abbr: EGSR
+  name: Eurographics Symposium on Rendering
+  tier: 4
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 빛과 재질의 상호작용을 계산해 영상을 생성하는 방법을 연구한다.
+  keywords:
+    - 광수송
+    - 재질 모델
+    - 몬테카를로 렌더링
+    - 영상 합성
+  url: https://www.egsr2027.usi.ch/
+  aliases: []
+- id: S153
+  abbr: EURO-PAR
+  name: International European Conference on Parallel and Distributed Computing
+  tier: 4
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 병렬·분산 컴퓨팅의 언어와 도구, 아키텍처 및 응용을 다룬다.
+  keywords:
+    - 병렬 프로그래밍
+    - 분산 계산
+    - 성능 모델
+    - 과학 응용
+  url: https://2026.euro-par.org/
+  aliases: []
+- id: S154
+  abbr: FACCT
+  name: ACM Conference on Fairness, Accountability, and Transparency
+  tier: 4
+  ai45: true
+  field: AI·기계학습
+  summary: 자동화된 판단이 사람과 제도에 미치는 영향을 기술적·사회적으로 분석한다.
+  keywords:
+    - 공정성
+    - 책임성
+    - 알고리즘 감사
+    - 투명성
+  url: https://facctconference.org/
+  aliases:
+    - FAccT
+    - FAT*
+- id: S155
+  abbr: FASE
+  name: International Conference on Fundamental Approaches to Software Engineering
+  tier: 4
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어 설계와 검증의 기반이 되는 모델과 형식적 방법을 다룬다.
+  keywords:
+    - 모델 기반 개발
+    - 형식 기법
+    - 소프트웨어 설계
+    - 분석
+  url: https://etaps.org/conferences/fase/
+  aliases: []
+- id: S156
+  abbr: FPGA
+  name: International Symposium on Field Programmable Gate Arrays
+  tier: 4
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 재구성 가능한 논리 소자의 구조와 설계 흐름, 응용을 연구한다.
+  keywords:
+    - FPGA
+    - 재구성 컴퓨팅
+    - 논리 합성
+    - 가속기
+  url: https://www.isfpga.org/
+  aliases: []
+- id: S157
+  abbr: HiPC
+  name: IEEE International Conference on High Performance Computing, Data, and Analytics
+  tier: 4
+  ai45: false
+  field: 고성능·병렬·분산 컴퓨팅
+  summary: 고성능 컴퓨팅과 대규모 데이터 분석을 위한 알고리즘과 시스템을 연구한다.
+  keywords:
+    - 고성능 컴퓨팅
+    - 병렬 알고리즘
+    - 데이터 분석
+    - 가속기
+  url: https://hipc.org/
+  aliases: []
+- id: S158
+  abbr: HPG
+  name: High Performance Graphics
+  tier: 4
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 그래픽스 계산을 빠르게 수행하는 하드웨어와 알고리즘을 다룬다.
+  keywords:
+    - GPU
+    - 레이 트레이싱
+    - 실시간 렌더링
+    - 병렬 처리
+  url: https://www.highperformancegraphics.org/
+  aliases: []
+- id: S159
+  abbr: I3D
+  name: ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games
+  tier: 4
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 상호작용 속도에 맞춰 3차원 장면과 게임을 표현하는 기법을 다룬다.
+  keywords:
+    - 실시간 그래픽스
+    - 게임
+    - 애니메이션
+    - 조명
+  url: https://i3dsymposium.org/
+  aliases: []
+- id: S160
+  abbr: ICASSP
+  name: IEEE International Conference on Acoustics, Speech, and Signal Processing
+  tier: 4
+  ai45: true
+  field: 자연어처리·음성
+  summary: 음성·음향을 비롯한 신호의 표현과 추정, 처리를 연구한다.
+  keywords:
+    - 신호처리
+    - 음향
+    - 음성 향상
+    - 배열 신호
+  url: https://2028.ieeeicassp.org/
+  aliases: []
+- id: S161
+  abbr: ICCD
+  name: IEEE International Conference on Computer Design
+  tier: 4
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 디지털 회로와 프로세서의 설계 및 구현을 다룬다.
+  keywords:
+    - 컴퓨터 설계
+    - 디지털 회로
+    - 프로세서
+    - 설계 검증
+  url: https://www.iccd-conf.com/2026/home.html
+  aliases: []
+- id: S162
+  abbr: ICIP
+  name: IEEE International Conference on Image Processing
+  tier: 4
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 디지털 영상의 획득과 복원, 압축, 분석을 연구한다.
+  keywords:
+    - 영상 복원
+    - 영상 부호화
+    - 초해상도
+    - 화질 평가
+  url: https://2027.ieeeicip.org/
+  aliases: []
+- id: S163
+  abbr: ICMR
+  name: ACM International Conference on Multimedia Retrieval
+  tier: 4
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 서로 다른 매체에 담긴 콘텐츠를 검색하고 순위를 매기는 방법을 다룬다.
+  keywords:
+    - 멀티미디어 검색
+    - 교차모달 검색
+    - 표현학습
+    - 유사도
+  url: https://www.icmr2027.org/
+  aliases: []
+- id: S164
+  abbr: ICST
+  name: IEEE International Conference on Software Testing, Verification and Validation
+  tier: 4
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어 테스트와 검증, 확인 절차의 도구 및 평가를 연구한다.
+  keywords:
+    - 테스팅
+    - 검증
+    - 테스트 자동화
+    - 품질 평가
+  url: https://conf.researchr.org/home/icst-2027
+  aliases: []
+- id: S165
+  abbr: ICWSM
+  name: International Conference on Web and Social Media
+  tier: 4
+  ai45: false
+  field: 데이터마이닝·정보검색·웹
+  summary: 웹과 소셜 미디어에서 사람과 공동체의 행동을 관측하고 분석한다.
+  keywords:
+    - 소셜 미디어
+    - 계산사회과학
+    - 온라인 공동체
+    - 정보 확산
+  url: https://www.icwsm.org/2027/
+  aliases: []
+- id: S166
+  abbr: IISWC
+  name: IEEE International Symposium on Workload Characterization
+  tier: 4
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 실제 프로그램의 워크로드 특성을 측정해 시스템 설계에 반영한다.
+  keywords:
+    - 워크로드
+    - 성능 카운터
+    - 벤치마크
+    - 메모리 접근
+  url: https://iiswc.org/iiswc2026/
+  aliases: []
+- id: S167
+  abbr: IROS
+  name: IEEE/RSJ International Conference on Intelligent Robots and Systems
+  tier: 4
+  ai45: true
+  field: 로보틱스
+  summary: 지능형 로봇의 인지와 행동, 사람과의 상호작용을 다룬다.
+  keywords:
+    - 로봇 지각
+    - 제어
+    - 이동로봇
+    - 인간 로봇 상호작용
+  url: https://2027.ieee-iros.org/
+  aliases: []
+- id: S168
+  abbr: ISAAC
+  name: International Symposium on Algorithms and Computation
+  tier: 4
+  ai45: false
+  field: 이론·알고리즘
+  summary: 알고리즘과 계산의 이론을 중심으로 이산 문제의 해법을 연구한다.
+  keywords:
+    - 알고리즘
+    - 계산기하
+    - 그래프
+    - 조합 최적화
+  url: https://www.algo-door.com/isaac2026/index.html
+  aliases: []
+- id: S169
+  abbr: ISLPED
+  name: IEEE International Symposium on Low-Power Electronics and Design
+  tier: 4
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 전자 회로와 컴퓨터 시스템의 전력 소비를 줄이는 방법을 다룬다.
+  keywords:
+    - 저전력 설계
+    - 전력 관리
+    - 에너지 측정
+    - 회로 최적화
+  url: https://www.islped.org/
+  aliases: []
+- id: S170
+  abbr: ISPASS
+  name: IEEE International Symposium on Performance Analysis of Systems and Software
+  tier: 4
+  ai45: false
+  field: 컴퓨터 구조·설계자동화
+  summary: 하드웨어와 소프트웨어의 성능을 측정하고 병목을 분석한다.
+  keywords:
+    - 성능 분석
+    - 벤치마크
+    - 프로파일링
+    - 시스템 모델
+  url: https://ispass.org/2027/
+  aliases: []
+- id: S171
+  abbr: ISSRE
+  name: IEEE International Symposium on Software Reliability Engineering
+  tier: 4
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어의 신뢰성을 측정하고 장애 발생 가능성을 평가한다.
+  keywords:
+    - 소프트웨어 신뢰성
+    - 결함 분석
+    - 품질 지표
+    - 운영 데이터
+  url: https://conf.researchr.org/home/issre-2027
+  aliases: []
+- id: S172
+  abbr: LREC
+  name: International Conference on Language Resources and Evaluation
+  tier: 4
+  ai45: true
+  field: 자연어처리·음성
+  summary: 언어 자원의 구축과 주석, 배포, 평가 방법을 연구한다.
+  keywords:
+    - 말뭉치
+    - 언어 자원
+    - 주석
+    - 평가 데이터
+  url: https://lrec-conf.org/
+  aliases: []
+- id: S173
+  abbr: MICCAI
+  name: International Conference on Medical Image Computing and Computer Assisted Interventions
+  tier: 4
+  ai45: false
+  field: 컴퓨터 비전·멀티미디어
+  summary: 의료영상 분석과 컴퓨터 보조 중재에 필요한 알고리즘을 연구한다.
+  keywords:
+    - 의료영상
+    - 영상 정합
+    - 분할
+    - 수술 내비게이션
+  url: https://conferences.miccai.org/2028/en/
+  aliases: []
+- id: S174
+  abbr: MSR
+  name: International Conference on Mining Software Repositories
+  tier: 4
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 코드와 이슈, 커밋 등 저장소에 남은 기록으로 개발 과정을 분석한다.
+  keywords:
+    - 저장소 마이닝
+    - 커밋 이력
+    - 개발자 행동
+    - 실증 분석
+  url: https://2027.msrconf.org/
+  aliases: []
+- id: S175
+  abbr: MSST
+  name: IEEE International Conference on Massive Storage Systems and Technology
+  tier: 4
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 대규모 자료의 장기 보존과 고성능 저장 인프라를 연구한다.
+  keywords:
+    - 대용량 스토리지
+    - 아카이빙
+    - 데이터 관리
+    - 입출력
+  url: https://www.msstconference.org/
+  aliases: []
+- id: S176
+  abbr: NetSoft
+  name: IEEE International Conference on Network Softwarization
+  tier: 4
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 소프트웨어로 네트워크 기능을 정의하고 배치하는 방법을 다룬다.
+  keywords:
+    - SDN
+    - NFV
+    - 네트워크 자동화
+    - 오케스트레이션
+  url: https://netsoft.ieee.org/
+  aliases: []
+- id: S177
+  abbr: NOMS
+  name: IEEE/IFIP Network Operations and Management Symposium
+  tier: 4
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 네트워크와 서비스의 상태를 관측하고 관리·자동화하는 방법을 연구한다.
+  keywords:
+    - 망 관리
+    - 운영 자동화
+    - 텔레메트리
+    - 장애 관리
+  url: https://noms2027.ieee-noms.org/
+  aliases: []
+- id: S178
+  abbr: PacificVis
+  name: Pacific Visualization Symposium
+  tier: 4
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 복잡한 데이터를 시각적으로 표현하고 탐색하는 기법을 다룬다.
+  keywords:
+    - 시각 분석
+    - 상호작용
+    - 그래프 시각화
+    - 과학 시각화
+  url: https://pacificvis2027.github.io/
+  aliases: []
+- id: S179
+  abbr: PAKDD
+  name: Pacific-Asia Conference on Knowledge Discovery and Data Mining
+  tier: 4
+  ai45: true
+  field: 데이터마이닝·정보검색·웹
+  summary: 데이터에서 지식을 발견하는 알고리즘과 응용 사례를 다룬다.
+  keywords:
+    - 패턴 마이닝
+    - 예측
+    - 이상 탐지
+    - 응용 분석
+  url: https://www.pakdd2027.org/
+  aliases: []
+- id: S180
+  abbr: PERFORMANCE
+  name: IFIP WG 7.3 International Symposium on Computer Performance, Modeling, Measurements and Evaluation
+  tier: 4
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 컴퓨팅 자원의 사용과 응답 시간을 수리 모형과 측정으로 분석한다.
+  keywords:
+    - 확률 모델
+    - 대기행렬
+    - 성능 측정
+    - 용량 계획
+  url: https://performance2026.github.io/call/
+  aliases: []
+- id: S181
+  abbr: PKDD
+  name: European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases
+  tier: 4
+  ai45: true
+  field: AI·기계학습
+  summary: 유럽 기계학습 및 지식발견 공동 학회로 데이터의 패턴을 찾고 모델링한다.
+  keywords:
+    - 패턴 탐색
+    - 기계학습
+    - 이상 탐지
+    - 예측 모델
+  url: https://ecmlpkdd.org/2027/
+  aliases:
+    - ECML-PKDD
+- id: S182
+  abbr: SAC
+  name: ACM SIGAPP Symposium on Applied Computing
+  tier: 4
+  ai45: false
+  field: 소프트웨어 공학
+  summary: 소프트웨어와 컴퓨팅 기술을 실제 응용 문제에 적용하는 연구를 다룬다.
+  keywords:
+    - 응용 컴퓨팅
+    - 소프트웨어 시스템
+    - 응용 알고리즘
+    - 정보 시스템
+  url: https://www.sigapp.org/sac/
+  aliases: []
+- id: S183
+  abbr: SAS
+  name: International Static Analysis Symposium
+  tier: 4
+  ai45: false
+  field: 프로그래밍 언어·검증
+  summary: 프로그램을 실행하기 전에 코드의 성질을 추론하는 분석 기법을 연구한다.
+  keywords:
+    - 정적 분석
+    - 추상 해석
+    - 데이터 흐름
+    - 정확성
+  url: https://conf.researchr.org/home/splash-issta-2026/sas-2026
+  aliases: []
+- id: S184
+  abbr: SEC
+  name: IFIP International Information Security and Privacy Conference
+  tier: 4
+  ai45: false
+  field: 보안·암호
+  summary: 정보 시스템 보호에 필요한 기술과 보안 관리 방법을 다룬다.
+  keywords:
+    - 정보보호
+    - 보안 관리
+    - 프라이버시
+    - 위험 평가
+  url: https://ifipsec.org/
+  aliases:
+    - IFIP SEC
+- id: S185
+  abbr: SECON
+  name: IEEE International Conference on Sensing, Communication, and Networking
+  tier: 4
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 센싱과 통신, 네트워킹을 결합한 시스템을 연구한다.
+  keywords:
+    - 센서망
+    - 무선 통신
+    - 사물인터넷
+    - 자원 관리
+  url: https://secon2027.ieee-secon.org/
+  aliases: []
+- id: S186
+  abbr: SGP
+  name: Eurographics Symposium on Geometry Processing
+  tier: 4
+  ai45: false
+  field: 그래픽스·시각화
+  summary: 디지털 형상의 표현과 편집, 분석에 필요한 수학적 기법을 연구한다.
+  keywords:
+    - 메시 처리
+    - 곡면 복원
+    - 형상 분석
+    - 기하 최적화
+  url: https://sgp2027.github.io/
+  aliases: []
+- id: S187
+  abbr: SOUPS
+  name: Symposium on Usable Privacy and Security
+  tier: 4
+  ai45: false
+  field: 보안·암호
+  summary: 사람들이 실제로 이해하고 사용할 수 있는 보안·프라이버시 기술을 연구한다.
+  keywords:
+    - 사용성
+    - 인증 경험
+    - 사용자 연구
+    - 개인정보
+  url: https://www.usenix.org/conference/soups2027
+  aliases: []
+- id: S188
+  abbr: SRDS
+  name: IEEE Symposium on Reliable Distributed Systems
+  tier: 4
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 분산 환경에서 장애를 견디고 일관된 서비스를 제공하는 기법을 연구한다.
+  keywords:
+    - 복제
+    - 분산 합의
+    - 결함 허용
+    - 복구
+  url: https://srds-conference.org/
+  aliases: []
+- id: S189
+  abbr: STACS
+  name: International Symposium on Theoretical Aspects of Computer Science
+  tier: 4
+  ai45: false
+  field: 이론·알고리즘
+  summary: 알고리즘과 복잡도, 형식적 계산 모형을 다룬다.
+  keywords:
+    - 이론 컴퓨터과학
+    - 계산 복잡도
+    - 알고리즘
+    - 형식 언어
+  url: https://www.stacs-conf.org/
+  aliases: []
+- id: S190
+  abbr: SYSTOR
+  name: ACM International Systems and Storage Conference
+  tier: 4
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 컴퓨터 시스템과 저장 계층의 설계 및 성능을 평가한다.
+  keywords:
+    - 스토리지
+    - 파일 시스템
+    - 가상화
+    - 시스템 측정
+  url: https://www.systor.org/2026/
+  aliases: []
+- id: S191
+  abbr: VEE
+  name: ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments
+  tier: 4
+  ai45: false
+  field: 시스템·스토리지·클라우드
+  summary: 프로그램을 가상 실행 환경에서 효율적으로 구동하는 방법을 연구한다.
+  keywords:
+    - 가상 머신
+    - 런타임
+    - 가상화
+    - 동적 최적화
+  url: https://conf.researchr.org/home/vee-2022
+  aliases: []
+- id: S192
+  abbr: VRST
+  name: ACM Symposium on Virtual Reality Software and Technology
+  tier: 4
+  ai45: false
+  field: HCI·VR/AR
+  summary: 가상현실 응용을 구현하는 소프트웨어와 장치, 인터랙션을 다룬다.
+  keywords:
+    - 가상환경
+    - 실시간 시스템
+    - 햅틱
+    - 몰입형 인터페이스
+  url: https://vrst.acm.org/
+  aliases: []
+- id: S193
+  abbr: WACV
+  name: IEEE/CVF Winter Conference on Applications of Computer Vision
+  tier: 4
+  ai45: true
+  field: 컴퓨터 비전·멀티미디어
+  summary: 실제 환경에서 작동하는 컴퓨터 비전 기술과 그 평가를 다룬다.
+  keywords:
+    - 응용 비전
+    - 도메인 적응
+    - 영상 분석
+    - 객체 추적
+  url: https://wacv.thecvf.com/
+  aliases: []
+- id: S194
+  abbr: WoWMoM
+  name: IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks
+  tier: 4
+  ai45: false
+  field: 네트워크·모바일·성능평가
+  summary: 무선·모바일 환경에서 멀티미디어 서비스와 네트워크를 지원하는 기술을 다룬다.
+  keywords:
+    - 무선망
+    - 모바일 서비스
+    - 멀티미디어 전송
+    - 이동성
+  url: https://wowmom2027.dii.unipi.it/index.html
+  aliases: []

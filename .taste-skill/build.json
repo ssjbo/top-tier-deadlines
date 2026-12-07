@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "software",
+ "category": "컴퓨터과학 학회 투고 마감 추적기",
+ "primary": "마감 일정 보기",
+ "rounds": 3,
+ "start": "2026-12-07T03:37:06.053Z",
+ "by": "gate.mjs --start"
+}

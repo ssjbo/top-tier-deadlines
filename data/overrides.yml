@@ -1,0 +1,3 @@
+# One record per conference, edition and round. Set paper/abstract to null to clear a deadline.
+# id, year, slot, timezone, paper, abstract, label, url, event, place, source
+[]

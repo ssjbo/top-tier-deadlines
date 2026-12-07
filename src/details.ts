@@ -1,0 +1,45 @@
+import type {Entry,Change} from './model'
+import {DAY,calendar,events,kst,kindName} from './time'
+import {$,html,link,sourceName,tier} from './helpers'
+const dialog=()=> $<HTMLDialogElement>('detail')
+let active='',restore:HTMLElement|null=null
+export function changeText(c:Entry,ch:Change){
+ const val=(s:Change['after'])=>s?kst(s.utc,{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}):''
+ const head=c.abbr+' '+kindName(ch.kind)+' 마감'
+ if(!ch.before)return head+'이 '+val(ch.after)+'에 추가됐습니다.'
+ if(!ch.after)return head+'이 철회됐습니다. 이전 일정은 '+val(ch.before)+'입니다.'
+ return head+'이 '+val(ch.before)+'에서 '+val(ch.after)+'로 바뀌었습니다.'
+}
+export function showDetails(c:Entry,history:Change[],at:string){
+ const opening=!dialog().open
+ if(opening)restore=document.activeElement as HTMLElement
+ active=c.id
+ const now=Date.now(), all=events(c), upcoming=all.filter(o=>o.t>=now)
+ const section=(title:string,body:string)=>'<section><h3>'+title+'</h3>'+body+'</section>'
+ const printRounds=(rows:Entry['rounds'],expected=false)=>rows.map(r=>{
+ const stamp=(v:typeof r.paper)=>v?'<time datetime="'+html(v.utc)+'">'+kst(v.utc)+'</time><small>'+html(v.local)+' '+html(v.zone)+(v.assumed?' (시간 미기재, AoE 23:59 적용)':'')+'</small>':'자료 없음'
+ return '<article class="round"><h4>'+r.year+'년 '+r.slot+'차'+(expected?' <em>작년 기준 예상</em>':'')+'</h4>'+(r.label?'<p>'+html(r.label)+'</p>':'')+'<dl><dt>초록 마감</dt><dd>'+stamp(r.abstract)+'</dd><dt>논문 마감</dt><dd>'+stamp(r.paper)+'</dd></dl>'+(!expected?'<p>개최 일정　'+html(r.event||'미정')+'<br>개최 장소　'+html(r.place||'미정')+'</p>':'')+link(r.url,expected?'학회 사이트':'공식 일정')+'　'+link(r.source,sourceName(r.source))+'</article>'
+ }).join('')
+ const future=c.rounds.filter(r=>Date.parse(r.paper?.utc??r.abstract!.utc)>=now)
+ const past=c.rounds.filter(r=>!future.includes(r)).reverse()
+ const changes=history.filter(ch=>ch.id===c.id).reverse()
+ $('detail-content').innerHTML='<p class="t-label">'+html(c.field)+'</p><h2 id="detail-title">'+html(c.abbr)+'</h2><p>'+html(c.name)+'</p>'+tier(c.tier)+(c.ai45?'　AI 45종':'')+
+ section('연구 주제','<p>'+html(c.summary)+'</p><div class="keywords">'+c.keywords.map(k=>'<span>'+html(k)+'</span>').join('')+'</div>')+
+ section('투고 일정',upcoming.length?'<p class="detail-clock" data-clock="'+upcoming[0].t+'"></p><p>한국 시간 기준'+(upcoming[0].estimated?' (작년 기준 예상)':'')+'</p>':'<p>'+ (past.length?'확인된 다음 마감이 없습니다.':'등록된 마감 자료가 없습니다.')+'</p>')+
+ printRounds(future)+printRounds(c.estimates,true)+(past.length?'<details><summary>지난 일정 '+past.length+'회</summary>'+printRounds(past)+'</details>':'')+
+ section('변경 이력',changes.length?changes.map(ch=>'<p>'+html(changeText(c,ch))+'<small>'+kst(ch.at)+'　'+link(ch.source,'근거 자료')+'</small></p>').join(''):'<p>기록된 변경이 없습니다.</p>')+
+ section('자료 출처',link(c.url,'학회 공식 사이트')+'<p>자료 수집 시각　'+kst(at)+'</p>')+
+ (upcoming.length?'<button class="btn btn--secondary" id="ics">캘린더 내려받기 (.ics)</button>':'')
+ $('ics')?.addEventListener('click',()=>{
+ const blob=new Blob([calendar(c,upcoming)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob)
+ const a=document.createElement('a');a.href=url;a.download=c.id+'-deadlines.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ })
+ if(opening){dialog().showModal();$('detail-close').focus();dialog().scrollTop=0}
+}
+export function refreshDetails(cs:Entry[],changes:Change[],at:string){const c=cs.find(c=>c.id===active);if(dialog().open&&c)showDetails(c,changes,at)}
+export function setupDialog(){
+ $('detail-close').onclick=()=>dialog().close()
+ dialog().onclick=e=>{if(e.target===dialog()&&e.clientX<dialog().getBoundingClientRect().left)dialog().close()}
+ dialog().onclose=()=>{const id=active;active='';(restore?.isConnected?restore:document.querySelector<HTMLElement>('[data-open="'+id+'"]'))?.focus()}
+}
+export const recent=(ch:Change,now:number)=>now-Date.parse(ch.at)<=14*DAY

@@ -1,0 +1,36 @@
+import {readFileSync,writeFileSync,existsSync,renameSync} from 'node:fs'
+import {parse} from 'yaml'
+import type {Conference,Round,Snapshot,Change} from '../src/model'
+import {classify,mergeRounds,detect,timestamp} from './engine'
+import {readFeed} from './feeds'
+import {chesSchedule,chesSource,fetchChes} from './ches'
+const cs:Conference[]=parse(readFileSync('data/conferences.yml','utf8'))
+const [ds,ai,ccf,ches]=await Promise.all([readFeed('ds',cs),readFeed('ai',cs),readFeed('ccf',cs),fetchChes()])
+interface Override {id:string;year:number;slot:number;timezone?:string;abstract?:string|null;paper?:string|null;source:string;url?:string;label?:string;event?:string;place?:string}
+const overrides:Override[]=parse(readFileSync('data/overrides.yml','utf8'))
+const now=new Date().toISOString()
+const file='public/deadlines.json',log='public/changes.json'
+const prev:Snapshot|null=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null
+const history:Change[]=existsSync(log)?JSON.parse(readFileSync(log,'utf8')):[]
+for(const o of overrides)if(!cs.some(c=>c.id===o.id)||!Number.isInteger(o.year)||!Number.isInteger(o.slot)||o.slot<1||!/^https?:\/\//.test(o.source))throw Error('Invalid override for '+o.id)
+const conferences=cs.map(c=>{
+  let rounds=mergeRounds(ds.get(c.id)??[],ai.get(c.id)??[],ccf.get(c.id)??[])
+  if(c.abbr==='CHES')rounds=chesSchedule(ches,rounds)
+  for(const o of overrides.filter(o=>o.id===c.id)) {
+    const old=rounds.find(r=>r.year===o.year&&r.slot===o.slot)
+    const r:Round={year:o.year,slot:o.slot,label:o.label??old?.label??'',event:o.event??old?.event??'',place:o.place??old?.place??'',url:o.url??old?.url??c.url,source:o.source,
+      abstract:o.abstract===undefined?old?.abstract??null:timestamp(o.abstract,o.timezone),
+      paper:o.paper===undefined?old?.paper??null:timestamp(o.paper,o.timezone)}
+    rounds=mergeRounds(rounds,[r]).filter(x=>x.paper||x.abstract)
+  }
+  return classify(c,rounds,now)
+})
+console.log(Object.fromEntries(['확정','예상','지남','미정'].map(s=>[s,conferences.filter(c=>c.status===s).length])))
+if(JSON.stringify(prev?.conferences)!==JSON.stringify(conferences)) {
+  const changes=detect(prev?.conferences??[],conferences,now)
+  for(const ch of changes)if(ch.id==='S142'&&ch.year===2027&&!ch.after)ch.source=chesSource
+  const save=(p:string,v:unknown)=>writeFileSync(p+'.tmp',JSON.stringify(v,null,2)+'\n')
+  save(file,{collectedAt:now,conferences});save(log,[...history,...changes])
+  renameSync(log+'.tmp',log);renameSync(file+'.tmp',file)
+  console.log('Snapshot updated. Deadline changes: '+changes.length)
+} else console.log('Unchanged. No files written.')

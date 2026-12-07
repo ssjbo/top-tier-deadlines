@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko" data-type="software" data-radius="soft" data-buttons="solid" data-ground="sky" data-motion>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>탑티어 학회 마감 | 컴퓨터과학 연구자용 투고 일정</title>
+<meta name="description" content="194개 컴퓨터과학 학회의 초록과 논문 마감, 한국 시간과 변경 이력을 확인합니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="탑티어 학회 마감"><meta property="og:description" content="194개 학회 투고 마감을 두 달 단위로 확인합니다."><meta property="og:image" content="./share.jpg"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/assets/system.css"><link rel="stylesheet" href="/assets/ui/cards.css"><link rel="stylesheet" href="/assets/motion/motion.css"><link rel="stylesheet" href="/assets/layout/layout.css"><link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="./src/style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head><body>
+<!-- white-mint-tiles / Onest / triptych / nav-split / footer-dark / close-word / dark-band / solid / dots / sky / silk-folds / counter-rolls -->
+<header class="nav nav--split"><div class="wrap nav__bar">
+<a class="skip-link" href="#top">본문으로 이동</a><a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>탑티어 학회 마감</a>
+<nav class="nav__links" aria-label="주 메뉴"><div class="nav__item"><a class="nav__link" href="#horizon">지평선</a></div><div class="nav__item"><a class="nav__link" href="#schedule">학회</a></div><div class="nav__item"><a class="nav__link" href="#schedule" id="nav-stars">즐겨찾기</a></div><div class="nav__item"><a class="nav__link" href="#sources">출처</a></div></nav>
+<div class="nav__actions"><a class="btn btn--primary" href="#schedule">마감 일정 보기</a></div><button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6"/></svg></button></div></header>
+<main id="top"><section class="hero hero--triptych" data-enter aria-labelledby="hero-h"><div class="wrap"><div class="hero-text grid hero__grid">
+<div class="span-3"><h1 id="hero-h">연구자를 위한 학회 투고 마감</h1><p class="hero__lead">컴퓨터과학 학회 194개의 일정을 한국 시간으로 확인하고, 두 달 단위로 투고를 계획하세요.</p></div>
+<div class="ly-collage span-6 start-4" id="collage"><div class="sheet-ground" data-fx="silk-folds" data-fx-palette="sky" aria-hidden="true"></div>
+<div class="ly-collage__set is-on"><div class="ly-piece date-sheet" id="calendar-face"></div><div class="ly-piece live-sheet" id="next-face" aria-live="off">다음 마감을 불러오는 중입니다.</div><div class="ly-piece mini-sheet" id="mini-face"></div></div></div>
+<div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#schedule">마감 일정 보기</a></div></div></div></section>
+<section class="section ground-inverse" id="horizon" aria-labelledby="hz-title" style="--h:1"><div class="wrap horizon-wrap"><div class="section-head"><h2 id="hz-title">12개월 마감 지평선</h2><p>눈금을 선택하면 해당 학회로 이동합니다. 두 달 구간을 선택하면 그 기간의 마감만 표시합니다.</p></div>
+<div class="horizon-app app-frame"><div class="hz-header"><strong id="hz-dates">오늘부터 12개월</strong><span id="hz-total"></span></div><div class="ruler-scroll" tabindex="0" aria-label="가로로 이동할 수 있는 마감 지평선"><div class="ruler" id="ruler"></div></div><p id="mark-hint" aria-live="polite">눈금에 초점을 두면 마감 이름과 날짜가 표시됩니다.</p></div>
+<div class="legend"><span>티어</span><span>● T1</span><span>◕ T2</span><span>◐ T3</span><span>○ T4</span><span>점선은 예상 일정</span></div></div></section>
+<section class="section" id="schedule" aria-labelledby="schedule-title" style="--h:1"><div class="wrap"><div class="section-head"><h2 id="schedule-title">학회별 투고 일정</h2></div>
+<form id="filters" class="filters" role="search"><label>학회 검색<input type="search" id="q" placeholder="학회 이름, 약칭, 연구 주제"></label><label>분야<select id="field"><option value="">전체 분야</option></select></label><label>정렬<select id="sort"><option value="">마감 임박순</option><option value="tier">티어순</option><option value="name">이름순</option></select></label>
+<div class="filter-buttons" role="group" aria-label="티어 및 즐겨찾기"><span>티어</span><button type="button" data-tier="1">T1</button><button type="button" data-tier="2">T2</button><button type="button" data-tier="3">T3</button><button type="button" data-tier="4">T4</button><button type="button" id="ai">AI 45종</button><button type="button" id="stars">내 학회</button></div></form>
+<div class="results-head"><p id="result-count" role="status"></p><button id="clear" type="button">필터 초기화</button></div><div id="rows"></div></div></section></main>
+<footer class="closing footer--dark" id="sources"><div class="wrap"><div class="closing__cta close--word"><div class="section-head--split"><div><h2>마감 자료 출처</h2><p>외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예약 실행이 지연되면 반영이 더 늦을 수 있습니다.</p></div><a class="btn btn--primary" href="#schedule">마감 일정 보기</a></div><p class="close__word" aria-hidden="true">탑티어 학회 마감</p></div>
+<div class="closing__links"><div class="footer-facts" data-moment="counter-rolls"><div><span class="t-stat">194</span><p>추적 학회</p></div><div><span class="t-stat">45</span><p>AI 분야 지정 학회</p></div></div>
+<p id="checked"></p><div class="sources"><a class="link" href="https://github.com/ccfddl/ccf-deadlines">CCF Deadlines</a><a class="link" href="https://github.com/huggingface/ai-deadlines">Hugging Face AI Deadlines</a><a class="link" href="https://github.com/DS-Deadlines/DS-Deadlines.github.io">DS Deadlines</a></div></div></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><button id="detail-close" class="close-detail" aria-label="상세 창 닫기">닫기</button><div id="detail-content"></div></dialog><div id="notice" role="status"></div><noscript>일정 조회와 남은 시간 계산에는 자바스크립트가 필요합니다.</noscript>
+<script type="module" src="./src/main.ts"></script><script type="module" src="/assets/system.js"></script><script type="module" src="/assets/motion/motion.js"></script><script type="module" src="/assets/layout/layout.js"></script>
+</body></html>
