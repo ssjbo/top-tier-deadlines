@@ -20,6 +20,14 @@
    "status": "done",
    "reason": "이 웹사이트의 폰트, 구성, 디자인 등을 모두 참고해서 내 웹사이트 수정해줘",
    "round": 1
+  },
+  {
+   "at": "2026-12-07T14:25:18.311Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
   }
  ],
  "max": 3,
