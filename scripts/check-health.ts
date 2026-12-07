@@ -27,25 +27,22 @@ export async function checkHealth(browser: Browser, local: string) {
   const status = page.locator('#collection-delay')
   await status.waitFor()
   assert.match(await status.innerText(), /마지막 확인 27시간 전.*지연/)
-  assert.match((await page.locator('#collection-link').getAttribute('href')) ?? '', /runs\/100$/)
+  assert.match(await page.locator('#checked').innerText(), /마지막 성공 수집/)
   elapsed = 0
   id = 101
   await page.reload()
-  await page.waitForFunction(() =>
-    document.querySelector<HTMLAnchorElement>('#collection-link')?.href.endsWith('/101'),
-  )
-  assert.ok(await status.isHidden())
+  await page.waitForFunction(() => document.querySelector<HTMLElement>('#collection-delay')?.hidden)
   online = false
   await page.reload()
   await status.waitFor()
   assert.match(await status.innerText(), /기록을 확인할 수 없/)
-  assert.match((await page.locator('#collection-link').getAttribute('href')) ?? '', /runs\/101$/)
+  // The fresh run cached by the browser is still used, so no delay is claimed.
+  assert.doesNotMatch(await status.innerText(), /시간 전/)
   await page.evaluate(() => localStorage.clear())
   await page.reload()
   await page.waitForFunction(() =>
-    document.querySelector<HTMLAnchorElement>('#collection-link')?.href.endsWith('/99'),
+    /30시간 전/.test(document.querySelector('#collection-delay')?.textContent ?? ''),
   )
-  assert.match(await status.innerText(), /30시간 전/)
   console.log('Footer: missed daily run, fresh successful job, and cached result on API failure passed.')
   await page.close()
 }
