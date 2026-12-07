@@ -1,0 +1,31 @@
+name: Check commit authors
+
+# Fails when a commit on main is authored or committed by anyone but ssjbo,
+# or carries a Claude or bot co-author line. It does not block the Pages deploy.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  authors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check every commit on main
+        run: |
+          set -eu
+          expected='164757385+ssjbo@users.noreply.github.com'
+          bad=$(git log --format='%h %ae %ce' | awk -v e="$expected" '$2 != e || $3 != e')
+          trailers=$(git log --format='%h%n%b' | grep -iE '^co-authored-by:.*(anthropic\.com|claude|\[bot\])' || true)
+          if [ -n "$bad" ] || [ -n "$trailers" ]; then
+            echo "Commits not authored by ssjbo:"; echo "$bad"
+            echo "Co-author lines:"; echo "$trailers"
+            exit 1
+          fi
+          echo "All $(git rev-list --count HEAD) commits are authored and committed by ssjbo."
