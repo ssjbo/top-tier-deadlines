@@ -305,7 +305,7 @@
   }
 }
 #calendar #calendar-pane #month-days.month-enter > * {
-  animation: month-enter 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: month-enter 220ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 /* Legend, inside the card */
@@ -419,6 +419,111 @@
     0 14px 32px -22px #0e341b33;
 }
 
+/*
+ * Depth. The card floats above the page, chips and buttons sit a little above the card,
+ * and the day under the pointer lifts out of the grid.
+ */
+#calendar #calendar-pane .month-panel.app-frame {
+  box-shadow:
+    0 0 0 1px #d6e1d9,
+    0 1px 1px #0e341b0a,
+    0 4px 8px -2px #0e341b14,
+    0 18px 30px -14px #0e341b2e,
+    0 44px 70px -36px #0e341b47;
+}
+#calendar #calendar-pane .month-bar {
+  background: linear-gradient(180deg, #fff 0, #f8fbf9 100%);
+}
+#calendar #calendar-pane .weekdays {
+  background: linear-gradient(180deg, #f1f6f3 0, #f8faf9 100%);
+  box-shadow: inset 0 2px 3px -2px #0e341b24;
+}
+#calendar #calendar-pane #month-total b {
+  box-shadow:
+    inset 0 1px 0 #ffffffcc,
+    0 1px 2px #0e341b1f;
+}
+#calendar #calendar-pane .month-controls button,
+#calendar #calendar-pane .month-controls select {
+  background: linear-gradient(180deg, #fff 0, #f5f8f6 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 #c5d2c9,
+    0 3px 6px -2px #0e341b26;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+#calendar #calendar-pane .month-controls button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 3px #0e341b1f;
+}
+/* The well a lifted day leaves behind */
+#calendar #calendar-pane #month-days {
+  background: #e9efeb;
+}
+#calendar #calendar-pane #month-days .date-cell {
+  position: relative;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms ease,
+    background-color 140ms ease;
+}
+#calendar #calendar-pane #month-days .date-cell.selected {
+  z-index: 1;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 2px var(--cal-ink),
+    0 8px 18px -8px #0e341b52;
+}
+#calendar #calendar-pane #month-days [aria-current='date'] > .day-number {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--cal-accent),
+    0 6px 10px -2px #0e341b70;
+}
+#calendar #calendar-pane #month-days .day-chip {
+  box-shadow:
+    inset 0 1px 0 #ffffffb3,
+    0 1px 0 color-mix(in srgb, var(--chip-fg) 24%, transparent),
+    0 3px 6px -3px color-mix(in srgb, var(--chip-fg) 60%, transparent);
+}
+/* Estimates and past deadlines stay flat: they are not solid yet, or no longer matter. */
+#calendar #calendar-pane #month-days .day-chip.predicted,
+#calendar #calendar-pane #month-days .past-day .day-chip {
+  box-shadow: none;
+}
+#calendar #calendar-pane .calendar-key {
+  box-shadow: inset 0 3px 4px -3px #0e341b1f;
+}
+#calendar #calendar-pane #day-panel {
+  box-shadow:
+    0 1px 1px #0e341b0a,
+    0 4px 8px -2px #0e341b12,
+    0 20px 34px -18px #0e341b3d;
+}
+@media (hover: hover) and (min-width: 640px) {
+  #calendar #calendar-pane #month-days .date-cell:hover {
+    z-index: 2;
+    transform: translateY(-4px);
+    border-radius: 10px;
+    border-color: transparent;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #cbd9cf,
+      0 2px 4px #0e341b14,
+      0 14px 24px -10px #0e341b5c;
+  }
+  #calendar #calendar-pane #month-days .date-cell.selected:hover {
+    box-shadow:
+      inset 0 0 0 2px var(--cal-ink),
+      0 2px 4px #0e341b14,
+      0 14px 24px -10px #0e341b5c;
+  }
+}
+
 /* Tablet */
 @media (max-width: 1099px) {
   #calendar #calendar-pane #month-days .day-chip span {
@@ -497,6 +602,10 @@
 @media (prefers-reduced-motion: reduce) {
   #calendar #calendar-pane #month-days.month-enter > * {
     animation: none;
+  }
+  #calendar #calendar-pane #month-days .date-cell:hover,
+  #calendar #calendar-pane .month-controls button:active:not(:disabled) {
+    transform: none;
   }
   #calendar #calendar-pane * {
     transition: none !important;
