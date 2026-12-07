@@ -1,17 +1,23 @@
-import { geoEqualEarth, geoGraticule10, geoPath } from 'd3-geo'
+import { geoMercator, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
 import numericCodes from './country-codes.json'
 import type { HostEdition } from './host-groups'
 import { mapNavigation } from './map-navigation'
 import { $, html } from './helpers'
-const projection = geoEqualEarth().fitExtent(
-    [
-      [7, 8],
-      [633, 332],
-    ],
-    { type: 'Sphere' },
-  ),
+// A flat, rectangular map: 360 degrees of longitude span the full width, and the frame shows
+// about 77°N to 55°S, which leaves out Antarctica and the empty Arctic.
+const W = 640,
+  H = 340,
+  scale = W / (2 * Math.PI),
+  mercatorY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
+const projection = geoMercator()
+    .scale(scale)
+    .translate([W / 2, scale * mercatorY(77)])
+    .clipExtent([
+      [0, 0],
+      [W, H],
+    ]),
   path = geoPath(projection).digits(2)
 const geometry = new Map<string, SVGPathElement>(),
   points = new Map<string, [number, number][]>()
@@ -22,7 +28,6 @@ export async function initDrawing() {
   const res = await fetch(new URL('geography/countries-50m.json', document.baseURI))
   if (!res.ok) throw Error(String(res.status))
   const atlas = (await res.json()) as Topology<{ countries: GeometryCollection }>
-  $('map-grid').setAttribute('d', path(geoGraticule10()) ?? '')
   const shapes = feature(atlas, atlas.objects.countries).features
   $('map-land').innerHTML = shapes
     .map((f) => {

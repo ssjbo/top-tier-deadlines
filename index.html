@@ -216,12 +216,17 @@
                     aria-label="개최국과 개최 도시 세계지도"
                   >
                     <g id="map-view">
-                      <path id="map-grid"></path>
                       <g id="map-land"></g>
                       <g id="map-points"></g>
                     </g>
                   </svg>
-                  <span id="map-name" hidden></span>
+                  <div id="map-name" hidden>
+                    <div class="hover-head">
+                      <img id="hover-flag" alt="" width="40" height="30" hidden />
+                      <div><strong id="hover-title"></strong><span id="hover-count"></span></div>
+                    </div>
+                    <ul id="hover-list"></ul>
+                  </div>
                   <div class="map-tools" role="group" aria-label="지도 배율">
                     <button id="zoom-in" aria-label="지도 확대">+</button
                     ><button id="zoom-out" aria-label="지도 축소">−</button

@@ -24,19 +24,21 @@ const flagFiles = import.meta.glob<string>('../node_modules/flag-icons/flags/4x3
   query: '?url',
   import: 'default',
 })
-const flag = $<HTMLImageElement>('country-flag')
-async function showFlag(code: string) {
-  flag.hidden = true
-  flag.dataset.code = code
+const flag = $<HTMLImageElement>('country-flag'),
+  hoverFlag = $<HTMLImageElement>('hover-flag')
+async function showFlag(img: HTMLImageElement, code: string) {
+  if (img.dataset.code === code) return
+  img.hidden = true
+  img.dataset.code = code
   const load = flagFiles['../node_modules/flag-icons/flags/4x3/' + code.toLowerCase() + '.svg']
   if (!code || !load) return
   try {
     const url = await load()
-    if (flag.dataset.code !== code) return
-    flag.src = url
-    flag.hidden = false
+    if (img.dataset.code !== code) return
+    img.src = url
+    img.hidden = false
   } catch {
-    // The panel still names the country; the flag is an extra.
+    // The country is still named; the flag is an extra.
   }
 }
 const frame = $('map-frame'),
@@ -101,7 +103,7 @@ function panel(code: string) {
   const rows = groups.countries.get(code) ?? []
   const panel = $('country-panel')
   panel.hidden = !code
-  if (flag.dataset.code !== code) void showFlag(code)
+  void showFlag(flag, code)
   if (!code) {
     $('country-events').replaceChildren()
     return
@@ -116,7 +118,17 @@ function hover(code: string) {
   mapDrawing?.highlight(code || pinned)
   frame.dataset.active = code || pinned
   label.hidden = !code
-  if (code) label.textContent = regionName(code) + '　학회 ' + count(groups.countries.get(code) ?? []) + '개'
+  if (!code) return
+  // The card in the map's top-left corner: flag, country, and the conferences held there.
+  const rows = groups.countries.get(code) ?? []
+  const abbrs = [...new Map(rows.map((e) => [e.c.id, e.c.abbr])).values()].sort((a, b) => a.localeCompare(b))
+  void showFlag(hoverFlag, code)
+  $('hover-title').textContent = regionName(code)
+  $('hover-count').textContent = abbrs.length ? '개최 학회 ' + abbrs.length + '개' : '예정된 학회 없음'
+  const shown = abbrs.slice(0, 18)
+  $('hover-list').innerHTML =
+    shown.map((a) => '<li>' + html(a) + '</li>').join('') +
+    (abbrs.length > shown.length ? '<li class="more">외 ' + (abbrs.length - shown.length) + '개</li>' : '')
 }
 function select(code: string, fly = false) {
   if (!groups.countries.has(code)) code = ''

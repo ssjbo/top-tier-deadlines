@@ -1402,3 +1402,80 @@ body {
     font-size: 13px;
   }
 }
+
+/* Flat map: one water colour, no globe shading. */
+#map-section #map-frame {
+  background: #edf3ef;
+}
+#map-land path {
+  stroke: #f6faf7;
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+/* Hover card in the map's top-left corner: flag, country, conferences held there. */
+#map-section #map-name {
+  position: absolute;
+  inset: 14px auto auto 14px;
+  z-index: 3;
+  width: min(340px, calc(100% - 28px));
+  padding: 12px 14px 13px;
+  border: 1px solid #cfdcd3;
+  border-radius: 12px;
+  background: #fff;
+  color: #16301f;
+  box-shadow: 0 8px 24px -10px #0e341b4d;
+  pointer-events: none;
+}
+#map-section #map-name[hidden] {
+  display: none;
+}
+#map-name .hover-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+#map-name #hover-flag {
+  flex: none;
+  width: 40px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px #1c3a2a26;
+}
+#map-name #hover-flag[hidden] {
+  display: none;
+}
+#map-name #hover-title {
+  display: block;
+  font: 750 17px/1.25 var(--font-text);
+  letter-spacing: -0.01em;
+}
+#map-name #hover-count {
+  display: block;
+  margin-top: 1px;
+  font: 500 13px/1.3 var(--font-text);
+  color: #5b6c61;
+}
+#map-name #hover-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#map-name #hover-list:empty {
+  display: none;
+}
+#map-name #hover-list li {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #e8f1eb;
+  color: #17422c;
+  font: 650 12.5px/1.3 var(--font-text);
+}
+#map-name #hover-list li.more {
+  background: transparent;
+  color: #5b6c61;
+  padding-inline: 2px;
+}

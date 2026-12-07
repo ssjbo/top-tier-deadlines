@@ -74,7 +74,7 @@ gh workflow run pages.yml --repo ssjbo/top-tier-deadlines --ref main
 
 개최 정보는 CCF의 `date/place`, Hugging Face의 시작·종료일 및 장소, DS와 공식 자료를 병합한다. MODELS 2027 개최일은 [공식 일정](https://conf.researchr.org/home/models-2027)으로 보완한다. 원문과 함께 `eventStart`, `eventEnd`, `placeKo`, 국가 코드·도시 좌표인 `hosts`를 저장한다. 지도는 목록에서 표시 중인 회차를 집계한다. ‘이 달에 마감되는 학회만’에서는 선택한 달에 초록·논문 마감이 있는 회차를 집계한다. 한 학회가 한 국가에서 여러 번 마감되어도 국가별 학회 수는 한 번만 센다. 온라인 개최는 별도 집계하며 최근 회차만 남은 학회는 해당 회차 연도를 보여 준다.
 
-지도는 Equal Earth 투영을 쓰며 국경과 도시 좌표를 자체 호스팅한다. 1:50m 국경에는 싱가포르·홍콩·마카오가 포함되어 있다. 원자료와 라이선스는 [world-atlas](https://github.com/topojson/world-atlas)와 [GeoNames](https://www.geonames.org/export/)에서 확인할 수 있다. 커서를 올리면 나라 이름과 학회 수가 나온다. 누르면 국기와 함께 국가별 학회 패널이 열린다. 버튼, 마우스 휠, 두 손가락으로 1–8배까지 확대한다. 전체 보기에서 휠을 아래로 굴리면 페이지가 스크롤된다. 국기는 [flag-icons](https://github.com/lipis/flag-icons)(MIT)를 쓴다. 지도에 키보드 초점을 둔 뒤 +, −, 방향키로 조작할 수 있다. 국가 선택 상자를 사용하면 해당 나라로 한 번 이동한다.
+지도는 네모난 평면(메르카토르) 투영을 쓰며 국경과 도시 좌표를 자체 호스팅한다. 1:50m 국경에는 싱가포르·홍콩·마카오가 포함되어 있다. 원자료와 라이선스는 [world-atlas](https://github.com/topojson/world-atlas)와 [GeoNames](https://www.geonames.org/export/)에서 확인할 수 있다. 커서를 올리면 나라 이름과 학회 수가 나온다. 누르면 국기와 함께 국가별 학회 패널이 열린다. 버튼, 마우스 휠, 두 손가락으로 1–8배까지 확대한다. 전체 보기에서 휠을 아래로 굴리면 페이지가 스크롤된다. 국기는 [flag-icons](https://github.com/lipis/flag-icons)(MIT)를 쓴다. 지도에 키보드 초점을 둔 뒤 +, −, 방향키로 조작할 수 있다. 국가 선택 상자를 사용하면 해당 나라로 한 번 이동한다.
 
 `public/assets`에서 사용 중인 tasteskill 런타임 파일은 원본 그대로 제공한다. Vite 빌드는 실제 사용하는 파일만 복사한다. 제목과 본문은 Pretendard Variable, 숫자와 날짜는 JetBrains Mono를 자체 호스팅한다. 두 웹폰트는 사용하는 글리프로 줄였다. Pretendard의 예약 이름을 존중해 수정본의 내부 패밀리명은 Deadline Sans로 등록했다. 글꼴 OFL 및 자료 라이선스는 `public/licenses`에 있다.
 
