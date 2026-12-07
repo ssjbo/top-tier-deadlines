@@ -170,10 +170,9 @@
   min-width: 0;
   align-self: start;
 }
+/* Only the open tab takes space, so each panel is as tall as its own content. */
 .panel-stack > [role='tabpanel'][hidden] {
-  display: block !important;
-  visibility: hidden;
-  pointer-events: none;
+  display: none !important;
 }
 #map-section {
   min-height: 0;
@@ -791,5 +790,50 @@ time,
   }
   .row-main .field-name {
     width: clamp(120px, 17vw, 142px);
+  }
+}
+
+/*
+ * The map frame has the map's own proportions (the 640 x 340 drawing), at every width,
+ * so the map fills it edge to edge with no empty band above or below.
+ */
+#map-section #map-frame {
+  flex: none;
+  position: relative;
+  aspect-ratio: 640 / 340;
+  min-height: 0;
+  height: auto;
+}
+#map-section #map-frame #world-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+/* Narrower screens stack the legend and the country list under the map, so the map itself keeps the proportions. */
+@media (max-width: 820px) {
+  #map-section #map-frame {
+    aspect-ratio: auto;
+  }
+  #map-section #map-frame #world-map {
+    position: static;
+    height: auto;
+    aspect-ratio: 640 / 340;
+  }
+}
+/* On phones the zoom buttons sit in their own row above the map instead of covering it. */
+@media (max-width: 639px) {
+  #map-section #map-frame .map-tools {
+    position: static;
+    order: -1;
+    justify-content: flex-end;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid #cfdfd4;
+    border-radius: 0;
+    box-shadow: none;
   }
 }

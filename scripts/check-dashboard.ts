@@ -16,18 +16,19 @@ export async function checkDashboard(page: Page, data: Snapshot) {
     assert.equal(await page.locator('#rows .conf-row:visible').count(), num)
     await tile.click()
   }
-  const scheduleY = () =>
-    page.locator('#schedule').evaluate((e) => Math.round(e.getBoundingClientRect().top + scrollY))
-  const y = await scheduleY()
   await page.locator('#calendar-tab').focus()
   await page.keyboard.press('End')
   assert.equal(await page.locator('#map-tab').getAttribute('aria-selected'), 'true')
   assert.equal(new URL(page.url()).searchParams.get('tab'), 'map')
-  assert.equal(await scheduleY(), y)
-  if (page.viewportSize()!.width >= 1024) {
-    const map = await page.locator('#world-map').boundingBox(),
-      pane = await page.locator('#map-section').boundingBox()
-    assert.ok(map && pane && map.height > pane.height * 0.7, 'The map should fill its shared tab panel')
+  {
+    // The frame has the map's own proportions, so there is no empty band above or below the map.
+    const frame = await page.locator('#map-frame').boundingBox(),
+      map = await page.locator('#world-map').boundingBox()
+    assert.ok(frame && map)
+    assert.ok(Math.abs(map.width / map.height - 640 / 340) < 0.03, 'The map should keep its own proportions')
+    assert.ok(map.width > frame.width - 3, 'The map should span its frame')
+    if (page.viewportSize()!.width >= 1024)
+      assert.ok(map.height > frame.height - 3, 'The map should fill its frame from top to bottom')
   }
   await page.reload()
   await page.waitForSelector('.conf-row')
