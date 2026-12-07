@@ -16,7 +16,14 @@ export interface Stamp {
   zone: string
   assumed?: boolean
 }
+export interface VenuePoint {
+  code: string
+  city?: string
+  lon?: number
+  lat?: number
+}
 export interface Round {
+  hosts?: VenuePoint[]
   year: number
   slot: number
   label: string
@@ -25,6 +32,10 @@ export interface Round {
   url: string
   event: string
   place: string
+  eventStart?: string | null
+  eventEnd?: string | null
+  placeKo?: string
+  meetingSource?: string
   source: string
 }
 export type Status = '확정' | '예상' | '지남' | '미정'

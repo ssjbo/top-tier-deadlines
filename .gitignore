@@ -25,3 +25,4 @@ public/assets/**/*
 !public/assets/moments/lib.js
 !public/assets/moments/counter-rolls/moment.css
 !public/assets/moments/counter-rolls/moment.js
+!public/assets/ui/calendar/fragment.css

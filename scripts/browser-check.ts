@@ -1,3 +1,4 @@
+import { checkSchedule } from './check-schedule'
 import { chromium } from 'playwright'
 import { createServer } from 'node:http'
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, rmSync } from 'node:fs'
@@ -57,12 +58,42 @@ await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok))
 const address = server.address() as { port: number }
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('http://127.0.0.1:' + address.port + prefix)
   await page.waitForSelector('.face-link')
   await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    console.log('Schedule browser verification', JSON.stringify(await checkSchedule(page)))
+  }
+  const rows = page.locator('#rows .conf-row:visible')
+  const count = page.locator('#result-count')
+  const groups = page.locator('#rows details')
+  const collapse = page.getByRole('button', { name: '모두 접기', exact: true })
+  const expand = page.getByRole('button', { name: '모두 펼치기', exact: true })
+  assert.equal(await rows.count(), 194)
+  assert.equal(new Set(await rows.evaluateAll((items) => items.map((item) => item.id))).size, 194)
+  assert.equal(await count.innerText(), '학회 194개')
+  assert.equal(await groups.count(), await page.locator('#rows details[open]').count())
+  await collapse.click()
+  assert.equal(await rows.count(), 0)
+  assert.equal(await count.innerText(), '학회 194개')
+  await expand.click()
+  assert.equal(await rows.count(), 194)
+  await page.locator('#sort').selectOption('name')
+  assert.equal(await count.innerText(), '학회 194개')
+  await page.locator('[data-tier="1"]').click()
+  assert.equal(await count.innerText(), '194개 중 37개')
+  assert.equal(await rows.count(), 37)
+  await page.locator('#clear').click()
+  console.log(
+    'Unfiltered list: 194 distinct visible rows. Bulk folding, sorting and tier filter counts passed.',
+  )
   const widths = await page.locator('.live-clock').evaluate((el) => {
     const probe = el.cloneNode(false) as HTMLElement
     probe.removeAttribute('data-clock')
@@ -83,11 +114,14 @@ try {
   await page.waitForSelector('[data-star="' + c.id + '"][aria-pressed="true"]')
   assert.equal(await page.locator('#q').inputValue(), c.abbr)
   await page.locator('.row-main[data-open="' + c.id + '"]').click()
-  assert.equal(await page.locator('dialog').evaluate((el) => (el as HTMLDialogElement).open), true)
+  assert.equal(await page.locator('#detail').evaluate((el) => (el as HTMLDialogElement).open), true)
   const download = page.waitForEvent('download')
   await page.locator('#ics').click()
   assert.match((await download).suggestedFilename(), /\.ics$/)
   await page.keyboard.press('Escape')
+  const manualGroup = page.locator('details').filter({ has: page.locator('#row-' + c.id) })
+  await manualGroup.locator('summary').click()
+  assert.equal(await manualGroup.getAttribute('open'), null)
   await promisify(execFile)(
     process.execPath,
     [join(root, 'node_modules/tsx/dist/cli.mjs'), join(root, 'scripts/collect.ts')],
@@ -102,14 +136,15 @@ try {
   await page.waitForSelector('#notice.visible')
   assert.match(await page.locator('#notice').innerText(), /바뀌었습니다/)
   assert.equal(await page.locator('#row-' + c.id + ' .changed').count(), 1)
+  assert.equal(await manualGroup.getAttribute('open'), null, 'The manually folded group reopened after sync')
+  await expand.click()
+  assert.ok(await page.locator('#row-' + c.id + ' .changed').isVisible())
   console.log('Isolated real collection and live notification:', await page.locator('#notice').innerText())
   await page.locator('#q').fill('제로찾기-absent')
   await page.getByText('선택한 조건에 맞는 학회가 없습니다.', { exact: false }).waitFor()
+  assert.equal(await count.innerText(), '194개 중 0개')
+  assert.ok(await page.locator('#toggle-groups').isHidden())
   await page.locator('#clear').click()
-  await page.locator('.ticks').focus()
-  await page.keyboard.press('ArrowRight')
-  await page.keyboard.press('Enter')
-  assert.ok(await page.locator(':focus').getAttribute('data-open'))
   for (const width of [1440, 1024, 820, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 844 })
     assert.ok(

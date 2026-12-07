@@ -13,11 +13,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="탑티어 학회 마감" />
-    <meta property="og:description" content="194개 학회 투고 마감을 두 달 단위로 확인합니다." />
+    <meta property="og:description" content="194개 학회의 월별 투고 마감과 개최 정보를 확인합니다." />
     <meta property="og:image" content="./share.jpg" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/ui/calendar/fragment.css" />
     <link rel="stylesheet" href="/assets/ui/cards.css" />
     <link rel="stylesheet" href="/assets/motion/motion.css" />
     <link rel="stylesheet" href="/assets/layout/layout.css" />
@@ -30,7 +32,7 @@
     </script>
   </head>
   <body>
-    <!-- white-mint-tiles / Onest / triptych / nav-split / footer-dark / close-word / dark-band / solid / dots / sky / silk-folds / counter-rolls -->
+    <!-- white-mint-tiles / Onest / triptych / nav-split / footer-columns / close-word / space / solid / dots / sky / silk-folds / counter-rolls -->
     <header class="nav nav--split">
       <div class="wrap nav__bar">
         <a class="skip-link" href="#top">본문으로 이동</a
@@ -38,7 +40,7 @@
           ><span class="mark" data-mark="dots" aria-hidden="true"></span>탑티어 학회 마감</a
         >
         <nav class="nav__links" aria-label="주 메뉴">
-          <div class="nav__item"><a class="nav__link" href="#horizon">지평선</a></div>
+          <div class="nav__item"><a class="nav__link" href="#calendar">달력</a></div>
           <div class="nav__item"><a class="nav__link" href="#schedule">학회</a></div>
           <div class="nav__item"><a class="nav__link" href="#schedule" id="nav-stars">즐겨찾기</a></div>
           <div class="nav__item"><a class="nav__link" href="#sources">출처</a></div>
@@ -57,9 +59,7 @@
           <div class="hero-text grid hero__grid">
             <div class="span-3">
               <h1 id="hero-h">연구자를 위한 학회 투고 마감</h1>
-              <p class="hero__lead">
-                컴퓨터과학 학회 194개의 일정을 한국 시간으로 확인하고, 두 달 단위로 투고를 계획하세요.
-              </p>
+              <p class="hero__lead">컴퓨터과학 학회 194개의 초록과 논문 마감을 한국 시간으로 확인하세요.</p>
             </div>
             <div class="ly-collage frame span-6 start-4" data-ui-pause-host id="collage">
               <div
@@ -68,14 +68,14 @@
                 data-fx-palette="sky"
                 aria-hidden="true"
               ></div>
-              <div class="ly-collage__set is-on">
-                <div class="ly-piece date-sheet" id="calendar-face"></div>
-                <div class="ly-piece mini-sheet" id="mini-face"></div>
-              </div>
-              <div class="ly-collage__set" inert>
-                <div class="ly-piece date-sheet" id="calendar-follow"></div>
-                <div class="ly-piece mini-sheet" id="mini-follow"></div>
-              </div>
+              <a
+                class="ly-piece date-sheet"
+                id="hero-month"
+                href="#calendar"
+                aria-label="이번 달 전체 마감 달력 보기"
+                ><div id="calendar-face"></div
+              ></a>
+              <div class="ly-piece mini-sheet" id="mini-face"></div>
               <div class="ly-piece live-sheet" id="next-face" aria-live="off">
                 다음 마감을 불러오는 중입니다.
               </div>
@@ -86,32 +86,96 @@
           </div>
         </div>
       </section>
-      <section class="section ground-inverse" id="horizon" aria-labelledby="hz-title" style="--h: 1">
-        <div class="wrap horizon-wrap">
-          <div class="horizon-head">
-            <div class="section-head">
-              <h2 id="hz-title">12개월 마감 지평선</h2>
-              <p>두 달 구간을 선택하면 그 기간의 마감만 표시합니다.</p>
-            </div>
-            <div class="hz-header">
-              <strong id="hz-dates">오늘부터 12개월</strong><span id="hz-total"></span>
-            </div>
+      <section class="section calendar-section" id="calendar" aria-labelledby="agenda-title">
+        <div class="wrap">
+          <div class="calendar-heading">
+            <h2 id="agenda-title">마감 달력과 개최국</h2>
+            <span>한국 시간 기준</span>
           </div>
-          <div class="horizon-app app-frame">
-            <div class="ruler-scroll" aria-label="가로로 이동할 수 있는 마감 지평선">
-              <div class="ruler" id="ruler"></div>
+          <div class="calendar-toolbar">
+            <div class="month-controls">
+              <button type="button" id="prev-month" aria-label="이전 달">이전 달</button>
+              <label class="month-label"
+                >표시할 달
+                <select id="month-picker"></select></label
+              ><button type="button" id="next-month" aria-label="다음 달">다음 달</button>
+              <button type="button" id="this-month">이번 달</button>
             </div>
-            <p id="mark-hint" aria-live="polite">눈금에 초점을 두면 마감 이름과 날짜가 표시됩니다.</p>
+            <label class="estimate-control"
+              ><input type="checkbox" id="include-estimates" checked /> 예상 포함</label
+            >
           </div>
-          <div class="legend">
-            <div class="mark-picker">
-              <label for="pick-mark">마감 선택</label>
-              <select id="pick-mark" aria-label="학회 마감 선택"></select>
-              <a href="#schedule" id="go-mark" class="link">학회 행 보기</a>
+          <div class="agenda-layout">
+            <div class="month-panel app-frame ui ui-panel ui-calendar">
+              <div class="ui-cal__head"><h3 class="ui-cal__month" id="calendar-title">이번 달</h3></div>
+              <div class="weekdays ui-cal__dow" aria-hidden="true">
+                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span
+                ><span>토</span>
+              </div>
+              <div class="ui-cal__days" id="month-days" role="group" aria-label="날짜별 마감"></div>
             </div>
-            <div class="mark-key">
-              <span class="tier-key">티어　● T1　◕ T2　◐ T3　○ T4</span>
-              <span>점선은 예상 일정</span><span>위에 점이 찍힌 마감은 7일 이내</span>
+            <div class="map-panel">
+              <div class="map-head">
+                <h3>개최국 지도</h3>
+                <label class="estimate-control"
+                  ><input type="checkbox" id="map-month" />이 달에 마감되는 학회만</label
+                >
+              </div>
+              <div class="map-choices">
+                <label
+                  >개최 국가
+                  <select id="country-picker">
+                    <option value="">전체 국가</option>
+                  </select></label
+                ><button type="button" id="map-reset">전체 보기</button>
+              </div>
+              <div id="map-frame">
+                <svg
+                  id="world-map"
+                  viewBox="0 0 640 445"
+                  role="img"
+                  aria-label="개최 국가별 학회 수와 도시. 연두색이 짙을수록 학회가 많고 점은 개최 도시입니다."
+                >
+                  <svg width="640" height="340" viewBox="0 0 640 340" overflow="hidden">
+                    <g id="map-view">
+                      <g id="map-land"></g>
+                      <g id="map-points"></g>
+                    </g>
+                  </svg>
+                  <g class="map-key" aria-hidden="true">
+                    <text x="18" y="369" class="key-title">국가별 학회 수</text>
+                    <g transform="translate(18,395)">
+                      <rect width="23" height="16" rx="3" fill="#a1e3bb" />
+                      <text x="30" y="15">1–2개</text>
+                    </g>
+                    <g transform="translate(157,395)">
+                      <rect width="23" height="16" rx="3" fill="#72c996" />
+                      <text x="30" y="15">3–7개</text>
+                    </g>
+                    <g transform="translate(293,395)">
+                      <rect width="23" height="16" rx="3" fill="#44a970" />
+                      <text x="30" y="15">8개 이상</text>
+                    </g>
+                    <g transform="translate(460,395)">
+                      <circle cx="8" cy="8" r="5" fill="#164d33" />
+                      <text x="22" y="15">개최 도시</text>
+                    </g>
+                  </g></svg
+                ><span id="map-name" hidden></span>
+              </div>
+              <div class="map-summary">
+                <span id="mapped-total"></span><a href="#schedule" id="missing-hosts">개최지 미정</a>
+              </div>
+            </div>
+            <div class="month-list">
+              <h3 id="month-count" aria-live="polite">이달의 마감</h3>
+              <ul id="month-events" aria-label="이달의 마감 전체 목록"></ul>
+              <div class="pager" id="month-pages" aria-label="이달의 마감 페이지"></div>
+            </div>
+            <div class="country-panel">
+              <h3 id="country-title">개최 국가별 학회</h3>
+              <div id="country-events" tabindex="0"><p>지도나 국가 목록에서 개최지를 선택하세요.</p></div>
+              <div class="pager" id="country-pages" aria-label="개최 국가별 페이지"></div>
             </div>
           </div>
         </div>
@@ -153,13 +217,16 @@
           </div>
           <div class="results-head">
             <p id="result-count" role="status"></p>
-            <button id="clear" type="button">필터 초기화</button>
+            <div class="result-actions">
+              <button id="clear" type="button">필터 초기화</button>
+              <button id="toggle-groups" type="button" aria-controls="rows" hidden>모두 접기</button>
+            </div>
           </div>
           <div id="rows" class="app-frame conference-list"></div>
         </div>
       </section>
     </main>
-    <footer class="footer closing footer--dark ground-inverse" id="sources">
+    <footer class="footer closing footer-columns" id="sources">
       <div class="wrap">
         <div class="closing__cta close--word">
           <div class="section-head--split">
@@ -190,6 +257,8 @@
             <a class="link" href="https://github.com/ccfddl/ccf-deadlines">CCF Deadlines</a
             ><a class="link" href="https://github.com/huggingface/ai-deadlines">Hugging Face AI Deadlines</a
             ><a class="link" href="https://github.com/DS-Deadlines/DS-Deadlines.github.io">DS Deadlines</a>
+            <a class="link" href="https://github.com/topojson/world-atlas">Natural Earth 국경</a
+            ><a class="link" href="https://www.geonames.org/">GeoNames 도시 좌표</a>
             <a class="link" href="https://ches.iacr.org/2027/papersubmission.php">CHES 공식 일정</a>
             <a
               class="link"
@@ -200,6 +269,20 @@
         </div>
       </div>
     </footer>
+    <dialog id="all-items-dialog" aria-labelledby="all-items-title">
+      <header>
+        <h2 id="all-items-title">전체 목록</h2>
+        <button type="button" id="all-items-close">닫기</button>
+      </header>
+      <div id="all-items-content"></div>
+    </dialog>
+    <dialog id="day-dialog" aria-labelledby="day-title">
+      <header>
+        <h2 id="day-title">날짜별 마감</h2>
+        <button type="button" id="day-close">닫기</button>
+      </header>
+      <ul id="day-items"></ul>
+    </dialog>
     <dialog id="detail" aria-labelledby="detail-title">
       <button id="detail-close" class="close-detail" aria-label="상세 창 닫기">닫기</button>
       <div id="detail-content"></div>

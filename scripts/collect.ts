@@ -3,6 +3,8 @@ import { parse } from 'yaml'
 import type { Conference, Round, Snapshot, Change } from '../src/model'
 import { classify, mergeRounds, detect, timestamp } from './engine'
 import { readFeed } from './feeds'
+import { parseEventDates, placeLabel, hosts } from './venues'
+import { modelsMeeting, modelsMeetingUrl } from './models-meeting'
 import { fetchNetsoft } from './netsoft'
 import { chesSchedule, chesSource, fetchChes } from './ches'
 const cs: Conference[] = parse(readFileSync('data/conferences.yml', 'utf8'))
@@ -42,8 +44,19 @@ for (const o of overrides)
   )
     throw Error('Invalid override for ' + o.id)
 const overrideSource = new Map(overrides.map((o) => [[o.id, o.year, o.slot].join('/'), o.source]))
+const models = cs.find((c) => c.abbr === 'MODELS')!
+const needsModels = (ccf.get(models.id) ?? []).some(
+  (r) => r.year === 2027 && !parseEventDates(r.event).eventStart,
+)
+const modelsDates = needsModels ? await modelsMeeting() : null
 const conferences = cs.map((c) => {
   let rounds = mergeRounds(ds.get(c.id) ?? [], ai.get(c.id) ?? [], ccf.get(c.id) ?? [])
+  if (c.id === models.id && modelsDates)
+    rounds = rounds.map((r) =>
+      r.year === 2027 && !parseEventDates(r.event).eventStart
+        ? { ...r, event: modelsDates, meetingSource: modelsMeetingUrl }
+        : r,
+    )
   if (c.abbr === 'NetSoft') rounds = mergeRounds(rounds, [netsoft])
   const cancelled = new Set<string>()
   if (c.abbr === 'CHES') {
@@ -65,15 +78,35 @@ const conferences = cs.map((c) => {
       paper: o.paper === undefined ? (old?.paper ?? null) : timestamp(o.paper, o.timezone),
     }
     if (!r.paper && !r.abstract) cancelled.add(o.year + '/' + o.slot)
-    rounds = mergeRounds(rounds, [r]).filter((x) => x.paper || x.abstract)
+    rounds = mergeRounds([...rounds.filter((x) => x.year !== r.year || x.slot !== r.slot), r]).filter(
+      (x) => x.paper || x.abstract,
+    )
   }
-  return classify(c, rounds, now, cancelled)
+  return classify(
+    c,
+    rounds.map((r) => {
+      const dates = parseEventDates(r.event)
+      const fallback =
+        !dates.eventStart && r.eventStart && r.eventEnd
+          ? parseEventDates(r.eventStart + ' – ' + r.eventEnd)
+          : dates
+      return { ...r, ...fallback, placeKo: placeLabel(r.place), hosts: hosts(r.place) }
+    }),
+    now,
+    cancelled,
+  )
 })
 console.log(
   Object.fromEntries(
     ['확정', '예상', '지남', '미정'].map((s) => [s, conferences.filter((c) => c.status === s).length]),
   ),
 )
+const unrecognisedPlaces = new Set(
+  conferences.flatMap((c) =>
+    c.rounds.filter((r) => r.placeKo && r.placeKo !== '온라인' && !r.hosts?.length).map((r) => r.place),
+  ),
+)
+console.log('Unrecognised host locations:', [...unrecognisedPlaces].sort())
 if (JSON.stringify(prev?.conferences) !== JSON.stringify(conferences)) {
   const changes = detect(prev?.conferences ?? [], conferences, now)
   for (const ch of changes) {

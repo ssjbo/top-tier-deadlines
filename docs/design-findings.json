@@ -1,578 +1,108 @@
 {
-  "captured": "2026-12-07T04:57:54.016Z",
-  "baselineCommit": "4945c3a975c29a3b6f0c70dcab4ad8b458d56916",
-  "baselineReview": [
-    {
-      "width": 1440,
-      "check": "cut-text",
-      "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
-      "message": "cut 43px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "counter"
-    },
-    {
-      "width": 1440,
-      "check": "loop-pause",
-      "target": "div#collage",
-      "message": "still moving 6 s after it came on screen (5.1% of it changed in 2.6 s), with no pause button",
-      "review": "motion"
-    },
-    {
-      "width": 1440,
-      "check": "off-grid",
-      "target": "div#filters > div.filter-buttons > button:nth-of-type(1)",
-      "message": "left edge at 114px, 9px off a common edge of its section at 105px (7 elements, like summary); 1 more in this section off the grid too (button#stars at 413px)",
-      "review": "fixed"
-    },
-    {
-      "width": 1440,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "the section is 1546px tall (1.7 screens), 254px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 1440,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "the section starts at 3346px, 254px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 1440,
-      "check": "one-section",
-      "target": "div.closing__cta.close--word > div.section-head--split > div > h2",
-      "message": "the screen at scroll 2700px (stride 3) shows 254px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "list"
-    },
-    {
-      "width": 1440,
-      "check": "container-edges",
-      "target": "div#ruler > div.ticks",
-      "message": "a box over half the container wide runs 80-1352px, not on the container's lines at 80-1360px (SR-6)",
-      "review": "fixed"
-    },
-    {
-      "width": 1440,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open, the section starts at 14502px, 102px below the screen grid (16 x 900px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 1440,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "with every answer and tab open the section is 12702px tall, not 1546px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 1440,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open the section is 900px tall, not 900px, and starts at 14502px, not 3346px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 1440,
-      "check": "section-height",
-      "target": "div#rows > details.group:nth-of-type(2) > summary",
-      "message": "opening \"이번 달 8\" changes section#schedule from 1546 to 2026px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 19\", \"그 뒤 19\", \"작년 기준 예상 122\") (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 1024,
-      "check": "cut-text",
-      "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
-      "message": "cut 38px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "counter"
-    },
-    {
-      "width": 1024,
-      "check": "off-grid",
-      "target": "div#filters > div.filter-buttons > button:nth-of-type(1)",
-      "message": "left edge at 114px, 9px off a common edge of its section at 105px (7 elements); 1 more in this section off the grid too (button:nth-of-type(4) at 273px)",
-      "review": "fixed"
-    },
-    {
-      "width": 820,
-      "check": "cut-text",
-      "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
-      "message": "cut 36px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "counter"
-    },
-    {
-      "width": 820,
-      "check": "heading-scale",
-      "target": "div#calendar-face > div.cal-head > b",
-      "message": "the figure \"2026년 12월\" is set at 30.6px, larger than the section headings (h2 28px); 1 more like it",
-      "review": "fixed"
-    },
-    {
-      "width": 820,
-      "check": "off-grid",
-      "target": "select#sort",
-      "message": "left edge at 641px, 17px off a common edge of its section at 624px (9 elements, like span.status); 10 more in this section off the grid too (button:nth-of-type(4) at 241px, button#ai at 296px, label:nth-of-type(3) at 641px, summary at 71px, ...)",
-      "review": "fixed"
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "the section is 1511px tall (1.3 screens), 331px over one screen (1180px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "the section starts at 3871px, 331px below the screen grid (3 x 1180px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 820,
-      "check": "one-section",
-      "target": "section#schedule",
-      "message": "the screen at scroll 3540px (stride 3) shows 259px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "list"
-    },
-    {
-      "width": 820,
-      "check": "container-edges",
-      "target": "div#mini-face > div.mini-head > b",
-      "message": "1 text block starts on a left line at x 567, 519px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (SR-6)",
-      "review": "card"
-    },
-    {
-      "width": 820,
-      "check": "container-edges",
-      "target": "div#calendar-face > div.cal-grid > span:nth-of-type(1)",
-      "message": "1 text block starts on a left line at x 278, 230px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (SR-6)",
-      "review": "calendar"
-    },
-    {
-      "width": 820,
-      "check": "container-edges",
-      "target": "div#next-face > p",
-      "message": "3 text blocks start on a left line at x 150, 102px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (also \"07:38:10 남음\", \"2026년 12월 7일 월 20:59\") (and 4 more like it: x 140, x 135, x 118) (SR-6)",
-      "review": "card"
-    },
-    {
-      "width": 820,
-      "check": "container-edges",
-      "target": "input#q",
-      "message": "a box over half the container wide runs 48-422px, not on the container's lines at 48-772px (SR-6)",
-      "review": "fixed"
-    },
-    {
-      "width": 820,
-      "check": "row-lines",
-      "target": "div#calendar-face > div.cal-grid",
-      "message": "a row of 7 items: its first item starts at 112px, the container's left line at 48px; its last item ends at 594px, the container's right line at 772px (2px either way) (SR-7)",
-      "review": "calendar"
-    },
-    {
-      "width": 820,
-      "check": "row-lines",
-      "target": "div#row-S017 > button.row-main",
-      "message": "a row of 5 items: its last item ends at 720px, the container's right line at 772px (2px either way) (SR-7)",
-      "review": "fixed"
-    },
-    {
-      "width": 820,
-      "check": "row-lines",
-      "target": "div#row-S145 > button.row-main",
-      "message": "a row of 5 items: its last item ends at 720px, the container's right line at 772px (2px either way) (and 7 more like it: \"ICST3고성능·병렬·분산 컴퓨팅1일 7시간\", \"USENIX OSDIT1시스템·스토리지·클라\", \"CCGridT4고성능·병렬·분산 컴퓨팅2일 \") (SR-7)",
-      "review": "fixed"
-    },
-    {
-      "width": 820,
-      "check": "row-lines",
-      "target": "section#horizon > div.wrap.horizon-wrap > div.horizon-app.app-frame > div.ruler-scroll",
-      "message": "a sideways scroller: 76px of it hidden behind overflow-x: auto (SR-7)",
-      "review": "fixed"
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open, the section starts at 14999px, 341px above the screen grid (13 x 1180px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "with every answer and tab open the section is 12640px tall, not 1511px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open the section is 1180px tall, not 1180px, and starts at 15000px, not 3871px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "div#rows > details.group:nth-of-type(2) > summary",
-      "message": "opening \"이번 달 8\" changes section#schedule from 1511 to 1991px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 19\", \"그 뒤 19\", \"작년 기준 예상 122\") (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 768,
-      "check": "cut-text",
-      "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
-      "message": "cut 36px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "counter"
-    },
-    {
-      "width": 768,
-      "check": "heading-scale",
-      "target": "div#next-face > strong.live-clock",
-      "message": "the figure \"07:37:57 남음\" is set at 33.1px, larger than the section headings (h2 28px)",
-      "review": "fixed"
-    },
-    {
-      "width": 768,
-      "check": "off-grid",
-      "target": "select#sort",
-      "message": "left edge at 599px, 19px off a common edge of its section at 580px (9 elements, like span.status); 10 more in this section off the grid too (button:nth-of-type(4) at 241px, button#ai at 296px, label:nth-of-type(3) at 599px, summary at 71px, ...)",
-      "review": "fixed"
-    },
-    {
-      "width": 768,
-      "check": "text-contrast",
-      "target": "div#next-face > p > span.tier",
-      "message": "a caption, label or muted line in #e4e4e4 on #e8f0eb reads 1.1:1 (needs 4.5:1); 2 like it, like \"컴퓨터 구조·설계자동화\"",
-      "review": "contrast"
-    },
-    {
-      "width": 768,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "the section is 1511px tall (1.5 screens), 487px over one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 768,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "the section starts at 3559px, 487px below the screen grid (3 x 1024px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 768,
-      "check": "one-section",
-      "target": "section#schedule",
-      "message": "the screen at scroll 3072px (stride 3) shows 415px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "list"
-    },
-    {
-      "width": 768,
-      "check": "container-edges",
-      "target": "div#mini-face > div.mini-head > b",
-      "message": "1 text block starts on a left line at x 529, 481px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (SR-6)",
-      "review": "card"
-    },
-    {
-      "width": 768,
-      "check": "container-edges",
-      "target": "div#calendar-face > div.cal-grid > span:nth-of-type(1)",
-      "message": "1 text block starts on a left line at x 262, 214px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (SR-6)",
-      "review": "calendar"
-    },
-    {
-      "width": 768,
-      "check": "container-edges",
-      "target": "div#next-face > p",
-      "message": "3 text blocks start on a left line at x 143, 95px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (also \"07:37:32 남음\", \"2026년 12월 7일 월 20:59\") (and 4 more like it: x 134, x 129, x 113) (SR-6)",
-      "review": "card"
-    },
-    {
-      "width": 768,
-      "check": "container-edges",
-      "target": "input#q",
-      "message": "a box over half the container wide runs 48-394px, not on the container's lines at 48-720px (SR-6)",
-      "review": "fixed"
-    },
-    {
-      "width": 768,
-      "check": "row-lines",
-      "target": "div#calendar-face > div.cal-grid",
-      "message": "a row of 7 items: its first item starts at 107px, the container's left line at 48px; its last item ends at 555px, the container's right line at 720px (2px either way) (SR-7)",
-      "review": "calendar"
-    },
-    {
-      "width": 768,
-      "check": "row-lines",
-      "target": "div#row-S017 > button.row-main",
-      "message": "a row of 5 items: its last item ends at 668px, the container's right line at 720px (2px either way) (SR-7)",
-      "review": "fixed"
-    },
-    {
-      "width": 768,
-      "check": "row-lines",
-      "target": "div#row-S145 > button.row-main",
-      "message": "a row of 5 items: its last item ends at 668px, the container's right line at 720px (2px either way) (and 7 more like it: \"ICST3고성능·병렬·분산 컴퓨팅1일 7시간\", \"USENIX OSDIT1시스템·스토리지·클라\", \"CCGridT4고성능·병렬·분산 컴퓨팅2일 \") (SR-7)",
-      "review": "fixed"
-    },
-    {
-      "width": 768,
-      "check": "row-lines",
-      "target": "section#horizon > div.wrap.horizon-wrap > div.horizon-app.app-frame > div.ruler-scroll",
-      "message": "a sideways scroller: 128px of it hidden behind overflow-x: auto (SR-7)",
-      "review": "fixed"
-    },
-    {
-      "width": 768,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open, the section starts at 14687px, 351px below the screen grid (14 x 1024px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 768,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "with every answer and tab open the section is 12640px tall, not 1511px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 768,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open the section is 1024px tall, not 1024px, and starts at 14688px, not 3559px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 768,
-      "check": "section-height",
-      "target": "div#rows > details.group:nth-of-type(2) > summary",
-      "message": "opening \"이번 달 8\" changes section#schedule from 1511 to 1991px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 19\", \"그 뒤 19\", \"작년 기준 예상 122\") (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "the section is 1869px tall (2.2 screens), 181px over two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "section#horizon",
-      "message": "the section is 1023px tall (1.2 screens), 179px over one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "fixed"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "the section starts at 3735px, 359px below the screen grid (4 x 844px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "the section starts at 1867px, 179px below the screen grid (2 x 844px): sections start on whole screens (SR-2)",
-      "review": "fixed"
-    },
-    {
-      "width": 390,
-      "check": "one-section",
-      "target": "section#schedule",
-      "message": "the screen at scroll 3376px (stride 4) shows 303px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "list"
-    },
-    {
-      "width": 390,
-      "check": "one-section",
-      "target": "section#horizon",
-      "message": "the screen at scroll 1688px (stride 2) shows 123px of section 2 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "fixed"
-    },
-    {
-      "width": 390,
-      "check": "container-edges",
-      "target": "div#mini-face > div.mini-head > b",
-      "message": "1 text block starts on a left line at x 261, 237px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (SR-6)",
-      "review": "card"
-    },
-    {
-      "width": 390,
-      "check": "container-edges",
-      "target": "div#rows > details.group:nth-of-type(5) > summary > span",
-      "message": "1 text block starts on a left line at x 147, 123px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (SR-6)",
-      "review": "fixed"
-    },
-    {
-      "width": 390,
-      "check": "container-edges",
-      "target": "div#calendar-face > div.cal-grid > span:nth-of-type(1)",
-      "message": "1 text block starts on a left line at x 133, 109px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (and 6 more like it: x 109, x 98, x 93) (SR-6)",
-      "review": "calendar"
-    },
-    {
-      "width": 390,
-      "check": "container-edges",
-      "target": "div.wrap > div.closing__links > div.sources > a.link:nth-of-type(5)",
-      "message": "a box over half the container wide runs 24-212px, not on the container's lines at 24-366px (SR-6)",
-      "review": "fixed"
-    },
-    {
-      "width": 390,
-      "check": "container-edges",
-      "target": "div.wrap > div.closing__links > div.sources > a.link:nth-of-type(2)",
-      "message": "a box over half the container wide runs 24-248px, not on the container's lines at 24-366px (SR-6)",
-      "review": "fixed"
-    },
-    {
-      "width": 390,
-      "check": "row-lines",
-      "target": "div#calendar-face > div.cal-grid",
-      "message": "a row of 7 items: its first item starts at 58px, the container's left line at 24px; its last item ends at 281px, the container's right line at 366px (2px either way) (SR-7)",
-      "review": "calendar"
-    },
-    {
-      "width": 390,
-      "check": "row-lines",
-      "target": "section#horizon > div.wrap.horizon-wrap > div.horizon-app.app-frame > div.ruler-scroll",
-      "message": "a sideways scroller: 458px of it hidden behind overflow-x: auto (SR-7)",
-      "review": "scroll"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open, the section starts at 20493px, 237px below the screen grid (24 x 844px): sections start on whole screens (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "with every answer and tab open, the section starts at 1867px, 179px below the screen grid (2 x 844px): sections start on whole screens (SR-2)",
-      "review": "fixed"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "section#schedule",
-      "message": "with every answer and tab open the section is 18626px tall, not 1869px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "footer#sources",
-      "message": "with every answer and tab open the section is 851px tall, not 851px, and starts at 20493px, not 3735px: nothing in a section may change its height after load (SR-2)",
-      "review": "list"
-    },
-    {
-      "width": 390,
-      "check": "section-height",
-      "target": "div#rows > details.group:nth-of-type(2) > summary",
-      "message": "opening \"이번 달 8\" changes section#schedule from 1869 to 2593px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 19\", \"그 뒤 19\", \"작년 기준 예상 122\") (SR-2)",
-      "review": "list"
-    }
-  ],
-  "fullConsistency": {
-    "widths": [
-      1440,
-      1024,
-      820,
-      768,
-      390
+  "gate": {
+    "status": "GATE: OPEN 2 (rounds used up)",
+    "open": [
+      {
+        "check": "off-grid",
+        "where": "article#row-S170 > div.row-facts > span:nth-of-type(3) \"개최 2027년 5월 9일–11일, 미국 뉴욕\"",
+        "widths": [
+          1440
+        ],
+        "msg": "left edge at 562px, 7px off a common edge of its section at 555px (6 elements, like span:nth-of-type(3)); 25 more in this section off the grid too (span.round-name at 532.5px, span.round-name at 523.5px, span.round-name at 486px, span.field-name at 456px, ...)"
+      },
+      {
+        "check": "off-grid",
+        "where": "article#row-S169 > div.row-head > span.tier > i.fill.t4",
+        "widths": [
+          390
+        ],
+        "msg": "left edge at 198px, 6px off a common edge of its section at 192px (51 elements); 2 more in this section off the grid too (span at 312.5px, span.tier at 198px)"
+      }
     ],
+    "waived": [
+      {
+        "check": "section-height",
+        "where": "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
+        "widths": [
+          1440,
+          390
+        ],
+        "msg": "the section is 28457px tall (31.6 screens), 26657px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+        "reason": "194개 학회의 묶음을 펼치면 문서가 함께 길어져야 한다. 일정표를 고정 높이로 자르면 별도 스크롤이 필요하다."
+      },
+      {
+        "check": "section-height",
+        "where": "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\"",
+        "widths": [
+          1440
+        ],
+        "msg": "the section starts at 31157px, 343px above the screen grid (35 x 900px): sections start on whole screens (SR-2)",
+        "reason": "출처는 펼친 일정 목록 바로 다음에 온다. 앞 목록 높이가 달라져 정수 화면 배수에서 시작하지 않는다."
+      },
+      {
+        "check": "one-section",
+        "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
+        "widths": [
+          1440
+        ],
+        "msg": "the screen at scroll 30600px (stride 34) shows 343px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+        "reason": "학회 목록 뒤에 출처가 이어져 목록 끝과 출처 제목을 한 화면에서 볼 수 있다. 목록의 연속 스크롤을 유지한다."
+      },
+      {
+        "check": "hero-lines",
+        "where": "section.hero h1",
+        "widths": [
+          390
+        ],
+        "msg": "the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
+        "reason": "실제 한글 제목은 웹폰트 로드 후 320–390px의 모든 정수 폭 71개에서 잘림 없이 정확히 두 줄이다. 390px에서만 34자로 늘린 시험 원고가 세 줄이다."
+      }
+    ]
+  },
+  "fullConsistency": {
     "counts": {
       "FAIL": 54,
-      "WARN": 108
+      "WARN": 230
     },
-    "failedRules": [
-      "cut-text",
-      "loop-pause",
-      "section-height",
-      "one-section",
-      "container-edges",
-      "row-lines",
-      "text-contrast"
-    ],
-    "notChecked": [],
-    "extra1024Rhythm": 7,
-    "ruleCounts": {
+    "rules": {
+      "container-edges": {
+        "raw": 19,
+        "waived": 7,
+        "open": 12
+      },
       "cut-text": {
-        "before": 4,
-        "baselineWaived": 4,
-        "baselineAddressed": 0,
-        "after": 4,
+        "raw": 4,
         "waived": 4,
         "open": 0
       },
       "loop-pause": {
-        "before": 1,
-        "baselineWaived": 1,
-        "baselineAddressed": 0,
-        "after": 1,
-        "waived": 1,
+        "raw": 4,
+        "waived": 4,
         "open": 0
       },
       "off-grid": {
-        "before": 4,
-        "baselineWaived": 0,
-        "baselineAddressed": 4,
-        "after": 0,
+        "raw": 8,
         "waived": 0,
+        "open": 8
+      },
+      "one-section": {
+        "raw": 5,
+        "waived": 3,
+        "open": 2
+      },
+      "reduced-motion": {
+        "raw": 1,
+        "waived": 0,
+        "open": 1
+      },
+      "row-lines": {
+        "raw": 3,
+        "waived": 3,
         "open": 0
       },
       "section-height": {
-        "before": 27,
-        "baselineWaived": 24,
-        "baselineAddressed": 3,
-        "after": 30,
-        "waived": 30,
-        "open": 0
-      },
-      "one-section": {
-        "before": 5,
-        "baselineWaived": 4,
-        "baselineAddressed": 1,
-        "after": 4,
-        "waived": 4,
-        "open": 0
-      },
-      "container-edges": {
-        "before": 14,
-        "baselineWaived": 8,
-        "baselineAddressed": 6,
-        "after": 10,
+        "raw": 10,
         "waived": 10,
-        "open": 0
-      },
-      "heading-scale": {
-        "before": 2,
-        "baselineWaived": 0,
-        "baselineAddressed": 2,
-        "after": 0,
-        "waived": 0,
-        "open": 0
-      },
-      "row-lines": {
-        "before": 10,
-        "baselineWaived": 4,
-        "baselineAddressed": 6,
-        "after": 4,
-        "waived": 4,
-        "open": 0
-      },
-      "text-contrast": {
-        "before": 1,
-        "baselineWaived": 1,
-        "baselineAddressed": 0,
-        "after": 1,
-        "waived": 1,
         "open": 0
       }
     },
@@ -581,574 +111,503 @@
         "width": 1440,
         "check": "cut-text",
         "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
+        "text": "2",
         "message": "cut 43px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-        "additional1024Rhythm": false,
-        "review": "counter"
+        "review": "waived"
       },
       {
         "width": 1440,
         "check": "loop-pause",
         "target": "div#collage",
-        "message": "still moving 8 s after it came on screen (64x64px of the screen changes), with no pause button",
-        "additional1024Rhythm": false,
-        "review": "motion"
+        "text": "2026년 12월 전체 달력 보기 일 월 화 수 목 금 토 1 2 3 4 5 6 7 8",
+        "message": "still moving 6 s after it came on screen (1.9% of it changed in 2.6 s), with no pause button",
+        "review": "waived"
+      },
+      {
+        "width": 1440,
+        "check": "off-grid",
+        "target": "article#row-S170 > div.row-facts > span:nth-of-type(3)",
+        "text": "개최 2027년 5월 9일–11일, 미국 뉴욕",
+        "message": "left edge at 562px, 7px off a common edge of its section at 555px (6 elements, like span:nth-of-type(3)); 25 more in this section off the grid too (span.round-name at 532.5px, span.round-name at 523.5px, span.round-name at 486px, span.field-name at 456px, ...)",
+        "review": "open"
       },
       {
         "width": 1440,
         "check": "section-height",
         "target": "section#schedule",
-        "message": "the section is 1598px tall (1.8 screens), 202px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
+        "message": "the section is 28457px tall (31.6 screens), 26657px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+        "review": "waived"
       },
       {
         "width": 1440,
         "check": "section-height",
         "target": "footer#sources",
-        "message": "the section starts at 3398px, 202px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
+        "message": "the section starts at 31157px, 343px above the screen grid (35 x 900px): sections start on whole screens (SR-2)",
+        "review": "waived"
       },
       {
         "width": 1440,
         "check": "one-section",
         "target": "div.closing__cta.close--word > div.section-head--split > div > h2",
-        "message": "the screen at scroll 2700px (stride 3) shows 202px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 1440,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open, the section starts at 14498px, 98px below the screen grid (16 x 900px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 1440,
-        "check": "section-height",
-        "target": "section#schedule",
-        "message": "with every answer and tab open the section is 12698px tall, not 1598px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 1440,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open the section is 900px tall, not 900px, and starts at 14498px, not 3398px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 1440,
-        "check": "section-height",
-        "target": "div#rows > details.group:nth-of-type(2) > summary",
-        "message": "opening \"이번 달 (8)\" changes section#schedule from 1598 to 2078px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 (19)\", \"그 뒤 (19)\", \"작년 기준 예상 (122)\") (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "마감 자료 출처",
+        "message": "the screen at scroll 30600px (stride 34) shows 343px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+        "review": "waived"
       },
       {
         "width": 1024,
         "check": "cut-text",
         "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
+        "text": "2",
         "message": "cut 38px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-        "additional1024Rhythm": false,
-        "review": "counter"
+        "review": "waived"
+      },
+      {
+        "width": 1024,
+        "check": "loop-pause",
+        "target": "div#collage",
+        "text": "2026년 12월 전체 달력 보기 일 월 화 수 목 금 토 1 2 3 4 5 6 7 8",
+        "message": "still moving 6 s after it came on screen (2.0% of it changed in 2.6 s), with no pause button",
+        "review": "waived"
+      },
+      {
+        "width": 1024,
+        "check": "off-grid",
+        "target": "select#month-picker",
+        "text": "2021년 1월 2021년 2월 2021년 3월 2021년 4월 2021년 5월 202",
+        "message": "left edge at 212px, 17px off a common edge of its section at 195px (6 elements)",
+        "review": "open"
+      },
+      {
+        "width": 1024,
+        "check": "off-grid",
+        "target": "article#row-S170 > div.row-facts > span:nth-of-type(3)",
+        "text": "개최 2027년 5월 9일–11일, 미국 뉴욕",
+        "message": "left edge at 562px, 7px off a common edge of its section at 555px (5 elements); 21 more in this section off the grid too (span.round-name at 464.5px, span.changed at 843.5px, span.changed at 843.5px, span.field-name at 408.5px, ...)",
+        "review": "open"
       },
       {
         "width": 1024,
         "check": "section-height",
         "target": "section#schedule",
-        "message": "the section is 1585px tall (2.1 screens), 49px over two screens (1536px): every section after the hero is one screen or two, 2px either way (SR-2)",
-        "additional1024Rhythm": true,
-        "review": "list"
+        "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
+        "message": "the section is 27586px tall (35.9 screens), 26050px over two screens (1536px): every section after the hero is one screen or two, 2px either way (SR-2)",
+        "review": "waived"
       },
       {
         "width": 1024,
         "check": "section-height",
         "target": "footer#sources",
-        "message": "the section starts at 3121px, 49px below the screen grid (4 x 768px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": true,
-        "review": "list"
+        "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
+        "message": "the section starts at 29890px, 62px above the screen grid (39 x 768px): sections start on whole screens (SR-2)",
+        "review": "waived"
       },
       {
         "width": 1024,
         "check": "container-edges",
         "target": "div#collage",
+        "text": "2026년 12월전체 달력 보기일월화수목금토1234567891011121",
         "message": "a box over half the container wide runs 450-944px, not on the container's lines at 80-944px (SR-6)",
-        "additional1024Rhythm": true,
-        "review": "split"
-      },
-      {
-        "width": 1024,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open, the section starts at 14221px, 371px above the screen grid (19 x 768px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": true,
-        "review": "list"
-      },
-      {
-        "width": 1024,
-        "check": "section-height",
-        "target": "section#schedule",
-        "message": "with every answer and tab open the section is 12685px tall, not 1585px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": true,
-        "review": "list"
-      },
-      {
-        "width": 1024,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open the section is 768px tall, not 768px, and starts at 14221px, not 3121px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": true,
-        "review": "list"
-      },
-      {
-        "width": 1024,
-        "check": "section-height",
-        "target": "div#rows > details.group:nth-of-type(2) > summary",
-        "message": "opening \"이번 달 (8)\" changes section#schedule from 1585 to 2065px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 (19)\", \"그 뒤 (19)\", \"작년 기준 예상 (122)\") (SR-2)",
-        "additional1024Rhythm": true,
-        "review": "list"
+        "review": "waived"
       },
       {
         "width": 820,
         "check": "cut-text",
         "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
+        "text": "2",
         "message": "cut 36px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-        "additional1024Rhythm": false,
-        "review": "counter"
+        "review": "waived"
+      },
+      {
+        "width": 820,
+        "check": "loop-pause",
+        "target": "div#collage",
+        "text": "2026년 12월 전체 달력 보기 일 월 화 수 목 금 토 1 2 3 4 5 6 7 8",
+        "message": "still moving 6 s after it came on screen (3.6% of it changed in 2.6 s), with no pause button",
+        "review": "waived"
+      },
+      {
+        "width": 820,
+        "check": "off-grid",
+        "target": "select#month-picker",
+        "text": "2021년 1월 2021년 2월 2021년 3월 2021년 4월 2021년 5월 202",
+        "message": "left edge at 180px, 17px off a common edge of its section at 163px (4 elements)",
+        "review": "open"
+      },
+      {
+        "width": 820,
+        "check": "off-grid",
+        "target": "select#field",
+        "text": "전체 분야 AI·기계학습 HCI·VR/AR 고성능·병렬·분산 컴퓨팅 그래픽스·시각화 네",
+        "message": "left edge at 414px, 4px off a common edge of its section at 410px (4 elements); 25 more in this section off the grid too (button:nth-of-type(2) at 158.5px, label:nth-of-type(2) at 414px, span:nth-of-type(3) at 530px, span.round-name at 432.5px, ...)",
+        "review": "open"
       },
       {
         "width": 820,
         "check": "section-height",
         "target": "section#schedule",
-        "message": "the section is 1572px tall (1.3 screens), 392px over one screen (1180px): every section after the hero is one screen or two, 2px either way (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
+        "message": "the section is 28269px tall (24 screens), 25909px over two screens (2360px): every section after the hero is one screen or two, 2px either way (SR-2)",
+        "review": "waived"
       },
       {
         "width": 820,
         "check": "section-height",
         "target": "footer#sources",
-        "message": "the section starts at 3932px, 392px below the screen grid (3 x 1180px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
+        "message": "the section starts at 31809px, 51px above the screen grid (27 x 1180px): sections start on whole screens (SR-2)",
+        "review": "waived"
       },
       {
         "width": 820,
         "check": "one-section",
-        "target": "section#schedule",
-        "message": "the screen at scroll 3540px (stride 3) shows 320px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "target": "section#calendar > div.wrap > div.agenda-layout > div.month-panel.app-frame",
+        "text": "2026년 12월 일월화수목금토 1마감 1건CODASPY T4초록 확정C",
+        "message": "a band: a box 88% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+        "review": "open"
       },
       {
         "width": 820,
         "check": "container-edges",
         "target": "div#mini-face > div.mini-head > b",
+        "text": "9건",
         "message": "1 text block starts on a left line at x 567, 519px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "card"
-      },
-      {
-        "width": 820,
-        "check": "container-edges",
-        "target": "div#calendar-face > div.cal-grid > span:nth-of-type(1)",
-        "message": "1 text block starts on a left line at x 278, 230px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "calendar"
+        "review": "waived"
       },
       {
         "width": 820,
         "check": "container-edges",
         "target": "div#next-face > p",
-        "message": "3 text blocks start on a left line at x 150, 102px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (also \"06:58:45 남음\", \"2026년 12월 7일 월 20:59\") (and 4 more like it: x 140, x 135, x 118) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "card"
+        "text": "T1 컴퓨터 구조·설계자동화",
+        "message": "3 text blocks start on a left line at x 150, 102px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (also \"04:29:58 남음\", \"2026년 12월 7일 월 20:59\") (SR-6)",
+        "review": "waived"
+      },
+      {
+        "width": 820,
+        "check": "container-edges",
+        "target": "div#mini-face > div.mini-row:nth-of-type(2) > b",
+        "text": "ISCA",
+        "message": "3 text blocks start on a left line at x 118, 70px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (also \"ICS\", \"CODASPY\") (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 820,
+        "check": "container-edges",
+        "target": "ul#month-events > li.agenda-item:nth-of-type(1)",
+        "text": "1일 (화) 20:59초록 확정CODASPYT4보안·암호ACM Confe",
+        "message": "a box over half the container wide runs 48-762px, not on the container's lines at 48-772px (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 820,
+        "check": "container-edges",
+        "target": "ul#month-events > li.agenda-item:nth-of-type(2)",
+        "text": "2일 (수) 07:59초록 확정USENIX OSDIT1시스템·스토리지·클",
+        "message": "a box over half the container wide runs 48-762px, not on the container's lines at 48-772px (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 820,
+        "check": "container-edges",
+        "target": "div#country-events > button.country-line:nth-of-type(1)",
+        "text": "미국학회 20개",
+        "message": "a box over half the container wide runs 48-762px, not on the container's lines at 48-772px (and 2 more like it: \"일본학회 5개\", \"브라질학회 3개\") (SR-6)",
+        "review": "open"
       },
       {
         "width": 820,
         "check": "row-lines",
         "target": "div#calendar-face > div.cal-grid",
+        "text": "일월화수목금토123456789101112131415161718192021",
         "message": "a row of 7 items: its first item starts at 112px, the container's left line at 48px; its last item ends at 594px, the container's right line at 772px (2px either way) (SR-7)",
-        "additional1024Rhythm": false,
-        "review": "calendar"
-      },
-      {
-        "width": 820,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open, the section starts at 15032px, 308px above the screen grid (13 x 1180px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 820,
-        "check": "section-height",
-        "target": "section#schedule",
-        "message": "with every answer and tab open the section is 12672px tall, not 1572px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 820,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open the section is 1180px tall, not 1180px, and starts at 15032px, not 3932px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 820,
-        "check": "section-height",
-        "target": "div#rows > details.group:nth-of-type(2) > summary",
-        "message": "opening \"이번 달 (8)\" changes section#schedule from 1572 to 2052px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 (19)\", \"그 뒤 (19)\", \"작년 기준 예상 (122)\") (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "review": "waived"
       },
       {
         "width": 768,
         "check": "cut-text",
         "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
+        "text": "2",
         "message": "cut 36px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-        "additional1024Rhythm": false,
-        "review": "counter"
+        "review": "waived"
       },
       {
         "width": 768,
-        "check": "text-contrast",
-        "target": "div#next-face > p > span.tier",
-        "message": "a caption, label or muted line in #e4e4e4 on #e8f0eb reads 1.1:1 (needs 4.5:1); 2 like it, like \"컴퓨터 구조·설계자동화\"",
-        "additional1024Rhythm": false,
-        "review": "contrast"
+        "check": "loop-pause",
+        "target": "main#top > section.hero.hero--triptych > div.wrap > div.hero-text.grid",
+        "text": "연구자를 위한 학회 투고 마감 컴퓨터과학 학회 194개의 초록과 논문 마감을 한국 시간",
+        "message": "still moving 8 s after it came on screen (64x32px of the screen changes), with no pause button",
+        "review": "waived"
+      },
+      {
+        "width": 768,
+        "check": "off-grid",
+        "target": "select#month-picker",
+        "text": "2021년 1월 2021년 2월 2021년 3월 2021년 4월 2021년 5월 202",
+        "message": "left edge at 180px, 17px off a common edge of its section at 163px (4 elements)",
+        "review": "open"
+      },
+      {
+        "width": 768,
+        "check": "off-grid",
+        "target": "article#row-S060 > div.row-head > span.round-name",
+        "text": "2차 투고",
+        "message": "left edge at 432.5px, 22.5px off a common edge of its section at 410px (4 elements); 22 more in this section off the grid too (span.round-name at 397.5px, span.changed at 619.5px, span.changed at 619.5px, span.field-name at 376.5px, ...)",
+        "review": "open"
       },
       {
         "width": 768,
         "check": "section-height",
         "target": "section#schedule",
-        "message": "the section is 1572px tall (1.5 screens), 476px short of two screens (2048px): every section after the hero is one screen or two, 2px either way (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
+        "message": "the section is 29916px tall (29.2 screens), 27868px over two screens (2048px): every section after the hero is one screen or two, 2px either way (SR-2)",
+        "review": "waived"
       },
       {
         "width": 768,
         "check": "section-height",
         "target": "footer#sources",
-        "message": "the section starts at 3620px, 476px above the screen grid (4 x 1024px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
+        "message": "the section starts at 32988px, 220px below the screen grid (32 x 1024px): sections start on whole screens (SR-2)",
+        "review": "waived"
       },
       {
         "width": 768,
         "check": "one-section",
         "target": "section#schedule",
-        "message": "the screen at scroll 3072px (stride 3) shows 476px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
+        "message": "the screen at scroll 32768px (stride 32) shows 148px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+        "review": "waived"
+      },
+      {
+        "width": 768,
+        "check": "one-section",
+        "target": "section#calendar > div.wrap > div.agenda-layout > div.month-panel.app-frame",
+        "text": "2026년 12월 일월화수목금토 1마감 1건CODASPY T4초록 확정C",
+        "message": "a band: a box 88% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+        "review": "open"
       },
       {
         "width": 768,
         "check": "container-edges",
         "target": "div#mini-face > div.mini-head > b",
+        "text": "9건",
         "message": "1 text block starts on a left line at x 529, 481px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "card"
-      },
-      {
-        "width": 768,
-        "check": "container-edges",
-        "target": "div#calendar-face > div.cal-grid > span:nth-of-type(1)",
-        "message": "1 text block starts on a left line at x 262, 214px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "calendar"
+        "review": "waived"
       },
       {
         "width": 768,
         "check": "container-edges",
         "target": "div#next-face > p",
-        "message": "3 text blocks start on a left line at x 143, 95px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (also \"06:58:08 남음\", \"2026년 12월 7일 월 20:59\") (and 4 more like it: x 134, x 129, x 113) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "card"
+        "text": "T1 컴퓨터 구조·설계자동화",
+        "message": "3 text blocks start on a left line at x 143, 95px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (also \"04:29:22 남음\", \"2026년 12월 7일 월 20:59\") (SR-6)",
+        "review": "waived"
+      },
+      {
+        "width": 768,
+        "check": "container-edges",
+        "target": "div#mini-face > div.mini-row:nth-of-type(2) > b",
+        "text": "ISCA",
+        "message": "3 text blocks start on a left line at x 113, 65px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (also \"ICS\", \"CODASPY\") (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 768,
+        "check": "container-edges",
+        "target": "ul#month-events > li.agenda-item:nth-of-type(1)",
+        "text": "1일 (화) 20:59초록 확정CODASPYT4보안·암호ACM Confe",
+        "message": "a box over half the container wide runs 48-710px, not on the container's lines at 48-720px (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 768,
+        "check": "container-edges",
+        "target": "ul#month-events > li.agenda-item:nth-of-type(2)",
+        "text": "2일 (수) 07:59초록 확정USENIX OSDIT1시스템·스토리지·클",
+        "message": "a box over half the container wide runs 48-710px, not on the container's lines at 48-720px (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 768,
+        "check": "container-edges",
+        "target": "div#country-events > button.country-line:nth-of-type(1)",
+        "text": "미국학회 20개",
+        "message": "a box over half the container wide runs 48-710px, not on the container's lines at 48-720px (and 2 more like it: \"일본학회 5개\", \"브라질학회 3개\") (SR-6)",
+        "review": "open"
       },
       {
         "width": 768,
         "check": "row-lines",
         "target": "div#calendar-face > div.cal-grid",
+        "text": "일월화수목금토123456789101112131415161718192021",
         "message": "a row of 7 items: its first item starts at 107px, the container's left line at 48px; its last item ends at 555px, the container's right line at 720px (2px either way) (SR-7)",
-        "additional1024Rhythm": false,
-        "review": "calendar"
+        "review": "waived"
       },
       {
-        "width": 768,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open, the section starts at 14720px, 384px below the screen grid (14 x 1024px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "width": 390,
+        "check": "off-grid",
+        "target": "article#row-S169 > div.row-head > span.tier > i.fill.t4",
+        "text": "",
+        "message": "left edge at 198px, 6px off a common edge of its section at 192px (52 elements); 2 more in this section off the grid too (span at 312.5px, span.tier at 198px)",
+        "review": "open"
       },
       {
-        "width": 768,
-        "check": "section-height",
-        "target": "section#schedule",
-        "message": "with every answer and tab open the section is 12672px tall, not 1572px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 768,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open the section is 1024px tall, not 1024px, and starts at 14720px, not 3620px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 768,
-        "check": "section-height",
-        "target": "div#rows > details.group:nth-of-type(2) > summary",
-        "message": "opening \"이번 달 (8)\" changes section#schedule from 1572 to 2052px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 (19)\", \"그 뒤 (19)\", \"작년 기준 예상 (122)\") (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "width": 390,
+        "check": "reduced-motion",
+        "target": "div#next-face > strong.live-clock",
+        "text": "04:27:51 남음",
+        "message": "with reduced motion asked for, it still moves 1.5 s after it came on screen (64x32px of the screen changed): a loop must hold its finished picture",
+        "review": "open"
       },
       {
         "width": 390,
         "check": "section-height",
         "target": "section#schedule",
-        "message": "the section is 1839px tall (2.2 screens), 151px over two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
+        "message": "the section is 54277px tall (64.3 screens), 52589px over two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)",
+        "review": "waived"
       },
       {
         "width": 390,
         "check": "section-height",
         "target": "footer#sources",
-        "message": "the section starts at 3527px, 151px below the screen grid (4 x 844px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
+        "message": "the section starts at 56809px, 261px below the screen grid (67 x 844px): sections start on whole screens (SR-2)",
+        "review": "waived"
       },
       {
         "width": 390,
         "check": "one-section",
         "target": "section#schedule",
-        "message": "the screen at scroll 3376px (stride 4) shows 95px of section 3 beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
+        "message": "the screen at scroll 56548px (stride 67) shows 205px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+        "review": "waived"
       },
       {
         "width": 390,
         "check": "container-edges",
         "target": "div#mini-face > div.mini-head > b",
+        "text": "9건",
         "message": "1 text block starts on a left line at x 261, 237px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "card"
-      },
-      {
-        "width": 390,
-        "check": "container-edges",
-        "target": "div#calendar-face > div.cal-grid > span:nth-of-type(1)",
-        "message": "1 text block starts on a left line at x 133, 109px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "calendar"
+        "review": "waived"
       },
       {
         "width": 390,
         "check": "container-edges",
         "target": "div#next-face > p",
-        "message": "3 text blocks start on a left line at x 78, 54px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also \"06:57:29 남음\", \"2026년 12월 7일 월 20:59\") (and 2 more like it: x 65, x 58) (SR-6)",
-        "additional1024Rhythm": false,
-        "review": "card"
+        "text": "T1 컴퓨터 구조·설계자동화",
+        "message": "3 text blocks start on a left line at x 78, 54px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also \"04:25:57 남음\", \"2026년 12월 7일 월 20:59\") (SR-6)",
+        "review": "waived"
+      },
+      {
+        "width": 390,
+        "check": "container-edges",
+        "target": "div#mini-face > div.mini-row:nth-of-type(2) > b",
+        "text": "ISCA",
+        "message": "2 text blocks start on a left line at x 58, 34px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also \"ICS\") (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 390,
+        "check": "container-edges",
+        "target": "ul#month-events > li.agenda-item:nth-of-type(1)",
+        "text": "1일 (화) 20:59초록 확정CODASPYT4보안·암호ACM Confe",
+        "message": "a box over half the container wide runs 24-356px, not on the container's lines at 24-366px (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 390,
+        "check": "container-edges",
+        "target": "div#country-events > button.country-line:nth-of-type(1)",
+        "text": "미국학회 20개",
+        "message": "a box over half the container wide runs 24-356px, not on the container's lines at 24-366px (SR-6)",
+        "review": "open"
+      },
+      {
+        "width": 390,
+        "check": "container-edges",
+        "target": "div#country-events > button.country-line:nth-of-type(2)",
+        "text": "일본학회 5개",
+        "message": "a box over half the container wide runs 24-356px, not on the container's lines at 24-366px (SR-6)",
+        "review": "open"
       },
       {
         "width": 390,
         "check": "row-lines",
         "target": "div#calendar-face > div.cal-grid",
+        "text": "일월화수목금토123456789101112131415161718192021",
         "message": "a row of 7 items: its first item starts at 58px, the container's left line at 24px; its last item ends at 281px, the container's right line at 366px (2px either way) (SR-7)",
-        "additional1024Rhythm": false,
-        "review": "calendar"
-      },
-      {
-        "width": 390,
-        "check": "row-lines",
-        "target": "section#horizon > div.wrap.horizon-wrap > div.horizon-app.app-frame > div.ruler-scroll",
-        "message": "a sideways scroller: 298px of it hidden behind overflow-x: auto (SR-7)",
-        "additional1024Rhythm": false,
-        "review": "scroll"
-      },
-      {
-        "width": 390,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open, the section starts at 20284px, 28px below the screen grid (24 x 844px): sections start on whole screens (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 390,
-        "check": "section-height",
-        "target": "section#schedule",
-        "message": "with every answer and tab open the section is 18596px tall, not 1839px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 390,
-        "check": "section-height",
-        "target": "footer#sources",
-        "message": "with every answer and tab open the section is 844px tall, not 844px, and starts at 20284px, not 3527px: nothing in a section may change its height after load (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
-      },
-      {
-        "width": 390,
-        "check": "section-height",
-        "target": "div#rows > details.group:nth-of-type(2) > summary",
-        "message": "opening \"이번 달 (8)\" changes section#schedule from 1839 to 2563px: nothing in a section may change its height after load (and 5 more like it: \"두 달 안 (19)\", \"그 뒤 (19)\", \"작년 기준 예상 (122)\") (SR-2)",
-        "additional1024Rhythm": false,
-        "review": "list"
+        "review": "waived"
       }
+    ],
+    "notChecked": {
+      "1440": [
+        "off-viewport at 320 (no phone width in --widths)",
+        "collide (a phone width: --widths with 390)",
+        "tap-size (a phone width: --widths with 390)"
+      ],
+      "1024": [
+        "section-tile (tiles: no width of this run is one it runs at)",
+        "off-viewport at 320 (no phone width in --widths)",
+        "collide (a phone width: --widths with 390)",
+        "tap-size (a phone width: --widths with 390)"
+      ],
+      "820": [
+        "section-tile (tiles: no width of this run is one it runs at)",
+        "off-viewport at 320 (no phone width in --widths)",
+        "collide (a phone width: --widths with 390)",
+        "tap-size (a phone width: --widths with 390)"
+      ],
+      "768": [
+        "section-tile (tiles: no width of this run is one it runs at)",
+        "off-viewport at 320 (no phone width in --widths)",
+        "collide (a phone width: --widths with 390)",
+        "tap-size (a phone width: --widths with 390)"
+      ],
+      "390": [
+        "motion-layer (motion-hooks: no width of this run is one it runs at)",
+        "count-text (motion-hooks: no width of this run is one it runs at)",
+        "loop-cycle (motion-hooks: no width of this run is one it runs at)"
+      ]
+    },
+    "widths": [
+      1440,
+      1024,
+      820,
+      768,
+      390
     ]
   },
   "layout": [
     {
       "width": 1440,
       "check": "screen-height",
-      "message": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 1598px, 1.78 screens; a section is exactly one or two (--h)"
-    },
-    {
-      "width": 1440,
-      "check": "neighbour",
-      "message": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": framed, 202px of the footer shows"
+      "finding": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 28457px, 31.62 screens; a section is exactly one or two (--h)"
     },
     {
       "width": 1024,
       "check": "screen-height",
-      "message": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 1585px, 2.06 screens; a section is exactly one or two (--h)"
+      "finding": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 27586px, 35.92 screens; a section is exactly one or two (--h)"
+    },
+    {
+      "width": 820,
+      "check": "screen-height",
+      "finding": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 28269px, 23.96 screens; a section is exactly one or two (--h)"
     },
     {
       "width": 768,
-      "check": "neighbour",
-      "message": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": framed, 476px of the footer shows"
+      "check": "screen-height",
+      "finding": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 29916px, 29.22 screens; a section is exactly one or two (--h)"
     },
     {
       "width": 390,
       "check": "screen-height",
-      "message": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 1839px, 2.18 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills"
+      "finding": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\": 54277px, 64.31 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills"
     },
     {
       "width": 390,
       "check": "hero-lines",
-      "message": "section.hero h1: the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most"
+      "finding": "section.hero h1: the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most"
     }
-  ],
-  "gate": {
-    "status": "GATE: PASS",
-    "rounds": [
-      {
-        "round": 1,
-        "failures": 4
-      },
-      {
-        "round": 2,
-        "failures": 3
-      },
-      {
-        "round": 2,
-        "failures": 0
-      }
-    ],
-    "open": [],
-    "waived": [
-      {
-        "check": "section-height",
-        "where": "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
-        "msg": "the section is 1598px tall (1.8 screens), 202px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
-        "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
-        "widths": [
-          1440,
-          390
-        ],
-        "from": "consistency",
-        "ids": [
-          "section-height",
-          "screen-height"
-        ],
-        "wheres": [
-          "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
-          "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
-        ],
-        "reason": "194개 학회의 묶음을 펼치면 문서가 함께 길어져야 한다. 일정표를 고정 높이로 자르면 별도 스크롤이 필요하다."
-      },
-      {
-        "check": "section-height",
-        "where": "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\"",
-        "msg": "the section starts at 3398px, 202px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
-        "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
-        "widths": [
-          1440
-        ],
-        "from": "consistency",
-        "ids": [
-          "section-height"
-        ],
-        "wheres": [
-          "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\""
-        ],
-        "reason": "출처는 펼친 일정 목록 바로 다음에 온다. 앞 목록 높이가 달라져 정수 화면 배수에서 시작하지 않는다."
-      },
-      {
-        "check": "one-section",
-        "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
-        "msg": "the screen at scroll 2700px (stride 3) shows 202px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-        "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
-        "widths": [
-          1440
-        ],
-        "from": "consistency",
-        "ids": [
-          "one-section"
-        ],
-        "wheres": [
-          "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\""
-        ],
-        "reason": "학회 목록 뒤에 출처가 이어져 목록 끝과 출처 제목을 한 화면에서 볼 수 있다. 목록의 연속 스크롤을 유지한다."
-      },
-      {
-        "check": "neighbour",
-        "where": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\"",
-        "msg": "framed, 202px of the footer shows",
-        "fix": "keep the next section's heading and picture out of this screen",
-        "widths": [
-          1440
-        ],
-        "from": "layout",
-        "ids": [
-          "neighbour"
-        ],
-        "wheres": [
-          "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
-        ],
-        "reason": "목록 끝에서 푸터가 일부 보인다. 사용자가 목록을 펼친 길이만큼 페이지가 늘어나기 때문이다."
-      },
-      {
-        "check": "hero-lines",
-        "where": "section.hero h1",
-        "msg": "the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
-        "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
-        "widths": [
-          390
-        ],
-        "from": "layout",
-        "ids": [
-          "hero-lines"
-        ],
-        "wheres": [
-          "section.hero h1"
-        ],
-        "reason": "실제 한글 제목은 웹폰트 로드 후 320–390px의 모든 정수 폭 71개에서 잘림 없이 정확히 두 줄이다. 390px에서만 34자로 늘린 시험 원고가 세 줄이다."
-      }
-    ]
-  }
+  ]
 }

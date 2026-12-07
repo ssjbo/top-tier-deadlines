@@ -25,6 +25,9 @@ interface Item {
   city?: string
   country?: string
   date?: string
+  start?: string
+  end?: string
+  venue?: string
   abstract_deadline?: string
   deadline?: string
   timeline?: TimeLine[]
@@ -78,11 +81,9 @@ export async function readFeed(kind: keyof typeof repos, cs: Conference[]): Prom
           abstract: timestamp(t.abstract_deadline, az),
           source,
           url: /^https?:\/\//i.test(e.link) ? e.link : c.url,
-          event: e.date ?? '',
-          place: (e.place ?? [e.city, e.country].filter(Boolean).join(', '))
-            .split(/,\s*/)
-            .filter((part) => !/\b(university|college|polytechnic|institute of technology)\b/i.test(part))
-            .join(', '),
+          event: e.date || [e.start, e.end].filter(Boolean).join(' – '),
+          ...(e.start && e.end && { eventStart: e.start, eventEnd: e.end }),
+          place: e.place || [e.venue, e.city, e.country].filter(Boolean).join(', '),
         })
         let rows: Round[]
         if (kind === 'ai' && e.deadlines) {

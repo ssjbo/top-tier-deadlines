@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon'
 import type { Conference, Entry, Round, Stamp, Change } from '../src/model'
+import { parseEventDates, placeLabel } from './venues'
 const zones: Record<string, string> = { AoE: 'UTC-12', PT: 'America/Los_Angeles', PST: 'UTC-8', PDT: 'UTC-7' }
 export function timestamp(input?: string | null, zone?: string): Stamp | null {
   if (input == null || /^(TBD|TBA|TBC|Unknown|)$/i.test(input.trim())) return null
@@ -28,7 +29,20 @@ export function mergeRounds(...feeds: Round[][]) {
   for (const list of feeds)
     for (const r of list) {
       const key = r.year + '/' + r.slot
-      rounds.set(key, r)
+      const old = rounds.get(key)
+      const merged = { ...r }
+      if (old && !placeLabel(r.place) && placeLabel(old.place)) merged.place = old.place
+      if (
+        old &&
+        !parseEventDates(r.event).eventStart &&
+        !r.eventStart &&
+        (old.eventStart || parseEventDates(old.event).eventStart)
+      ) {
+        merged.event = old.event
+        merged.eventStart = old.eventStart
+        merged.eventEnd = old.eventEnd
+      }
+      rounds.set(key, merged)
     }
   return [...rounds.values()].sort((a, b) => a.year - b.year || a.slot - b.slot)
 }
@@ -50,6 +64,11 @@ export function classify(c: Conference, all: Round[], now: string, cancelled = n
         paper: nextYear(r.paper),
         event: '',
         place: '',
+        eventStart: null,
+        eventEnd: null,
+        placeKo: '',
+        hosts: [],
+        meetingSource: undefined,
         url: c.url,
       }
       if (roundTime(est) >= now) estimates.push(est)

@@ -1,0 +1,5 @@
+Country geometry: Natural Earth 1:50m, public domain. https://www.naturalearthdata.com/about/terms-of-use/
+TopoJSON redistribution: world-atlas 2.0.2 (ISC, see world-atlas.txt). https://github.com/topojson/world-atlas
+City coordinates: GeoNames cities15000, retrieved 2026-12-07, CC BY 4.0. https://www.geonames.org/ and https://creativecommons.org/licenses/by/4.0/
+The selected city records are rounded to four decimal places; data/venue-coordinates.json includes each GeoNames ID.
+Country numeric/alpha codes: DataHub country-codes (PDDL). https://github.com/datasets/country-codes

@@ -20,6 +20,7 @@ export function remaining(ms: number, clock = false) {
   if (ms >= DAY) return d + '일 ' + h + '시간'
   return h + '시간 ' + m + '분'
 }
+const formatters = new Map<string, Intl.DateTimeFormat>()
 export const kst = (
   time: string | number,
   options: Intl.DateTimeFormatOptions = {
@@ -31,7 +32,15 @@ export const kst = (
     minute: '2-digit',
     hourCycle: 'h23',
   },
-) => new Intl.DateTimeFormat('ko-KR', { ...options, timeZone: 'Asia/Seoul' }).format(new Date(time))
+) => {
+  const key = JSON.stringify(options)
+  let formatter = formatters.get(key)
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('ko-KR', { ...options, timeZone: 'Asia/Seoul' })
+    formatters.set(key, formatter)
+  }
+  return formatter.format(new Date(time))
+}
 export function events(c: Entry): Occurrence[] {
   return [false, true]
     .flatMap((estimated) =>
@@ -44,18 +53,11 @@ export function events(c: Entry): Occurrence[] {
     )
     .sort((a, b) => a.t - b.t)
 }
-export function boundaries(now: number) {
-  // Add calendar months from today's Korean date, clamping the last day of short months.
-  const seoul = new Date(now + 9 * 3600000)
-  const y = seoul.getUTCFullYear(),
-    m = seoul.getUTCMonth(),
-    day = seoul.getUTCDate()
-  return Array.from(
-    { length: 7 },
-    (_, i) =>
-      Date.UTC(y, m + 2 * i, Math.min(day, new Date(Date.UTC(y, m + 2 * i + 1, 0)).getUTCDate())) -
-      9 * 3600000,
-  )
+export function twoMonthsFrom(now: number) {
+  const d = new Date(now + 9 * 3600000),
+    y = d.getUTCFullYear(),
+    m = d.getUTCMonth() + 2
+  return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) - 9 * 3600000
 }
 export const groupNames = [
   '이번 주',
@@ -73,7 +75,7 @@ export function group(o: Occurrence | undefined, now: number) {
   const delta = o.t - now
   if (delta <= 7 * DAY) return 0
   if (delta <= 30 * DAY) return 1
-  if (o.t < boundaries(now)[1]) return 2
+  if (o.t < twoMonthsFrom(now)) return 2
   return 3
 }
 export function calendar(c: Entry, items: Occurrence[], now = new Date()) {

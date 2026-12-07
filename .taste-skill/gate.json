@@ -1,34 +1,34 @@
 {
- "start": "2026-12-07T04:30:57.736Z",
- "round": 2,
+ "start": "2026-12-07T07:00:06.740Z",
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "pass",
+ "status": "open",
  "history": [
   {
-   "at": "2026-12-07T04:35:11.653Z",
+   "at": "2026-12-07T07:14:45.053Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 4,
+   "fails": 6,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-07T04:37:29.610Z",
+   "at": "2026-12-07T07:21:25.872Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 3,
+   "fails": 8,
    "round": 2,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-07T05:07:30.781Z",
+   "at": "2026-12-07T07:27:50.564Z",
    "mode": "manual",
-   "status": "pass",
-   "fails": 0,
-   "round": 2,
+   "status": "open",
+   "fails": 2,
+   "round": 3,
    "reused": false,
    "stopHookActive": false
   }
@@ -42,22 +42,38 @@
   "category": "컴퓨터과학 학회 투고 마감 추적기",
   "primary": "마감 일정 보기",
   "rounds": 3,
-  "start": "2026-12-07T04:30:57.736Z",
+  "start": "2026-12-07T07:00:06.740Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "c9e7fde09318a1ed:a350bd1d",
+ "roundKey": "484f8a3ed317b69d:a350bd1d",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "126dc5b5dcb65ccb",
+ "fp": "484f8a3ed317b69d",
  "page": "dist/index.html",
  "found": {
   "fails": [
    {
+    "check": "off-grid",
+    "where": "article#row-S170 > div.row-facts > span:nth-of-type(3) \"개최 2027년 5월 9일–11일, 미국 뉴욕\"",
+    "msg": "left edge at 562px, 7px off a common edge of its section at 555px (6 elements, like span:nth-of-type(3)); 25 more in this section off the grid too (span.round-name at 532.5px, span.round-name at 523.5px, span.round-name at 486px, span.field-name at 456px, ...)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "article#row-S170 > div.row-facts > span:nth-of-type(3) \"개최 2027년 5월 9일–11일, 미국 뉴욕\""
+    ]
+   },
+   {
     "check": "section-height",
     "where": "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
-    "msg": "the section is 1598px tall (1.8 screens), 202px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "msg": "the section is 28457px tall (31.6 screens), 26657px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
     "widths": [
      1440,
@@ -76,7 +92,7 @@
    {
     "check": "section-height",
     "where": "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\"",
-    "msg": "the section starts at 3398px, 202px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+    "msg": "the section starts at 31157px, 343px above the screen grid (35 x 900px): sections start on whole screens (SR-2)",
     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
     "widths": [
      1440
@@ -92,7 +108,7 @@
    {
     "check": "one-section",
     "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
-    "msg": "the screen at scroll 2700px (stride 3) shows 202px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "msg": "the screen at scroll 30600px (stride 34) shows 343px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -106,19 +122,19 @@
     ]
    },
    {
-    "check": "neighbour",
-    "where": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\"",
-    "msg": "framed, 202px of the footer shows",
-    "fix": "keep the next section's heading and picture out of this screen",
+    "check": "off-grid",
+    "where": "article#row-S169 > div.row-head > span.tier > i.fill.t4",
+    "msg": "left edge at 198px, 6px off a common edge of its section at 192px (51 elements); 2 more in this section off the grid too (span at 312.5px, span.tier at 198px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
-     1440
+     390
     ],
-    "from": "layout",
+    "from": "consistency",
     "ids": [
-     "neighbour"
+     "off-grid"
     ],
     "wheres": [
-     "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
+     "article#row-S169 > div.row-head > span.tier > i.fill.t4"
     ]
    },
    {
@@ -170,10 +186,70 @@
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(1) \"일\"",
-    "msg": "centred text 179px left of the middle of its box (600px against 779px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S103 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 14px apart: 270px (4 elements, like this one) and 284px (8)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S088 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 15px apart: 284px (8 elements, like this one) and 299px (14)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S113 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 6px apart: 305px (11 elements, like this one) and 299px (14)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S002 > div.row-facts > span:nth-of-type(2) \"개최 2027년 8월 20일–22일, 일본 교토\"",
+    "msg": "two common left edges of one section 3px apart: 308px (19 elements, like this one) and 311px (42)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S034 > div.row-facts > span:nth-of-type(2) \"초록 마감 2026년 12월 2일 수 07:59\"",
+    "msg": "two common left edges of one section 3px apart: 314px (29 elements, like this one) and 311px (42)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S017 > div.row-facts > span:nth-of-type(2) \"초록 마감 2026년 12월 7일 월 20:59\"",
+    "msg": "two common left edges of one section 3px apart: 320px (39 elements, like this one) and 317px (40)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S065 > div.row-head > span.tier > i.fill.t2",
+    "msg": "two common left edges of one section 3px apart: 329px (33 elements, like this one) and 326px (45)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
      390
@@ -181,10 +257,30 @@
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(2) \"월\"",
-    "msg": "centred text 119px left of the middle of its box (659px against 779px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S061 > div.row-head > span.tier > i.fill.t2",
+    "msg": "two common left edges of one section 4px apart: 333px (18 elements, like this one) and 329px (33)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S049 > div.row-head > span.tier > i.fill.t2",
+    "msg": "two common left edges of one section 4px apart: 336px (27 elements, like this one) and 340px (50)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S141 > div.row-head > span.tier > i.fill.t4",
+    "msg": "two common left edges of one section 5px apart: 340px (50 elements, like this one) and 345px (70)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
      390
@@ -192,10 +288,10 @@
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(3) \"화\"",
-    "msg": "centred text 60px left of the middle of its box (719px against 779px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S082 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 3px apart: 348px (37 elements, like this one) and 345px (70)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
      390
@@ -203,10 +299,10 @@
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(5) \"목\"",
-    "msg": "centred text 60px right of the middle of its box (839px against 779px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S093 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 3px apart: 351px (10 elements, like this one) and 348px (37)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
      390
@@ -214,10 +310,20 @@
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(6) \"금\"",
-    "msg": "centred text 119px right of the middle of its box (898px against 779px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S068 > div.row-head > span.field-name \"고성능·병렬·분산 컴퓨팅\"",
+    "msg": "two common left edges of one section 5px apart: 354px (16 elements, like this one) and 359px (23)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S086 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 3px apart: 362px (14 elements, like this one) and 359px (23)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
      390
@@ -225,10 +331,30 @@
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(7) \"토\"",
-    "msg": "centred text 179px right of the middle of its box (958px against 779px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S184 > div.row-head > span.field-name \"보안·암호\"",
+    "msg": "two common left edges of one section 3px apart: 369px (8 elements, like this one) and 366px (15)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S145 > div.row-head > span.tier > i.fill.t4",
+    "msg": "two common left edges of one section 3px apart: 372px (15 elements, like this one) and 375px (22)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S036 > div.row-head > span.field-name \"데이터베이스\"",
+    "msg": "two common left edges of one section 4px apart: 379px (16 elements, like this one) and 375px (22)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
      390
@@ -236,10 +362,90 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "main#top > section.hero.hero--triptych / section#horizon",
-    "msg": "129px between these sections, -27% against the median 177px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "off-grid",
+    "where": "article#row-S065 > div.row-head > span.field-name \"데이터베이스\"",
+    "msg": "two common left edges of one section 3px apart: 385px (13 elements, like this one) and 382px (21)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S134 > div.row-head > span.field-name \"시스템·스토리지·클라우드\"",
+    "msg": "two common left edges of one section 3px apart: 388px (10 elements, like this one) and 385px (13)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S117 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 3px apart: 394px (10 elements, like this one) and 391px (11)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S141 > div.row-head > span.field-name \"고성능·병렬·분산 컴퓨팅\"",
+    "msg": "two common left edges of one section 3px apart: 397px (8 elements, like this one) and 394px (10)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.filter-buttons > div.filter-line:nth-of-type(1) > div.filter-options > button:nth-of-type(3) \"T3\"",
+    "msg": "two common left edges of one section 5px apart: 405px (9 elements, like this one) and 400px (16)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S125 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 4px apart: 414px (7 elements, like this one) and 410px (11)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S086 > div.row-head > span.field-name \"보안·암호\"",
+    "msg": "two common left edges of one section 3px apart: 420px (3 elements, like this one) and 417px (9)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S145 > div.row-head > span.field-name \"보안·암호\"",
+    "msg": "two common left edges of one section 6px apart: 429px (3 elements, like this one) and 435px (3)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S180 > div.row-head > span.tier > i.fill.t4",
+    "msg": "two common left edges of one section 3px apart: 435px (3 elements, like this one) and 438px (3)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
      390
@@ -247,13 +453,132 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#horizon / section#schedule",
-    "msg": "225px between these sections, +27% against the median 177px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "off-grid",
+    "where": "article#row-S079 > div.row-head > span.tier > i.fill.t2",
+    "msg": "two common left edges of one section 12px apart: 438px (3 elements, like this one) and 450px (5)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
-     1440,
-     390
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S142 > div.row-head > span.round-name \"3차 투고\"",
+    "msg": "two common left edges of one section 17px apart: 467px (3 elements, like this one) and 450px (5)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S065 > div.row-head > span.round-name \"2차 투고\"",
+    "msg": "two common left edges of one section 10px apart: 492px (4 elements, like this one) and 502px (4)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S017 > div.row-head > span.round-name \"2차 투고\"",
+    "msg": "two common left edges of one section 6px apart: 543px (6 elements, like this one) and 537px (7)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S036 > div.row-facts > span:nth-of-type(3) \"개최 2027년 8월 23일–27일, 그리스 아테네\"",
+    "msg": "two common left edges of one section 3px apart: 547px (6 elements, like this one) and 550px (10)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S017 > div.row-facts > span:nth-of-type(3) \"개최 2027년 6월 5일–9일, 미국 애틀랜타\"",
+    "msg": "two common left edges of one section 5px apart: 555px (6 elements, like this one) and 550px (10)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S154 > div.row-facts > span:nth-of-type(3) \"개최 정보 미정\"",
+    "msg": "two common left edges of one section 3px apart: 598px (7 elements, like this one) and 601px (11)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S186 > div.row-facts > span:nth-of-type(3) \"개최 정보 미정\"",
+    "msg": "two common left edges of one section 3px apart: 601px (11 elements, like this one) and 604px (16)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S064 > div.row-facts > span:nth-of-type(3) \"개최 정보 미정\"",
+    "msg": "two common left edges of one section 3px apart: 607px (12 elements, like this one) and 604px (16)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S187 > div.row-facts > span:nth-of-type(3) \"개최 정보 미정\"",
+    "msg": "two common left edges of one section 3px apart: 610px (14 elements, like this one) and 613px (18)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S102 > div.row-facts > span:nth-of-type(3) \"개최 정보 미정\"",
+    "msg": "two common left edges of one section 3px apart: 616px (6 elements, like this one) and 613px (18)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S082 > div.row-head > span.row-status > span:nth-of-type(1) \"AI 45종\"",
+    "msg": "two common left edges of one section 4px apart: 1217px (19 elements, like this one) and 1213px (122)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "article#row-S113 > div.row-facts > span:nth-of-type(3) \"개최 2027년 6월 5일–8일, 미국 애틀랜타\"",
+    "msg": "left edge at 552px, 2px off a common edge of its section at 550px (10 elements, like span:nth-of-type(3)); 60 more in this section off the grid too (span.field-name at 460px, span:nth-of-type(3) at 552px, i.fill.t2 at 342.5px, span.field-name at 407.5px, ...)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
     ],
     "from": "consistency"
    },
@@ -270,7 +595,7 @@
    {
     "check": "copy-length",
     "where": "section#schedule \"학회별 투고 일정\"",
-    "msg": "2 sections over 90 words a screen outside the UI mocks (\"학회별 투고 일정\" 882, \"연구자를 위한 학회 투고 마감\" 91); 461 words a screen across the page (1750 words in 3.8 screens): a tech page says it in about 80 or fewer",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"학회별 투고 일정\" 205, \"마감 달력과 개최국\" 98); 195 words a screen across the page (6749 words in 34.6 screens): a tech page says it in about 80 or fewer",
     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
@@ -318,9 +643,20 @@
     "from": "consistency"
    },
    {
+    "check": "tap-size",
+    "where": "input#map-month",
+    "msg": "a 174x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "off-grid",
-    "where": "div#row-S017 > button.row-main > span.tier > i.fill.t1",
-    "msg": "two common left edges of one section 4px apart: 285px (4 elements, like this one) and 281px (14)",
+    "where": "article#row-S018 > div.row-head > span.row-status > span:nth-of-type(2) \"작년 기준 예상\"",
+    "msg": "two common left edges of one section 4px apart: 76px (8 elements, like this one) and 80px (9)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
@@ -328,260 +664,200 @@
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(1) \"1\"",
-    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S065 > div.row-head > span.row-status > span \"확정\"",
+    "msg": "two common left edges of one section 3px apart: 83px (5 elements, like this one) and 80px (9)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(3) \"3\"",
-    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S145 > div.row-head > span.row-status > span \"확정\"",
+    "msg": "two common left edges of one section 9px apart: 92px (4 elements, like this one) and 83px (5)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(4) \"4\"",
-    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S142 > div.row-head > span.row-status > span.changed \"변경됨\"",
+    "msg": "two common left edges of one section 23px apart: 115px (3 elements, like this one) and 92px (4)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(5) \"5\"",
-    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S093 > div.row-head > span.round-name \"2차 투고\"",
+    "msg": "two common left edges of one section 8px apart: 133px (23 elements, like this one) and 125px (194)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(6) \"6\"",
-    "msg": "centred text 96px left of the middle of its box (74px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S120 > div.row-head > span.row-status > span \"확정\"",
+    "msg": "two common left edges of one section 10px apart: 143px (3 elements, like this one) and 133px (23)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span.circled \"7\"",
-    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S030 > div.row-head > span.row-status > span \"작년 기준 예상\"",
+    "msg": "two common left edges of one section 8px apart: 171px (3 elements, like this one) and 163px (11)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(8) \"8\"",
-    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S113 > div.row-head > span.row-status > span \"확정\"",
+    "msg": "two common left edges of one section 4px apart: 183px (20 elements, like this one) and 179px (25)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(10) \"10\"",
-    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S147 > div.row-head > span.row-status > span:nth-of-type(2) \"작년 기준 예상\"",
+    "msg": "two common left edges of one section 3px apart: 186px (4 elements, like this one) and 183px (20)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(11) \"11\"",
-    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S045 > div.row-head > span.row-status > span:nth-of-type(1) \"AI 45종\"",
+    "msg": "two common left edges of one section 3px apart: 189px (3 elements, like this one) and 186px (4)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(12) \"12\"",
-    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S068 > div.row-head > span.tier > i.fill.t2",
+    "msg": "two common left edges of one section 14px apart: 206px (12 elements, like this one) and 192px (51)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(13) \"13\"",
-    "msg": "centred text 96px left of the middle of its box (73px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S116 > div.row-head > span.tier > i.fill.t3",
+    "msg": "two common left edges of one section 3px apart: 213px (7 elements, like this one) and 210px (12)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(14) \"14\"",
-    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S005 > div.row-head > span.tier > i.fill.t1",
+    "msg": "two common left edges of one section 4px apart: 220px (22 elements, like this one) and 216px (24)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(15) \"15\"",
-    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S053 > div.row-head > span.tier > i.fill.t2",
+    "msg": "two common left edges of one section 4px apart: 227px (32 elements, like this one) and 223px (37)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(17) \"17\"",
-    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S017 > div.row-head > span.row-status > span \"확정\"",
+    "msg": "two common left edges of one section 5px apart: 238px (23 elements, like this one) and 233px (34)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(18) \"18\"",
-    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S014 > div.row-head > span.field-name \"AI·기계학습\"",
+    "msg": "two common left edges of one section 4px apart: 264px (15 elements, like this one) and 260px (19)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(19) \"19\"",
-    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S153 > div.row-head > span.tier > i.fill.t4",
+    "msg": "two common left edges of one section 5px apart: 275px (8 elements, like this one) and 270px (13)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(20) \"20\"",
-    "msg": "centred text 96px left of the middle of its box (73px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S154 > div.row-head > span.field-name \"AI·기계학습\"",
+    "msg": "two common left edges of one section 3px apart: 281px (7 elements, like this one) and 284px (7)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(21) \"21\"",
-    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S082 > div.row-head > span.field-name \"AI·기계학습\"",
+    "msg": "two common left edges of one section 4px apart: 288px (4 elements, like this one) and 284px (7)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(22) \"22\"",
-    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "article#row-S034 > div.row-head > span.tier > i.fill.t1",
+    "msg": "two common left edges of one section 5px apart: 298px (3 elements, like this one) and 293px (6)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(24) \"24\"",
-    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(25) \"25\"",
-    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(26) \"26\"",
-    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(27) \"27\"",
-    "msg": "centred text 96px left of the middle of its box (73px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(28) \"28\"",
-    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(29) \"29\"",
-    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "centre-axis",
-    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(31) \"31\"",
-    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
-    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "check": "off-grid",
+    "where": "select#sort \"마감 임박순 티어순 이름순\"",
+    "msg": "left edge at 201px, 5px off a common edge of its section at 206px (12 elements, none of them near it); 43 more in this section off the grid too (button:nth-of-type(2) at 130px, label:nth-of-type(3) at 201px, span at 89px, span at 339px, ...)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
     ],
@@ -589,7 +865,7 @@
    },
    {
     "check": "fold-cut",
-    "where": "div#mini-face > div.mini-row:nth-of-type(2) > b \"ISCA\"",
+    "where": "div#mini-face > div.mini-row:nth-of-type(3) > b \"ICS\"",
     "msg": "a line of the hero text is sliced by the bottom of the first screen",
     "fix": "size the hero so the heading ends above the fold, or starts below it",
     "widths": [
@@ -599,7 +875,7 @@
    },
    {
     "check": "fold-cut",
-    "where": "div#mini-face > div.mini-row:nth-of-type(2) > span \"12월 7일\"",
+    "where": "div#mini-face > div.mini-row:nth-of-type(3) > span \"12월 8일\"",
     "msg": "a line of the hero text is sliced by the bottom of the first screen",
     "fix": "size the hero so the heading ends above the fold, or starts below it",
     "widths": [
@@ -610,16 +886,49 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 87,
+   "consistency": 299,
    "layout": 4
   }
  },
- "open": [],
+ "open": [
+  {
+   "check": "off-grid",
+   "where": "article#row-S170 > div.row-facts > span:nth-of-type(3) \"개최 2027년 5월 9일–11일, 미국 뉴욕\"",
+   "msg": "left edge at 562px, 7px off a common edge of its section at 555px (6 elements, like span:nth-of-type(3)); 25 more in this section off the grid too (span.round-name at 532.5px, span.round-name at 523.5px, span.round-name at 486px, span.field-name at 456px, ...)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "article#row-S170 > div.row-facts > span:nth-of-type(3) \"개최 2027년 5월 9일–11일, 미국 뉴욕\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "article#row-S169 > div.row-head > span.tier > i.fill.t4",
+   "msg": "left edge at 198px, 6px off a common edge of its section at 192px (51 elements); 2 more in this section off the grid too (span at 312.5px, span.tier at 198px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "article#row-S169 > div.row-head > span.tier > i.fill.t4"
+   ]
+  }
+ ],
  "waived": [
   {
    "check": "section-height",
    "where": "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
-   "msg": "the section is 1598px tall (1.8 screens), 202px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "msg": "the section is 28457px tall (31.6 screens), 26657px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
    "widths": [
     1440,
@@ -639,7 +948,7 @@
   {
    "check": "section-height",
    "where": "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\"",
-   "msg": "the section starts at 3398px, 202px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+   "msg": "the section starts at 31157px, 343px above the screen grid (35 x 900px): sections start on whole screens (SR-2)",
    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
    "widths": [
     1440
@@ -656,7 +965,7 @@
   {
    "check": "one-section",
    "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
-   "msg": "the screen at scroll 2700px (stride 3) shows 202px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "msg": "the screen at scroll 30600px (stride 34) shows 343px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -669,23 +978,6 @@
     "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\""
    ],
    "reason": "학회 목록 뒤에 출처가 이어져 목록 끝과 출처 제목을 한 화면에서 볼 수 있다. 목록의 연속 스크롤을 유지한다."
-  },
-  {
-   "check": "neighbour",
-   "where": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\"",
-   "msg": "framed, 202px of the footer shows",
-   "fix": "keep the next section's heading and picture out of this screen",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "neighbour"
-   ],
-   "wheres": [
-    "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
-   ],
-   "reason": "목록 끝에서 푸터가 일부 보인다. 사용자가 목록을 펼친 길이만큼 페이지가 늘어나기 때문이다."
   },
   {
    "check": "hero-lines",
@@ -705,6 +997,7 @@
    "reason": "실제 한글 제목은 웹폰트 로드 후 320–390px의 모든 정수 폭 71개에서 잘림 없이 정확히 두 줄이다. 390px에서만 34자로 늘린 시험 원고가 세 줄이다."
   }
  ],
- "warnCount": 46,
- "at": "2026-12-07T05:07:30.782Z"
+ "warnCount": 72,
+ "at": "2026-12-07T07:27:50.564Z",
+ "openTold": true
 }

@@ -5,6 +5,7 @@ const runtime = [
   'system.css',
   'system.js',
   'ui/base.css',
+  'ui/calendar/fragment.css',
   'ui/ui.js',
   'ui/cards.css',
   'layout/layout.js',
@@ -26,6 +27,7 @@ export function copyPublic() {
     'theme.css',
     'mark.svg',
     'fonts',
+    'geography',
     'licenses',
     ...runtime.map((name) => 'assets/' + name),
   ]

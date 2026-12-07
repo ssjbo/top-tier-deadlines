@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { classify, detect, mergeRounds, nextYear, timestamp } from './engine'
 import { chesSchedule, chesSource } from './ches'
 import { netsoftSchedule } from './netsoft'
-import { boundaries, calendar, DAY, events, remaining } from '../src/time'
+import { twoMonthsFrom, calendar, DAY, events, remaining } from '../src/time'
 import type { Conference, Round } from '../src/model'
 const c: Conference = {
   id: 'S001',
@@ -143,8 +143,8 @@ describe('화면 표기', () => {
     [0, '마감 지남'],
   ])('경계값 %s', (d, s) => expect(remaining(Number(d))).toBe(s))
   it('초 단위 시계', () => expect(remaining(61000, true)).toBe('00:01:01'))
-  it('한국 날짜로 연속 두 달씩 계산한다', () =>
-    expect(new Date(boundaries(Date.parse('2026-12-31T12:00:00Z'))[1]).toISOString()).toBe(
+  it('두 달 안 목록의 한국 날짜 경계를 계산한다', () =>
+    expect(new Date(twoMonthsFrom(Date.parse('2026-12-31T12:00:00Z'))).toISOString()).toBe(
       '2027-02-27T15:00:00.000Z',
     ))
   it('캘린더의 UTC와 라운드 식별자', () => {

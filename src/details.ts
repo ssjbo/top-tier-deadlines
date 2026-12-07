@@ -1,7 +1,11 @@
 import type { Entry, Change } from './model'
 import { DAY, calendar, events, kst, kindName } from './time'
+import { homeLink } from './conference-row'
+import { meetingText } from './meeting'
 import { $, html, link, sourceName, tier } from './helpers'
 const dialog = () => $<HTMLDialogElement>('detail')
+type Selection = { year: number; slot: number; estimated: boolean }
+let selected: Selection | undefined
 let active = '',
   restore: HTMLElement | null = null
 export function changeText(c: Entry, ch: Change) {
@@ -14,10 +18,11 @@ export function changeText(c: Entry, ch: Change) {
   if (!ch.after) return head + '이 철회됐습니다. 이전 일정은 ' + val(ch.before) + '입니다.'
   return head + '이 ' + val(ch.before) + '에서 ' + val(ch.after) + '로 바뀌었습니다.'
 }
-export function showDetails(c: Entry, history: Change[], at: string, lastCheck = at) {
+export function showDetails(c: Entry, history: Change[], at: string, lastCheck = at, choice?: Selection) {
   const opening = !dialog().open
   if (opening) restore = document.activeElement as HTMLElement
   active = c.id
+  selected = choice
   const now = Date.now(),
     all = events(c),
     upcoming = all.filter((o) => o.t >= now)
@@ -52,14 +57,10 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
           '</dd><dt>논문 마감</dt><dd>' +
           stamp(r.paper) +
           '</dd></dl>' +
-          (!expected
-            ? '<p>개최 일정　' +
-              html(r.event || '미정') +
-              '<br>개최 장소　' +
-              html(r.place || '미정') +
-              '</p>'
-            : '') +
-          link(r.url, expected ? '학회 사이트' : '공식 일정') +
+          '<p>' +
+          html(meetingText(r, expected)) +
+          '</p>' +
+          homeLink(c, r, expected) +
           '　' +
           link(r.source, sourceName(r.source)) +
           '</article>'
@@ -69,6 +70,15 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
   const future = c.rounds.filter((r) => Date.parse(r.paper?.utc ?? r.abstract!.utc) >= now)
   const past = c.rounds.filter((r) => !future.includes(r)).reverse()
   const changes = history.filter((ch) => ch.id === c.id).reverse()
+  const requested = (choice?.estimated ? c.estimates : c.rounds).find(
+    (r) => r.year === choice?.year && r.slot === choice?.slot,
+  )
+  const displayed = requested ?? upcoming[0]?.r ?? past[0],
+    expected = requested ? !!choice?.estimated : !!upcoming[0]?.estimated
+  const previous =
+    expected && displayed
+      ? c.rounds.find((r) => r.year === displayed.year - 1 && r.slot === displayed.slot)
+      : undefined
   $('detail-content').innerHTML =
     '<p class="t-label">' +
     html(c.field) +
@@ -79,6 +89,15 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
     '</p>' +
     tier(c.tier) +
     (c.ai45 ? '　AI 45종' : '') +
+    section(
+      '개최 정보',
+      '<p>' +
+        html(meetingText(displayed, expected)) +
+        '</p>' +
+        homeLink(c, displayed, expected) +
+        (!expected && displayed?.meetingSource ? '　' + link(displayed.meetingSource, '개최 자료') : '') +
+        (previous ? '<p>지난 회차 (' + previous.year + '년)　' + html(meetingText(previous)) + '</p>' : ''),
+    ) +
     section(
       '연구 주제',
       '<p>' +
@@ -146,7 +165,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
 }
 export function refreshDetails(cs: Entry[], changes: Change[], at: string, lastCheck = at) {
   const c = cs.find((c) => c.id === active)
-  if (dialog().open && c) showDetails(c, changes, at, lastCheck)
+  if (dialog().open && c) showDetails(c, changes, at, lastCheck, selected)
 }
 export function setupDialog() {
   $('detail-close').onclick = () => dialog().close()
