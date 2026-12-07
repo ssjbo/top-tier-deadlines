@@ -54,6 +54,14 @@ export async function checkMap(page: Page, data: Snapshot) {
     await page.mouse.click(x, y)
     assert.equal(await camera(), before)
     assert.ok(await page.locator('#country-panel').isVisible())
+    // The opened country shows its flag beside its name.
+    await page.waitForFunction(
+      (c) => {
+        const img = document.querySelector<HTMLImageElement>('#country-flag')
+        return !!img && !img.hidden && img.dataset.code === c && img.complete && img.naturalWidth > 0
+      },
+      code,
+    )
     await control.click()
     await page.locator('#zoom-in').click()
     assert.ok((await zoom()) > 1)
@@ -63,22 +71,44 @@ export async function checkMap(page: Page, data: Snapshot) {
       px = box.x + box.width * 0.45,
       py = box.y + box.height * 0.4
     await page.mouse.move(px, py)
-    await page.keyboard.down('Control')
-    await page.mouse.wheel(0, -80)
-    await page.keyboard.up('Control')
+    // At full view a wheel-down has nothing to zoom out, so the page scrolls past the map.
+    const topY = await page.evaluate(() => scrollY)
+    await page.mouse.wheel(0, 120)
+    await page.waitForFunction((y) => scrollY > y, topY)
+    assert.equal(await zoom(), 1)
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), topY)
+    await page.waitForFunction((y) => Math.abs(scrollY - y) < 1, topY)
+    await page.mouse.move(px, py)
+    // A plain wheel-up zooms in and keeps the page where it is.
+    const heldY = await page.evaluate(() => scrollY)
+    await page.mouse.wheel(0, -200)
     await page.waitForFunction(
       () => Number(document.querySelector('#map-view')?.getAttribute('data-zoom')) > 1,
+    )
+    assert.equal(await page.evaluate(() => scrollY), heldY)
+    // While zoomed in, a wheel-down zooms back out instead of scrolling the page.
+    const zoomedIn = await zoom()
+    await page.mouse.wheel(0, 60)
+    await page.waitForFunction(
+      (k) => Number(document.querySelector('#map-view')?.getAttribute('data-zoom')) < k,
+      zoomedIn,
+    )
+    assert.equal(await page.evaluate(() => scrollY), heldY)
+    assert.ok((await zoom()) > 1)
+    // A trackpad pinch (ctrl+wheel) still zooms.
+    const beforePinch = await zoom()
+    await page.keyboard.down('Control')
+    await page.mouse.wheel(0, -40)
+    await page.keyboard.up('Control')
+    await page.waitForFunction(
+      (k) => Number(document.querySelector('#map-view')?.getAttribute('data-zoom')) > k,
+      beforePinch,
     )
     const was = await camera()
     await page.mouse.down()
     await page.mouse.move(px + 40, py + 32, { steps: 5 })
     await page.mouse.up()
     assert.notEqual(await camera(), was)
-    const prevY = await page.evaluate(() => scrollY),
-      fixed = await camera()
-    await page.mouse.wheel(0, 180)
-    await page.waitForFunction((y) => scrollY > y, prevY)
-    assert.equal(await camera(), fixed)
     await svg.focus()
     await page.keyboard.press('+')
     const k = await zoom()

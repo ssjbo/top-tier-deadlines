@@ -19,6 +19,26 @@ let entries: Entry[] = [],
 let groups = byHost([]),
   mapDrawing: typeof import('./world-drawing') | undefined
 const count = (rows: HostEdition[]) => new Set(rows.map((e) => e.c.id)).size
+// One small file per country, fetched only when that country is opened.
+const flagFiles = import.meta.glob<string>('../node_modules/flag-icons/flags/4x3/*.svg', {
+  query: '?url',
+  import: 'default',
+})
+const flag = $<HTMLImageElement>('country-flag')
+async function showFlag(code: string) {
+  flag.hidden = true
+  flag.dataset.code = code
+  const load = flagFiles['../node_modules/flag-icons/flags/4x3/' + code.toLowerCase() + '.svg']
+  if (!code || !load) return
+  try {
+    const url = await load()
+    if (flag.dataset.code !== code) return
+    flag.src = url
+    flag.hidden = false
+  } catch {
+    // The panel still names the country; the flag is an extra.
+  }
+}
 const frame = $('map-frame'),
   label = $('map-name')
 function conferencePanelRows(rows: HostEdition[]) {
@@ -81,6 +101,7 @@ function panel(code: string) {
   const rows = groups.countries.get(code) ?? []
   const panel = $('country-panel')
   panel.hidden = !code
+  if (flag.dataset.code !== code) void showFlag(code)
   if (!code) {
     $('country-events').replaceChildren()
     return

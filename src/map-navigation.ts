@@ -17,7 +17,10 @@ export function zoomAt(old: Camera, ratio: number, from: DOMPointInit, to = from
     (to.y ?? 170) - ((from.y ?? 170) - old.y) * r,
   )
 }
-/** Native scrolling uses one finger or an unmodified wheel. Only a two-finger gesture owns the map. */
+/**
+ * The wheel zooms the map. At full view a wheel-down has nothing left to zoom out,
+ * so it is left alone and the page keeps scrolling past the map.
+ */
 export function mapNavigation(svg: SVGSVGElement, draw: (c: Camera) => void) {
   let view = { ...fullView },
     drag: { x: number; y: number; start: Camera } | null = null,
@@ -37,15 +40,12 @@ export function mapNavigation(svg: SVGSVGElement, draw: (c: Camera) => void) {
   svg.addEventListener(
     'wheel',
     (e) => {
-      if (!e.ctrlKey && !e.metaKey) return
+      const dy = Math.max(-250, Math.min(250, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 340 : 1)))
+      if (!dy || (dy > 0 && view.k <= 1)) return
       e.preventDefault()
-      scale(
-        Math.exp(
-          -Math.max(-250, Math.min(250, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 340 : 1))) *
-            0.012,
-        ),
-        point(e.clientX, e.clientY),
-      )
+      // A trackpad pinch arrives as small ctrl+wheel steps; a mouse wheel notch is about 100px.
+      const pinching = e.ctrlKey || e.metaKey
+      scale(Math.exp(-dy * (pinching ? 0.012 : 0.0025)), point(e.clientX, e.clientY))
     },
     { passive: false },
   )

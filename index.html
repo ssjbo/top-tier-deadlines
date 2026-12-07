@@ -112,7 +112,16 @@
               aria-controls="calendar-pane"
               aria-selected="true"
             >
-              달력</button
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path
+                  d="M3.5 6.5h13M6.5 2.8v2.6M13.5 2.8v2.6M5 4.2h10a1.5 1.5 0 0 1 1.5 1.5v9.6a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V5.7A1.5 1.5 0 0 1 5 4.2z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >달력</button
             ><button
               id="map-tab"
               role="tab"
@@ -121,8 +130,17 @@
               aria-selected="false"
               tabindex="-1"
             >
-              위치
-            </button>
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path
+                  d="M10 17.5s5.5-4.9 5.5-9.3a5.5 5.5 0 0 0-11 0c0 4.4 5.5 9.3 5.5 9.3z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <circle cx="10" cy="8.2" r="2" fill="none" stroke="currentColor" stroke-width="1.6" /></svg
+              >위치</button
+            >
           </div>
           <div class="panel-stack">
             <div id="calendar-pane" role="tabpanel" aria-labelledby="calendar-tab">
@@ -202,7 +220,8 @@
                   </div>
                   <aside id="country-panel" aria-labelledby="country-title" hidden>
                     <header>
-                      <div>
+                      <img id="country-flag" alt="" width="56" height="42" hidden />
+                      <div class="country-heading">
                         <h3 id="country-title"></h3>
                         <p id="country-count"></p>
                       </div>
@@ -218,7 +237,8 @@
                   </ul>
                 </figure>
                 <p id="map-help">
-                  Ctrl 또는 ⌘ + 휠로 확대하세요. 터치는 두 손가락, 키보드는 +, −와 방향키를 사용하세요.
+                  마우스 휠로 확대·축소하고 끌어서 이동하세요. 터치는 두 손가락, 키보드는 +, −와 방향키를
+                  사용하세요.
                 </p>
                 <div class="map-summary">
                   <span id="mapped-total"></span><a href="#schedule" id="missing-hosts">개최지 미정</a>

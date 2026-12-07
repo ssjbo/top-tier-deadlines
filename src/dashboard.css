@@ -99,6 +99,60 @@
   color: #163d2a;
   box-shadow: 0 1px 4px #173b281f;
 }
+/* The calendar/map switch decides what fills the page, so it reads as the main control here. */
+.panel-tabs {
+  padding: 5px;
+  gap: 5px;
+  background: #e6ede8;
+  border-color: #c3d1c8;
+  border-radius: 14px;
+}
+.panel-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 132px;
+  padding: 8px 22px;
+  border-radius: 10px;
+  color: #2c4a3a;
+  font: 700 16px var(--font-text);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+.panel-tabs button svg {
+  flex: none;
+}
+.panel-tabs button:hover {
+  background: #d7e3da;
+}
+.panel-tabs button[aria-selected='true'] {
+  background: #163d2a;
+  color: #fff;
+  box-shadow: 0 2px 8px #163d2a40;
+}
+.panel-tabs button:focus-visible {
+  outline: 2px solid #163d2a;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .panel-tabs {
+    display: flex;
+  }
+  .panel-tabs button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-tabs button {
+    transition: none;
+  }
+}
 .panel-stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -840,6 +840,23 @@ html {
   font-size: 13px;
   margin: 4px 0 0;
 }
+#country-flag {
+  flex: none;
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px #1c3a2a26,
+    0 2px 6px #1c3a2a1f;
+}
+#country-flag[hidden] {
+  display: none;
+}
+#country-panel .country-heading {
+  flex: 1;
+  min-width: 0;
+}
 #country-panel #country-events {
   min-height: 0;
   max-height: none;
