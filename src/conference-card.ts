@@ -1,3 +1,4 @@
+import { koreaDate } from './month'
 import { cardDates } from './card-dates'
 import { fieldTag } from './fields'
 import { html, tier } from './helpers'
@@ -31,10 +32,21 @@ export function conferenceCard(
   const name = html(c.abbr) + (r ? ' ' + r.year : '')
   const dateRows = dates
     .map((d) => {
-      const t = Date.parse(d.start + (d.dateOnly ? 'T00:00:00+09:00' : ''))
-      const band = deadlineBand(t, now)
-      const text =
-        t < now ? (d.kind === 'meeting' ? '개최 지남' : '마감됨') : 'D-' + Math.ceil((t - now) / DAY)
+      const paperTime = Date.parse(d.start)
+      const target = d.dateOnly ? Date.parse(d.start + 'T00:00:00Z') : paperTime
+      const today = d.dateOnly ? Date.parse(koreaDate(now) + 'T00:00:00Z') : now
+      const band = deadlineBand(target, today)
+      const running =
+        d.kind === 'meeting' && d.start <= koreaDate(now) && (d.end ?? d.start) >= koreaDate(now)
+      const text = running
+        ? '개최 중'
+        : target < today
+          ? d.kind === 'meeting'
+            ? '개최 지남'
+            : '마감됨'
+          : target === today
+            ? '오늘 (D-0)'
+            : 'D-' + Math.ceil((target - today) / DAY)
       return (
         '<li><div><b>' +
         d.title +

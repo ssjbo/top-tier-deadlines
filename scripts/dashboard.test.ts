@@ -45,6 +45,9 @@ describe('Dashboard data and calendar exports', () => {
     )
     expect(r.notification?.local).toContain('2026-11-01')
     expect(r.cameraReady).toBeUndefined()
+    const notification = cardDates(r, false).find((d) => d.kind === 'notification')!
+    expect(notification.start).toBe('2026-11-01')
+    expect(milestoneCalendar(c, r, notification, false)).toContain('DTSTART;VALUE=DATE:20261101')
     expect(cardDates(r, true).map((x) => x.kind)).toEqual(['paper'])
   })
   it('exports meetings as all-day events with an exclusive end date and individual submission deadlines in UTC', () => {

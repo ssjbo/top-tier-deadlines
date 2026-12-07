@@ -19,7 +19,11 @@ export function cardDates(r: Round | undefined, estimated: boolean): CardDate[] 
     ['cameraReady', '최종본 마감'],
   ] as const) {
     const s = r[key]
-    if (s && (!estimated || key === 'abstract' || key === 'paper'))
+    if (!s || (estimated && key !== 'abstract' && key !== 'paper')) continue
+    if (s.assumed && (key === 'notification' || key === 'cameraReady')) {
+      const start = s.local.slice(0, 10)
+      list.push({ kind: key, title, start, dateOnly: true, label: publishedDay(start) })
+    } else
       list.push({ kind: key, title: (estimated ? '예상 ' : '') + title, start: s.utc, label: kst(s.utc) })
   }
   if (!estimated && r.eventStart)
@@ -32,6 +36,10 @@ export function cardDates(r: Round | undefined, estimated: boolean): CardDate[] 
       label: meetingDates(r),
     })
   return list
+}
+export function publishedDay(day: string) {
+  const [year, month, date] = day.split('-').map(Number)
+  return year + '년 ' + month + '월 ' + date + '일 (시각 미공개)'
 }
 export function milestoneCalendar(c: Entry, r: Round, d: CardDate, estimated: boolean, now = new Date()) {
   const utc = (s: string) => s.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')

@@ -1,3 +1,4 @@
+import { publishedDay } from './card-dates'
 import { fieldTag } from './fields'
 import type { Entry, Change } from './model'
 import { DAY, calendar, events, kst, kindName } from './time'
@@ -66,7 +67,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
                 ? '<dt>' +
                   (key === 'notification' ? '심사 결과 통지' : '최종본 마감') +
                   '</dt><dd>' +
-                  stamp(r[key]) +
+                  (r[key].assumed ? publishedDay(r[key].local.slice(0, 10)) : stamp(r[key])) +
                   ' ' +
                   link(r[key].source, '일정 출처') +
                   '</dd>'

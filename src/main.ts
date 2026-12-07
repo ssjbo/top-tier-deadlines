@@ -201,9 +201,9 @@ function paintHealth() {
   const anchor = $<HTMLAnchorElement>('collection-link')
   anchor.hidden = !lastRun
   if (lastRun) anchor.href = 'https://github.com/ssjbo/top-tier-deadlines/actions/runs/' + lastRun.runId
-  $('checked').textContent = lastRun
-    ? '마지막 성공 수집　' + kst(lastRun.time)
-    : '마지막 저장　' + kst(snapshot.collectedAt)
+  const checkedAt = lastRun?.time ?? snapshot.collectedAt
+  const label = lastRun ? '마지막 성공 수집' : '마지막 저장'
+  $('checked').innerHTML = label + '　<time datetime="' + html(checkedAt) + '">' + kst(checkedAt) + '</time>'
   $('browser-checked').textContent = '브라우저 확인　' + kst(lastSync)
   const hours = collectionDelay(lastRun?.time ?? snapshot.collectedAt)
   const delay = $('collection-delay')
