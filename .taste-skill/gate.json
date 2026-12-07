@@ -1,36 +1,25 @@
 {
- "start": "2026-12-07T14:02:21.107Z",
- "round": 3,
+ "start": "2026-12-07T14:20:52.355Z",
+ "round": 1,
  "idle": 0,
  "errors": 0,
- "status": "open",
+ "status": "done",
  "history": [
   {
-   "at": "2026-12-07T14:07:04.052Z",
+   "at": "2026-12-07T14:25:03.518Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 15,
+   "fails": 18,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-07T14:12:23.262Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 12,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-07T14:18:58.471Z",
-   "mode": "manual",
-   "status": "open",
-   "fails": 25,
-   "round": 3,
-   "reused": false,
-   "stopHookActive": false
+   "at": "2026-12-07T14:25:10.482Z",
+   "mode": "done",
+   "status": "done",
+   "reason": "이 웹사이트의 폰트, 구성, 디자인 등을 모두 참고해서 내 웹사이트 수정해줘",
+   "round": 1
   }
  ],
  "max": 3,
@@ -42,15 +31,15 @@
   "category": "컴퓨터과학 학회 투고 마감 추적기",
   "primary": "마감 일정 보기",
   "rounds": 3,
-  "start": "2026-12-07T14:02:21.107Z",
+  "start": "2026-12-07T14:20:52.355Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "8c52315f98177011:48316aae",
+ "roundKey": "feeddd5f65551844:48316aae",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "8c52315f98177011",
+ "fp": "feeddd5f65551844",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -118,122 +107,6 @@
     ],
     "wheres": [
      "h1#agenda-title \"탑티어 학회 마감\""
-    ]
-   },
-   {
-    "check": "text-contrast",
-    "where": "article#row-S060 > p.full-name \"Conference of the North American Chapter\"",
-    "msg": "body text in #666666 on #ffffff reads 5.74:1 (needs 7:1); 7 like it, like \"European Conference on\", \"IFIP WG 7.3 Internatio\", \"International Conferen\"",
-    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "text-contrast"
-    ],
-    "wheres": [
-     "article#row-S060 > p.full-name \"Conference of the North American Chapter\""
-    ]
-   },
-   {
-    "check": "text-contrast",
-    "where": "article#row-S154 > div.row-head > span.due-chip.when \"D-38\"",
-    "msg": "a caption, label or muted line in #86987f on #ffffff reads 3.09:1 (needs 4.5:1); 7 like it, like \"D-34\", \"D-42\", \"D-40\"",
-    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "text-contrast"
-    ],
-    "wheres": [
-     "article#row-S154 > div.row-head > span.due-chip.when \"D-38\""
-    ]
-   },
-   {
-    "check": "text-contrast",
-    "where": "article#row-S018 > div.row-head > span.due-chip.when \"D-64\"",
-    "msg": "a caption, label or muted line in #9299a3 on #ffffff reads 2.88:1 (needs 4.5:1); 113 like it, like \"D-69\", \"D-72\", \"D-68\"",
-    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "text-contrast"
-    ],
-    "wheres": [
-     "article#row-S018 > div.row-head > span.due-chip.when \"D-64\""
-    ]
-   },
-   {
-    "check": "text-contrast",
-    "where": "article#row-S058 > div.row-head > span.due-chip.when \"미정\"",
-    "msg": "a caption, label or muted line in #9ca19d on #ffffff reads 2.62:1 (needs 4.5:1); 2 like it, like \"미정\"",
-    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "text-contrast"
-    ],
-    "wheres": [
-     "article#row-S058 > div.row-head > span.due-chip.when \"미정\""
-    ]
-   },
-   {
-    "check": "focus-hidden",
-    "where": "input#include-estimates",
-    "msg": "Tab stop 13, \"\" is wholly under nav.dock: a keyboard user cannot see where they are",
-    "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "focus-hidden"
-    ],
-    "wheres": [
-     "input#include-estimates"
-    ]
-   },
-   {
-    "check": "focus-hidden",
-    "where": "article#row-S113 > div.row-head:nth-of-type(1) > button.row-main:nth-of-type(1) \"ICS 2027 T3 고성능·병렬·분산 컴퓨팅 상세 보기\"",
-    "msg": "Tab stop 29, \"ICS 2027 T3 고성능·병렬·분산 컴퓨팅 상세 보기\" is wholly under nav.dock: a keyboard user cannot see where they are",
-    "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "focus-hidden"
-    ],
-    "wheres": [
-     "article#row-S113 > div.row-head:nth-of-type(1) > button.row-main:nth-of-type(1) \"ICS 2027 T3 고성능·병렬·분산 컴퓨팅 상세 보기\""
-    ]
-   },
-   {
-    "check": "focus-hidden",
-    "where": "article#row-S113 > div.row-head:nth-of-type(1) > button.star:nth-of-type(2) \"ICS 즐겨찾기\"",
-    "msg": "Tab stop 30, \"ICS 즐겨찾기\" is wholly under nav.dock: a keyboard user cannot see where they are",
-    "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "focus-hidden"
-    ],
-    "wheres": [
-     "article#row-S113 > div.row-head:nth-of-type(1) > button.star:nth-of-type(2) \"ICS 즐겨찾기\""
     ]
    },
    {
@@ -513,8 +386,8 @@
    },
    {
     "check": "off-grid",
-    "where": "article#row-S145 > div.row-head > span.due-chip.when \"D-1\"",
-    "msg": "left edge at 28px, 4px off the page margin at 24px (13 elements, like summary.group-heading); 226 more in this section off the grid too (strong at 28px, span.state-name at 28px, p.full-name at 28px, span.fact-paper at 28px, ...)",
+    "where": "article#row-S176 > div.row-head > span.row-status > span.changed \"변경됨\"",
+    "msg": "left edge at 53px, 17px off a common edge of its section at 70px (43 elements, like span.state-name); 1 more in this section off the grid too (span.changed at 53px)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
@@ -524,7 +397,7 @@
      "off-grid"
     ],
     "wheres": [
-     "article#row-S145 > div.row-head > span.due-chip.when \"D-1\""
+     "article#row-S176 > div.row-head > span.row-status > span.changed \"변경됨\""
     ]
    },
    {
@@ -866,7 +739,7 @@
    },
    {
     "check": "centre-axis",
-    "where": "div#next-face > strong.live-clock \"21:45:01 남음\"",
+    "where": "div#next-face > strong.live-clock \"21:38:55 남음\"",
     "msg": "centred text 68px right of the middle of its box (788px against 720px)",
     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
     "widths": [
@@ -950,7 +823,7 @@
    {
     "check": "off-grid",
     "where": "div.filter-buttons > div.filter-line:nth-of-type(1) > div.filter-options > button:nth-of-type(2) \"T2\"",
-    "msg": "two common left edges of one section 3px apart: 141px (21 elements, like this one) and 138px (44)",
+    "msg": "two common left edges of one section 5px apart: 142px (19 elements, like this one) and 137px (20)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
@@ -960,7 +833,7 @@
    {
     "check": "off-grid",
     "where": "article#row-S070 > div.row-head > button.row-main > span.round-name \"3차 투고\"",
-    "msg": "two common left edges of one section 5px apart: 185px (8 elements, like this one) and 180px (9)",
+    "msg": "two common left edges of one section 5px apart: 181px (8 elements, like this one) and 176px (9)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
@@ -970,7 +843,17 @@
    {
     "check": "off-grid",
     "where": "article#row-S093 > div.row-head > button.row-main > span.field-name \"자연어처리·음성\"",
-    "msg": "two common left edges of one section 7px apart: 197px (5 elements, like this one) and 190px (15)",
+    "msg": "two common left edges of one section 7px apart: 193px (5 elements, like this one) and 186px (16)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.filter-buttons > div.filter-line:nth-of-type(1) > div.filter-options > button:nth-of-type(3) \"T3\"",
+    "msg": "two common left edges of one section 10px apart: 219px (3 elements, like this one) and 209px (4)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
@@ -980,7 +863,7 @@
    {
     "check": "off-grid",
     "where": "div.filter-buttons > div.filter-line:nth-of-type(1) > div.filter-options > button:nth-of-type(1) \"T1\"",
-    "msg": "left edge at 66px, 8px off a common edge of its section at 74px (42 elements, none of them near it); 1166 more in this section off the grid too (button:nth-of-type(3) at 219px, button#stars at 66px, button#ai at 219px, span.due-chip.when at 28px, ...)",
+    "msg": "left edge at 66px, 4px off a common edge of its section at 70px (43 elements, none of them near it); 30 more in this section off the grid too (button#stars at 66px, button:nth-of-type(1) at 199px, i.fill.t2 at 145px, span.tier at 145px, ...)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      390
@@ -989,7 +872,7 @@
    },
    {
     "check": "centre-axis",
-    "where": "div#next-face > strong.live-clock \"21:43:09 남음\"",
+    "where": "div#next-face > strong.live-clock \"21:37:03 남음\"",
     "msg": "centred text 68px right of the middle of its box (263px against 195px)",
     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
     "widths": [
@@ -1072,122 +955,6 @@
    ],
    "wheres": [
     "h1#agenda-title \"탑티어 학회 마감\""
-   ]
-  },
-  {
-   "check": "text-contrast",
-   "where": "article#row-S060 > p.full-name \"Conference of the North American Chapter\"",
-   "msg": "body text in #666666 on #ffffff reads 5.74:1 (needs 7:1); 7 like it, like \"European Conference on\", \"IFIP WG 7.3 Internatio\", \"International Conferen\"",
-   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "text-contrast"
-   ],
-   "wheres": [
-    "article#row-S060 > p.full-name \"Conference of the North American Chapter\""
-   ]
-  },
-  {
-   "check": "text-contrast",
-   "where": "article#row-S154 > div.row-head > span.due-chip.when \"D-38\"",
-   "msg": "a caption, label or muted line in #86987f on #ffffff reads 3.09:1 (needs 4.5:1); 7 like it, like \"D-34\", \"D-42\", \"D-40\"",
-   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "text-contrast"
-   ],
-   "wheres": [
-    "article#row-S154 > div.row-head > span.due-chip.when \"D-38\""
-   ]
-  },
-  {
-   "check": "text-contrast",
-   "where": "article#row-S018 > div.row-head > span.due-chip.when \"D-64\"",
-   "msg": "a caption, label or muted line in #9299a3 on #ffffff reads 2.88:1 (needs 4.5:1); 113 like it, like \"D-69\", \"D-72\", \"D-68\"",
-   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "text-contrast"
-   ],
-   "wheres": [
-    "article#row-S018 > div.row-head > span.due-chip.when \"D-64\""
-   ]
-  },
-  {
-   "check": "text-contrast",
-   "where": "article#row-S058 > div.row-head > span.due-chip.when \"미정\"",
-   "msg": "a caption, label or muted line in #9ca19d on #ffffff reads 2.62:1 (needs 4.5:1); 2 like it, like \"미정\"",
-   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "text-contrast"
-   ],
-   "wheres": [
-    "article#row-S058 > div.row-head > span.due-chip.when \"미정\""
-   ]
-  },
-  {
-   "check": "focus-hidden",
-   "where": "input#include-estimates",
-   "msg": "Tab stop 13, \"\" is wholly under nav.dock: a keyboard user cannot see where they are",
-   "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "focus-hidden"
-   ],
-   "wheres": [
-    "input#include-estimates"
-   ]
-  },
-  {
-   "check": "focus-hidden",
-   "where": "article#row-S113 > div.row-head:nth-of-type(1) > button.row-main:nth-of-type(1) \"ICS 2027 T3 고성능·병렬·분산 컴퓨팅 상세 보기\"",
-   "msg": "Tab stop 29, \"ICS 2027 T3 고성능·병렬·분산 컴퓨팅 상세 보기\" is wholly under nav.dock: a keyboard user cannot see where they are",
-   "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "focus-hidden"
-   ],
-   "wheres": [
-    "article#row-S113 > div.row-head:nth-of-type(1) > button.row-main:nth-of-type(1) \"ICS 2027 T3 고성능·병렬·분산 컴퓨팅 상세 보기\""
-   ]
-  },
-  {
-   "check": "focus-hidden",
-   "where": "article#row-S113 > div.row-head:nth-of-type(1) > button.star:nth-of-type(2) \"ICS 즐겨찾기\"",
-   "msg": "Tab stop 30, \"ICS 즐겨찾기\" is wholly under nav.dock: a keyboard user cannot see where they are",
-   "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "focus-hidden"
-   ],
-   "wheres": [
-    "article#row-S113 > div.row-head:nth-of-type(1) > button.star:nth-of-type(2) \"ICS 즐겨찾기\""
    ]
   },
   {
@@ -1400,8 +1167,8 @@
   },
   {
    "check": "off-grid",
-   "where": "article#row-S145 > div.row-head > span.due-chip.when \"D-1\"",
-   "msg": "left edge at 28px, 4px off the page margin at 24px (13 elements, like summary.group-heading); 226 more in this section off the grid too (strong at 28px, span.state-name at 28px, p.full-name at 28px, span.fact-paper at 28px, ...)",
+   "where": "article#row-S176 > div.row-head > span.row-status > span.changed \"변경됨\"",
+   "msg": "left edge at 53px, 17px off a common edge of its section at 70px (43 elements, like span.state-name); 1 more in this section off the grid too (span.changed at 53px)",
    "fix": "move it onto the page margin, or the column edge its section uses",
    "widths": [
     390
@@ -1411,7 +1178,7 @@
     "off-grid"
    ],
    "wheres": [
-    "article#row-S145 > div.row-head > span.due-chip.when \"D-1\""
+    "article#row-S176 > div.row-head > span.row-status > span.changed \"변경됨\""
    ]
   },
   {
@@ -1523,7 +1290,7 @@
    "reason": "사용자가 첫 화면에 요약 타일, 달력·위치 탭을 지정했다. hero-text 요소를 요구하는 판정이며 타일과 탭 본문, 목록의 실제 양끝은 1440px에서 80px와 1360px로 일치한다."
   }
  ],
- "warnCount": 46,
- "at": "2026-12-07T14:18:58.471Z",
- "openTold": true
+ "warnCount": 47,
+ "at": "2026-12-07T14:25:10.483Z",
+ "doneReason": "이 웹사이트의 폰트, 구성, 디자인 등을 모두 참고해서 내 웹사이트 수정해줘"
 }
