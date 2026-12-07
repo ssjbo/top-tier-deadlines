@@ -1,1662 +1,1688 @@
-{
-  "dataTime": "2026-12-07T07:03:43.942Z",
-  "hosting": {
-    "confirmed": 55,
-    "knownPlace": 60,
-    "knownDates": 59,
-    "historyPlace": 182,
-    "historyDates": 182,
-    "physical": 59,
-    "online": 1,
-    "missing": 134,
-    "confirmedNoDate": [
-      "ICWSM"
+[
+  {
+    "fieldColors": {
+      "clay": 6.94,
+      "slate": 6.86,
+      "teal": 6.6,
+      "amber": 7.13,
+      "rose": 7.19,
+      "olive": 6.82,
+      "blue": 6.61
+    },
+    "width": 1440,
+    "height": 900,
+    "rows": 194,
+    "overflow": 0,
+    "headingFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bodyFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bounds": {
+      "#calendar": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      ".mast": [
+        80,
+        0,
+        1280,
+        65
+      ],
+      "#month-days": [
+        80,
+        322.97,
+        1280,
+        520.95
+      ],
+      "#calendar-title": [
+        80,
+        240,
+        222.42,
+        50.97
+      ],
+      "#map-section": [
+        80,
+        232,
+        1280,
+        646.06
+      ],
+      "#map-frame": [
+        80,
+        305,
+        1280,
+        506.27
+      ],
+      "#world-map": [
+        81,
+        306,
+        1278,
+        504.27
+      ],
+      "#schedule": [
+        0,
+        900,
+        1440,
+        31125.8
+      ],
+      ".full-name": [
+        101,
+        1522.77,
+        1242,
+        26.23
+      ],
+      "#row-S170 .fact-meeting": [
+        839.5,
+        2805.72,
+        398,
+        20.3
+      ],
+      "#row-S169 .row-head .tier": [
+        408.5,
+        31355.02,
+        37,
+        21.69
+      ]
+    },
+    "tierX": [
+      408.5
     ],
-    "confirmedNoPlace": [],
-    "failedPlaces": [],
-    "regions": [
-      "AT",
-      "AU",
-      "BR",
-      "CA",
-      "CZ",
-      "DK",
-      "ES",
-      "FR",
-      "GB",
-      "GR",
-      "HK",
-      "HU",
-      "IT",
-      "JP",
-      "KR",
-      "MO",
-      "MX",
-      "NL",
-      "NZ",
-      "PT",
-      "SE",
-      "SG",
-      "TH",
-      "US",
-      "VN"
-    ]
+    "meetingX": [
+      839.5
+    ],
+    "bands": {
+      "week-abstract": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 8.09
+      },
+      "month-abstract": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 7.37
+      },
+      "month": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 241, 186)",
+        "ratio": 6.51
+      },
+      "week": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 235, 232)",
+        "ratio": 7.05
+      },
+      "two-months": {
+        "fg": "rgb(54, 83, 42)",
+        "bg": "rgb(230, 240, 209)",
+        "ratio": 7.31
+      },
+      "later": {
+        "fg": "rgb(73, 85, 101)",
+        "bg": "rgb(234, 240, 243)",
+        "ratio": 6.59
+      },
+      "inactive": {
+        "fg": "rgb(90, 99, 92)",
+        "bg": "rgb(241, 243, 239)",
+        "ratio": 5.57
+      }
+    },
+    "colorScreenshotIds": [
+      "S145",
+      "S017",
+      "S053",
+      "S090"
+    ],
+    "alignment": {
+      "rows": 194,
+      "rowOverlapsOrClipping": [],
+      "cardOverflows": [],
+      "cardColumns": "417.328px 417.328px 417.344px",
+      "outerBounds": {
+        ".summary-tiles": [
+          80,
+          72,
+          1280,
+          92
+        ],
+        ".panel-stack": [
+          80,
+          232,
+          1280,
+          646.1
+        ],
+        "#month-days": [
+          80,
+          323,
+          1280,
+          521
+        ],
+        ".filters": [
+          80,
+          1084.1,
+          1280,
+          233.7
+        ],
+        ".results-head": [
+          80,
+          1341.8,
+          1280,
+          52
+        ],
+        "#rows": [
+          80,
+          1417.8,
+          1280,
+          30536
+        ],
+        ".conf-row": [
+          80,
+          1465.8,
+          1280,
+          143.2
+        ],
+        "#map-frame": [
+          80,
+          305,
+          1280,
+          506.3
+        ]
+      },
+      "textColumnOrigins": {
+        "titles": [
+          206.5
+        ],
+        "names": [
+          101
+        ],
+        "meeting": [
+          839.5
+        ],
+        "tiers": [
+          408.5
+        ],
+        "favorites": [
+          1299
+        ],
+        "home": [
+          1294.6
+        ]
+      },
+      "documentOverflow": 0,
+      "reducedMotionPanelAnimations": 0,
+      "controls": {
+        ".wrap": [
+          80,
+          1360,
+          1280,
+          878.1
+        ],
+        "#month-picker": [
+          1131,
+          1249,
+          118,
+          44
+        ],
+        "#field": [
+          732,
+          1034,
+          302,
+          46
+        ],
+        ".view-switch": [
+          1174.5,
+          1360,
+          185.5,
+          52
+        ],
+        "#ai": [
+          297.3,
+          382,
+          84.7,
+          44
+        ],
+        ".summary-tiles": [
+          80,
+          1360,
+          1280,
+          92
+        ],
+        ".summary-tiles button": [
+          80,
+          389.5,
+          309.5,
+          92
+        ],
+        "#row-S017 .row-facts": [
+          101,
+          1343,
+          1242,
+          44
+        ],
+        "#row-S017 .row-facts .fact-abstract": [
+          523,
+          815.5,
+          292.5,
+          20.3
+        ],
+        "#row-S017 .row-facts .home-link": [
+          1294.6,
+          1343,
+          48.4,
+          44
+        ],
+        "#row-S169 .row-head .tier": [
+          408.5,
+          445.5,
+          37,
+          21.7
+        ],
+        "#row-S170 .fact-meeting": [
+          839.5,
+          1237.5,
+          398,
+          20.3
+        ],
+        ".full-name": [
+          101,
+          1343,
+          1242,
+          26.2
+        ],
+        ".row-status": [
+          1050.5,
+          1237.5,
+          187,
+          20.1
+        ]
+      },
+      "tileSymbols": [
+        {
+          "box": [
+            99,
+            116,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            422.5,
+            439.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            746,
+            763,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            1069.5,
+            1086.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        }
+      ],
+      "rowHoverColors": [
+        "color(srgb 1 0.985725 0.929647)",
+        "color(srgb 1 0.964314 0.824118)"
+      ]
+    }
   },
-  "viewport": [
-    {
-      "width": 1440,
-      "overflow": 0,
-      "height": 32057,
-      "geometry": {
-        ".hero": [
-          0,
-          1440,
-          900
-        ],
-        "#calendar": [
-          0,
-          1440,
-          1800
-        ],
-        "#calendar>.wrap": [
-          80,
-          1280,
-          1454
-        ],
-        "#schedule": [
-          0,
-          1440,
-          28457
-        ],
-        "#month-days": [
-          89,
-          610,
-          367
-        ],
-        "#map-frame": [
-          732,
-          628,
-          353
-        ],
-        "#month-events": [
-          80,
-          628,
-          721
-        ],
-        "#country-events": [
-          732,
-          628,
-          264
-        ],
-        ".conf-row": [
-          80,
-          1280,
-          141
-        ],
-        ".live-sheet": [
-          586,
-          519,
-          210
-        ],
-        "footer": [
-          0,
-          1440,
-          900
-        ]
-      },
-      "minContrast": [
-        {
-          "fg": "rgb(83, 96, 89)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.59,
-          "example": "이전"
-        },
-        {
-          "fg": "rgb(36, 104, 64)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.71,
-          "example": "오늘"
-        },
-        {
-          "fg": "rgb(71, 94, 80)",
-          "bg": "rgb(250, 252, 251)",
-          "ratio": 6.83,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(86, 86, 86)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.34,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(71, 86, 77)",
-          "bg": "rgb(246, 250, 247)",
-          "ratio": 7.37,
-          "example": "2026년 12월 7일 월 2"
-        },
-        {
-          "fg": "rgb(68, 89, 76)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.56,
-          "example": "한국 시간 기준"
-        }
+  {
+    "fieldColors": {
+      "clay": 6.94,
+      "slate": 6.86,
+      "teal": 6.6,
+      "amber": 7.13,
+      "rose": 7.19,
+      "olive": 6.82,
+      "blue": 6.61
+    },
+    "width": 1024,
+    "height": 768,
+    "rows": 194,
+    "overflow": 0,
+    "headingFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bodyFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bounds": {
+      "#calendar": [
+        0,
+        0,
+        1024,
+        853.13
       ],
-      "backgrounds": [
-        [
-          "SECTION",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "next-face",
-          "rgb(246, 250, 247)"
-        ],
-        [
-          "calendar",
-          "rgb(255, 255, 255)"
-        ],
-        [
-          "schedule",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "sources",
-          "rgb(248, 250, 248)"
-        ]
-      ]
-    },
-    {
-      "width": 1024,
-      "overflow": 0,
-      "height": 30658,
-      "geometry": {
-        ".hero": [
-          0,
-          1024,
-          768
-        ],
-        "#calendar": [
-          0,
-          1024,
-          1536
-        ],
-        "#calendar>.wrap": [
-          80,
-          864,
-          1284
-        ],
-        "#schedule": [
-          0,
-          1024,
-          27586
-        ],
-        "#month-days": [
-          89,
-          402,
-          494
-        ],
-        "#map-frame": [
-          524,
-          420,
-          293
-        ],
-        "#month-events": [
-          80,
-          420,
-          474
-        ],
-        "#country-events": [
-          524,
-          420,
-          264
-        ],
-        ".conf-row": [
-          80,
-          864,
-          137
-        ],
-        ".live-sheet": [
-          506,
-          409,
-          188
-        ],
-        "footer": [
-          0,
-          1024,
-          768
-        ]
-      },
-      "minContrast": [
-        {
-          "fg": "rgb(83, 96, 89)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.59,
-          "example": "이전"
-        },
-        {
-          "fg": "rgb(36, 104, 64)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.71,
-          "example": "오늘"
-        },
-        {
-          "fg": "rgb(71, 94, 80)",
-          "bg": "rgb(250, 252, 251)",
-          "ratio": 6.83,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(86, 86, 86)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.34,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(71, 86, 77)",
-          "bg": "rgb(246, 250, 247)",
-          "ratio": 7.37,
-          "example": "2026년 12월 7일 월 2"
-        },
-        {
-          "fg": "rgb(68, 89, 76)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.56,
-          "example": "한국 시간 기준"
-        }
-      ],
-      "backgrounds": [
-        [
-          "SECTION",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "next-face",
-          "rgb(246, 250, 247)"
-        ],
-        [
-          "calendar",
-          "rgb(255, 255, 255)"
-        ],
-        [
-          "schedule",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "sources",
-          "rgb(248, 250, 248)"
-        ]
-      ]
-    },
-    {
-      "width": 820,
-      "overflow": 0,
-      "height": 32989,
-      "geometry": {
-        ".hero": [
-          0,
-          820,
-          1180
-        ],
-        "#calendar": [
-          0,
-          820,
-          2360
-        ],
-        "#calendar>.wrap": [
-          48,
-          724,
-          1581
-        ],
-        "#schedule": [
-          0,
-          820,
-          28269
-        ],
-        "#month-days": [
-          57,
-          706,
-          367
-        ],
-        "#map-frame": [
-          48,
-          724,
-          254
-        ],
-        "#month-events": [
-          48,
-          724,
-          288
-        ],
-        "#country-events": [
-          48,
-          724,
-          132
-        ],
-        ".conf-row": [
-          48,
-          724,
-          157
-        ],
-        ".live-sheet": [
-          130,
-          599,
-          218
-        ],
-        "footer": [
-          0,
-          820,
-          1180
-        ]
-      },
-      "minContrast": [
-        {
-          "fg": "rgb(83, 96, 89)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.59,
-          "example": "이전"
-        },
-        {
-          "fg": "rgb(36, 104, 64)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.71,
-          "example": "오늘"
-        },
-        {
-          "fg": "rgb(71, 94, 80)",
-          "bg": "rgb(250, 252, 251)",
-          "ratio": 6.83,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(86, 86, 86)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.34,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(71, 86, 77)",
-          "bg": "rgb(246, 250, 247)",
-          "ratio": 7.37,
-          "example": "2026년 12월 7일 월 2"
-        },
-        {
-          "fg": "rgb(68, 89, 76)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.56,
-          "example": "한국 시간 기준"
-        }
-      ],
-      "backgrounds": [
-        [
-          "SECTION",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "next-face",
-          "rgb(246, 250, 247)"
-        ],
-        [
-          "calendar",
-          "rgb(255, 255, 255)"
-        ],
-        [
-          "schedule",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "sources",
-          "rgb(248, 250, 248)"
-        ]
-      ]
-    },
-    {
-      "width": 768,
-      "overflow": 0,
-      "height": 34012,
-      "geometry": {
-        ".hero": [
-          0,
-          768,
-          1024
-        ],
-        "#calendar": [
-          0,
-          768,
-          2048
-        ],
-        "#calendar>.wrap": [
-          48,
-          672,
-          1554
-        ],
-        "#schedule": [
-          0,
-          768,
-          29916
-        ],
-        "#month-days": [
-          57,
-          654,
-          367
-        ],
-        "#map-frame": [
-          48,
-          672,
-          227
-        ],
-        "#month-events": [
-          48,
-          672,
-          288
-        ],
-        "#country-events": [
-          48,
-          672,
-          132
-        ],
-        ".conf-row": [
-          48,
-          672,
-          157
-        ],
-        ".live-sheet": [
-          124,
-          556,
-          197
-        ],
-        "footer": [
-          0,
-          768,
-          1024
-        ]
-      },
-      "minContrast": [
-        {
-          "fg": "rgb(83, 96, 89)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.59,
-          "example": "이전"
-        },
-        {
-          "fg": "rgb(36, 104, 64)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.71,
-          "example": "오늘"
-        },
-        {
-          "fg": "rgb(71, 94, 80)",
-          "bg": "rgb(250, 252, 251)",
-          "ratio": 6.83,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(86, 86, 86)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.34,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(71, 86, 77)",
-          "bg": "rgb(246, 250, 247)",
-          "ratio": 7.37,
-          "example": "2026년 12월 7일 월 2"
-        },
-        {
-          "fg": "rgb(68, 89, 76)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.56,
-          "example": "한국 시간 기준"
-        }
-      ],
-      "backgrounds": [
-        [
-          "SECTION",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "next-face",
-          "rgb(246, 250, 247)"
-        ],
-        [
-          "calendar",
-          "rgb(255, 255, 255)"
-        ],
-        [
-          "schedule",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "sources",
-          "rgb(248, 250, 248)"
-        ]
-      ]
-    },
-    {
-      "width": 390,
-      "overflow": 0,
-      "height": 57653,
-      "geometry": {
-        ".hero": [
-          0,
-          390,
-          844
-        ],
-        "#calendar": [
-          0,
-          390,
-          1688
-        ],
-        "#calendar>.wrap": [
-          24,
-          342,
-          1648
-        ],
-        "#schedule": [
-          0,
-          390,
-          54277
-        ],
-        "#month-days": [
-          29,
-          332,
-          436
-        ],
-        "#map-frame": [
-          24,
-          342,
-          238
-        ],
-        "#month-events": [
-          24,
-          342,
-          162
-        ],
-        "#country-events": [
-          24,
-          342,
-          88
-        ],
-        ".conf-row": [
-          24,
-          342,
-          288
-        ],
-        ".live-sheet": [
-          63,
-          283,
-          167
-        ],
-        "footer": [
-          0,
-          390,
-          844
-        ]
-      },
-      "minContrast": [
-        {
-          "fg": "rgb(83, 96, 89)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.59,
-          "example": "이전"
-        },
-        {
-          "fg": "rgb(36, 104, 64)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.71,
-          "example": "오늘"
-        },
-        {
-          "fg": "rgb(71, 94, 80)",
-          "bg": "rgb(250, 252, 251)",
-          "ratio": 6.83,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(86, 86, 86)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.34,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(71, 86, 77)",
-          "bg": "rgb(246, 250, 247)",
-          "ratio": 7.37,
-          "example": "2026년 12월 7일 월 2"
-        },
-        {
-          "fg": "rgb(68, 89, 76)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.56,
-          "example": "한국 시간 기준"
-        }
-      ],
-      "backgrounds": [
-        [
-          "SECTION",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "next-face",
-          "rgb(246, 250, 247)"
-        ],
-        [
-          "calendar",
-          "rgb(255, 255, 255)"
-        ],
-        [
-          "schedule",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "sources",
-          "rgb(248, 250, 248)"
-        ]
-      ]
-    },
-    {
-      "width": 320,
-      "overflow": 0,
-      "height": 61420,
-      "geometry": {
-        ".hero": [
-          0,
-          320,
-          800
-        ],
-        "#calendar": [
-          0,
-          320,
-          1604
-        ],
-        "#calendar>.wrap": [
-          24,
-          272,
-          1564
-        ],
-        "#schedule": [
-          0,
-          320,
-          58143
-        ],
-        "#month-days": [
-          29,
-          262,
-          351
-        ],
-        "#map-frame": [
-          24,
-          272,
-          190
-        ],
-        "#month-events": [
-          24,
-          272,
-          182
-        ],
-        "#country-events": [
-          24,
-          272,
-          88
-        ],
-        ".conf-row": [
-          24,
-          272,
-          314
-        ],
-        ".live-sheet": [
-          55,
-          225,
-          167
-        ],
-        "footer": [
-          0,
-          320,
-          873
-        ]
-      },
-      "minContrast": [
-        {
-          "fg": "rgb(83, 96, 89)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.59,
-          "example": "이전"
-        },
-        {
-          "fg": "rgb(36, 104, 64)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 6.71,
-          "example": "오늘"
-        },
-        {
-          "fg": "rgb(71, 94, 80)",
-          "bg": "rgb(250, 252, 251)",
-          "ratio": 6.83,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(86, 86, 86)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.34,
-          "example": "일"
-        },
-        {
-          "fg": "rgb(71, 86, 77)",
-          "bg": "rgb(246, 250, 247)",
-          "ratio": 7.37,
-          "example": "2026년 12월 7일 월 2"
-        },
-        {
-          "fg": "rgb(68, 89, 76)",
-          "bg": "rgb(255, 255, 255)",
-          "ratio": 7.56,
-          "example": "한국 시간 기준"
-        }
-      ],
-      "backgrounds": [
-        [
-          "SECTION",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "next-face",
-          "rgb(246, 250, 247)"
-        ],
-        [
-          "calendar",
-          "rgb(255, 255, 255)"
-        ],
-        [
-          "schedule",
-          "rgba(0, 0, 0, 0)"
-        ],
-        [
-          "sources",
-          "rgb(248, 250, 248)"
-        ]
-      ]
-    }
-  ],
-  "browser": [
-    {
-      "map": {
-        "mapped": 59,
-        "countries": 25,
-        "withoutHost": 134,
-        "mode": "hover and keyboard"
-      },
-      "width": 1440,
-      "visibleRows": 194,
-      "fullNames": 194,
-      "fields": 194,
-      "homeLinks": 194,
-      "openGroups": 7,
-      "current": {
-        "month": "2026-12",
-        "data": 33,
-        "grid": 33,
-        "list": 33
-      },
-      "other": {
-        "month": "2027-01",
-        "data": 40,
-        "grid": 40,
-        "list": 40
-      }
-    },
-    {
-      "map": {
-        "mapped": 59,
-        "countries": 25,
-        "withoutHost": 134,
-        "mode": "touch and keyboard"
-      },
-      "width": 390,
-      "visibleRows": 194,
-      "fullNames": 194,
-      "fields": 194,
-      "homeLinks": 194,
-      "openGroups": 7,
-      "current": {
-        "month": "2026-12",
-        "data": 33,
-        "grid": 33,
-        "list": 33
-      },
-      "other": {
-        "month": "2027-01",
-        "data": 40,
-        "grid": 40,
-        "list": 40
-      }
-    }
-  ],
-  "titleStress": [
-    {
-      "width": 320,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 321,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 322,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 323,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 324,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 325,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 326,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 327,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 328,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 329,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 330,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 331,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 332,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 333,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 334,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 335,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 336,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 337,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 338,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 339,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 340,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 341,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 342,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 343,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 344,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 345,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 346,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 347,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 348,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 349,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 350,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 351,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 352,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 353,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 354,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 355,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 356,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 357,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 358,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 359,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 360,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 361,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 362,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 363,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 364,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 365,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 366,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 367,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 368,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 369,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 370,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 371,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 372,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 373,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 374,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 375,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 376,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 377,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 378,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 379,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 380,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 381,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 382,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 383,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 384,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 385,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 386,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 387,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 388,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 389,
-      "lines": 2,
-      "clipped": false
-    },
-    {
-      "width": 390,
-      "lines": 2,
-      "clipped": false
-    }
-  ],
-  "counters": [
-    {
-      "width": 1440,
-      "values": [
-        {
-          "value": "194",
-          "accessible": "194"
-        },
-        {
-          "value": "45",
-          "accessible": "45"
-        }
-      ]
-    },
-    {
-      "width": 1024,
-      "values": [
-        {
-          "value": "194",
-          "accessible": "194"
-        },
-        {
-          "value": "45",
-          "accessible": "45"
-        }
-      ]
-    },
-    {
-      "width": 820,
-      "values": [
-        {
-          "value": "194",
-          "accessible": "194"
-        },
-        {
-          "value": "45",
-          "accessible": "45"
-        }
-      ]
-    },
-    {
-      "width": 768,
-      "values": [
-        {
-          "value": "194",
-          "accessible": "194"
-        },
-        {
-          "value": "45",
-          "accessible": "45"
-        }
-      ]
-    },
-    {
-      "width": 390,
-      "values": [
-        {
-          "value": "194",
-          "accessible": "194"
-        },
-        {
-          "value": "45",
-          "accessible": "45"
-        }
-      ]
-    }
-  ],
-  "rowAndEffect": [
-    {
-      "width": 1440,
-      "geom": {
-        "count": 194,
-        "overlap": [],
-        "clip": []
-      },
-      "pause": {
-        "buttons": 1,
-        "drawsWhilePaused": 0,
-        "pauseLabel": "화면 움직임 재생",
-        "drawsAfterPlay": 73,
-        "playLabel": "화면 움직임 일시정지"
-      }
-    },
-    {
-      "width": 1024,
-      "geom": {
-        "count": 194,
-        "overlap": [],
-        "clip": []
-      },
-      "pause": {
-        "buttons": 1,
-        "drawsWhilePaused": 0,
-        "pauseLabel": "화면 움직임 재생",
-        "drawsAfterPlay": 73,
-        "playLabel": "화면 움직임 일시정지"
-      }
-    },
-    {
-      "width": 820,
-      "geom": {
-        "count": 194,
-        "overlap": [],
-        "clip": []
-      },
-      "pause": {
-        "buttons": 1,
-        "drawsWhilePaused": 0,
-        "pauseLabel": "화면 움직임 재생",
-        "drawsAfterPlay": 73,
-        "playLabel": "화면 움직임 일시정지"
-      }
-    },
-    {
-      "width": 768,
-      "geom": {
-        "count": 194,
-        "overlap": [],
-        "clip": []
-      },
-      "pause": {
-        "buttons": 1,
-        "drawsWhilePaused": 0,
-        "pauseLabel": "화면 움직임 재생",
-        "drawsAfterPlay": 74,
-        "playLabel": "화면 움직임 일시정지"
-      }
-    },
-    {
-      "width": 390,
-      "geom": {
-        "count": 194,
-        "overlap": [],
-        "clip": []
-      },
-      "pause": {
-        "buttons": 0
-      }
-    }
-  ],
-  "heroBounds": [
-    {
-      "width": 1440,
-      "collage": [
-        514.7,
-        1142.7
-      ],
-      "container": [
+      ".mast": [
         80,
-        1360
+        0,
+        864,
+        65
       ],
-      "grid": [
-        569.90625,
-        987.921875
-      ],
-      "firstAndSeventh": [
-        569.90625,
-        987.921875
-      ],
-      "sevenWidths": [
-        59.7,
-        59.72,
-        59.72,
-        59.72,
-        59.72,
-        59.72,
-        59.72
-      ],
-      "weeklyHead": [
-        575.4,
-        982.4
-      ],
-      "weeklyCount": [
-        962.4,
-        982.4
-      ],
-      "weeklyRow": [
-        575.4,
-        982.4
-      ],
-      "weeklyName": [
-        575.4,
-        609.4
-      ],
-      "nextGroups": [
-        [
-          "SPAN",
-          603.1
-        ],
-        [
-          "BUTTON",
-          603.1
-        ],
-        [
-          "P",
-          603.1
-        ],
-        [
-          "STRONG",
-          603.1
-        ],
-        [
-          "SMALL",
-          603.1
-        ]
-      ]
-    },
-    {
-      "width": 1024,
-      "collage": [
-        450,
-        944
-      ],
-      "container": [
+      "#month-days": [
         80,
-        944
+        316,
+        864,
+        486.98
       ],
-      "grid": [
-        493.65625,
-        822.078125
+      "#calendar-title": [
+        80,
+        243.88,
+        158.17,
+        36.23
       ],
-      "firstAndSeventh": [
-        493.65625,
-        822.078125
+      "#map-section": [
+        80,
+        232,
+        864,
+        605.13
       ],
-      "sevenWidths": [
-        46.91,
-        46.92,
-        46.92,
-        46.91,
-        46.92,
-        46.92,
-        46.92
+      "#map-frame": [
+        80,
+        305,
+        864,
+        465.33
       ],
-      "weeklyHead": [
-        498,
-        817.7
+      "#world-map": [
+        81,
+        306,
+        862,
+        463.33
       ],
-      "weeklyCount": [
-        797.7,
-        817.7
+      "#schedule": [
+        0,
+        853.13,
+        1024,
+        31972.69
       ],
-      "weeklyRow": [
-        498,
-        817.7
+      ".full-name": [
+        101,
+        1466.45,
+        826,
+        21.59
       ],
-      "weeklyName": [
-        498,
-        528.7
+      "#row-S170 .fact-meeting": [
+        596.83,
+        2820.94,
+        259.33,
+        20.3
       ],
-      "nextGroups": [
-        [
-          "SPAN",
-          519.8
-        ],
-        [
-          "BUTTON",
-          519.8
-        ],
-        [
-          "P",
-          519.8
-        ],
-        [
-          "STRONG",
-          519.8
-        ],
-        [
-          "SMALL",
-          519.8
-        ]
+      "#row-S169 .row-head .tier": [
+        323.19,
+        32173.59,
+        37,
+        21.69
       ]
     },
-    {
-      "width": 820,
-      "collage": [
-        48,
-        772
-      ],
-      "container": [
-        48,
-        772
-      ],
-      "grid": [
-        111.546875,
-        593.765625
-      ],
-      "firstAndSeventh": [
-        111.546875,
-        593.75
-      ],
-      "sevenWidths": [
-        68.88,
-        68.89,
-        68.89,
-        68.89,
-        68.89,
-        68.89,
-        68.88
-      ],
-      "weeklyHead": [
-        117.9,
-        587.4
-      ],
-      "weeklyCount": [
-        567.3,
-        587.4
-      ],
-      "weeklyRow": [
-        117.9,
-        587.4
-      ],
-      "weeklyName": [
-        117.9,
-        157.1
-      ],
-      "nextGroups": [
-        [
-          "SPAN",
-          149.8
-        ],
-        [
-          "BUTTON",
-          149.8
-        ],
-        [
-          "P",
-          149.8
-        ],
-        [
-          "STRONG",
-          149.8
-        ],
-        [
-          "SMALL",
-          149.8
-        ]
-      ]
+    "tierX": [
+      323.19
+    ],
+    "meetingX": [
+      596.83
+    ],
+    "bands": {
+      "week-abstract": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 8.09
+      },
+      "month-abstract": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 7.37
+      },
+      "month": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 241, 186)",
+        "ratio": 6.51
+      },
+      "week": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 235, 232)",
+        "ratio": 7.05
+      },
+      "two-months": {
+        "fg": "rgb(54, 83, 42)",
+        "bg": "rgb(230, 240, 209)",
+        "ratio": 7.31
+      },
+      "later": {
+        "fg": "rgb(73, 85, 101)",
+        "bg": "rgb(234, 240, 243)",
+        "ratio": 6.59
+      },
+      "inactive": {
+        "fg": "rgb(90, 99, 92)",
+        "bg": "rgb(241, 243, 239)",
+        "ratio": 5.57
+      }
     },
-    {
-      "width": 768,
-      "collage": [
-        48,
-        720
-      ],
-      "container": [
-        48,
-        720
-      ],
-      "grid": [
-        107.046875,
-        554.5
-      ],
-      "firstAndSeventh": [
-        107.046875,
-        554.5
-      ],
-      "sevenWidths": [
-        63.92,
-        63.92,
-        63.92,
-        63.92,
-        63.92,
-        63.92,
-        63.92
-      ],
-      "weeklyHead": [
-        113,
-        548.6
-      ],
-      "weeklyCount": [
-        528.5,
-        548.6
-      ],
-      "weeklyRow": [
-        113,
-        548.6
-      ],
-      "weeklyName": [
-        113,
-        149.3
-      ],
-      "nextGroups": [
-        [
-          "SPAN",
-          142.5
+    "alignment": {
+      "rows": 194,
+      "rowOverlapsOrClipping": [],
+      "cardOverflows": [],
+      "cardColumns": "425px 425px",
+      "outerBounds": {
+        ".summary-tiles": [
+          80,
+          72,
+          864,
+          92
         ],
-        [
-          "BUTTON",
-          142.5
+        ".panel-stack": [
+          80,
+          232,
+          864,
+          605.1
         ],
-        [
-          "P",
-          142.5
+        "#month-days": [
+          80,
+          316,
+          864,
+          487
         ],
-        [
-          "STRONG",
-          142.5
+        ".filters": [
+          80,
+          1026.4,
+          864,
+          235.1
         ],
-        [
-          "SMALL",
-          142.5
+        ".results-head": [
+          80,
+          1285.5,
+          864,
+          52
+        ],
+        "#rows": [
+          80,
+          1361.5,
+          864,
+          31392.4
+        ],
+        ".conf-row": [
+          80,
+          1409.5,
+          864,
+          155.5
+        ],
+        "#map-frame": [
+          80,
+          305,
+          864,
+          465.3
         ]
-      ]
-    },
-    {
-      "width": 390,
-      "collage": [
-        24,
-        366
-      ],
-      "container": [
-        24,
-        366
-      ],
-      "grid": [
-        57.515625,
-        281.3125
-      ],
-      "firstAndSeventh": [
-        57.515625,
-        281.296875
-      ],
-      "sevenWidths": [
-        31.97,
-        31.97,
-        31.97,
-        31.97,
-        31.97,
-        31.97,
-        31.97
-      ],
-      "weeklyHead": [
-        57.5,
-        281.3
-      ],
-      "weeklyCount": [
-        261.3,
-        281.3
-      ],
-      "weeklyRow": [
-        57.5,
-        281.3
-      ],
-      "weeklyName": [
-        57.5,
-        88.2
-      ],
-      "nextGroups": [
-        [
-          "SPAN",
-          77.6
+      },
+      "textColumnOrigins": {
+        "titles": [
+          171.8
         ],
-        [
-          "BUTTON",
-          77.6
+        "names": [
+          101
         ],
-        [
-          "P",
-          77.6
+        "meeting": [
+          596.8
         ],
-        [
-          "STRONG",
-          77.6
+        "tiers": [
+          323.2
         ],
-        [
-          "SMALL",
-          77.6
+        "favorites": [
+          883
+        ],
+        "home": [
+          880.2
         ]
+      },
+      "documentOverflow": 0,
+      "reducedMotionPanelAnimations": 0,
+      "controls": {
+        ".wrap": [
+          80,
+          944,
+          864,
+          837.1
+        ],
+        "#month-picker": [
+          715,
+          833,
+          118,
+          44
+        ],
+        "#field": [
+          524,
+          722,
+          198,
+          46
+        ],
+        ".view-switch": [
+          758.5,
+          944,
+          185.5,
+          52
+        ],
+        "#ai": [
+          228,
+          278,
+          50,
+          45.4
+        ],
+        ".summary-tiles": [
+          80,
+          944,
+          864,
+          92
+        ],
+        ".summary-tiles button": [
+          80,
+          285.5,
+          205.5,
+          92
+        ],
+        "#row-S017 .row-facts": [
+          101,
+          927,
+          826,
+          60.9
+        ],
+        "#row-S017 .row-facts .fact-abstract": [
+          455.2,
+          572.8,
+          117.7,
+          60.9
+        ],
+        "#row-S017 .row-facts .home-link": [
+          880.2,
+          928.6,
+          48.4,
+          44
+        ],
+        "#row-S169 .row-head .tier": [
+          323.2,
+          360.2,
+          37,
+          21.7
+        ],
+        "#row-S170 .fact-meeting": [
+          596.8,
+          856.2,
+          259.3,
+          20.3
+        ],
+        ".full-name": [
+          101,
+          927,
+          826,
+          21.6
+        ],
+        ".row-status": [
+          738.5,
+          856.2,
+          117.7,
+          20.1
+        ]
+      },
+      "tileSymbols": [
+        {
+          "box": [
+            99,
+            116,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            318.5,
+            335.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            538,
+            555,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            757.5,
+            774.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        }
+      ],
+      "rowHoverColors": [
+        "color(srgb 1 0.985725 0.929647)",
+        "color(srgb 1 0.964314 0.824118)"
       ]
     }
-  ]
-}
+  },
+  {
+    "fieldColors": {
+      "clay": 6.94,
+      "slate": 6.86,
+      "teal": 6.6,
+      "amber": 7.13,
+      "rose": 7.19,
+      "olive": 6.82,
+      "blue": 6.61
+    },
+    "width": 820,
+    "height": 1180,
+    "rows": 194,
+    "overflow": 0,
+    "headingFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bodyFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bounds": {
+      "#calendar": [
+        0,
+        0,
+        820,
+        1180
+      ],
+      ".mast": [
+        48,
+        0,
+        724,
+        65
+      ],
+      "#month-days": [
+        48,
+        316,
+        724,
+        664.06
+      ],
+      "#calendar-title": [
+        48,
+        244.3,
+        154.47,
+        35.39
+      ],
+      "#map-section": [
+        48,
+        232,
+        724,
+        782.2
+      ],
+      "#map-frame": [
+        48,
+        305,
+        724,
+        642.41
+      ],
+      "#world-map": [
+        49,
+        306,
+        722,
+        640.41
+      ],
+      "#schedule": [
+        0,
+        1180,
+        820,
+        40747.97
+      ],
+      ".full-name": [
+        69,
+        1813.3,
+        686,
+        21.59
+      ],
+      "#row-S170 .fact-meeting": [
+        69,
+        3506.44,
+        331,
+        20.3
+      ],
+      "#row-S169 .row-head .tier": [
+        286.19,
+        41062,
+        37,
+        21.69
+      ]
+    },
+    "tierX": [
+      286.19
+    ],
+    "meetingX": [
+      69
+    ],
+    "bands": {
+      "week-abstract": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 8.09
+      },
+      "month-abstract": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 7.37
+      },
+      "month": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 241, 186)",
+        "ratio": 6.51
+      },
+      "week": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 235, 232)",
+        "ratio": 7.05
+      },
+      "two-months": {
+        "fg": "rgb(54, 83, 42)",
+        "bg": "rgb(230, 240, 209)",
+        "ratio": 7.31
+      },
+      "later": {
+        "fg": "rgb(73, 85, 101)",
+        "bg": "rgb(234, 240, 243)",
+        "ratio": 6.59
+      },
+      "inactive": {
+        "fg": "rgb(90, 99, 92)",
+        "bg": "rgb(241, 243, 239)",
+        "ratio": 5.57
+      }
+    },
+    "alignment": {
+      "rows": 194,
+      "rowOverlapsOrClipping": [],
+      "cardOverflows": [],
+      "cardColumns": "355px 355px",
+      "outerBounds": {
+        ".summary-tiles": [
+          48,
+          72,
+          724,
+          92
+        ],
+        ".panel-stack": [
+          48,
+          232,
+          724,
+          782.2
+        ],
+        "#month-days": [
+          48,
+          316,
+          724,
+          664.1
+        ],
+        ".filters": [
+          48,
+          1349.1,
+          724,
+          235.1
+        ],
+        ".results-head": [
+          48,
+          1608.2,
+          724,
+          52
+        ],
+        "#rows": [
+          48,
+          1684.2,
+          724,
+          40171.8
+        ],
+        ".conf-row": [
+          48,
+          1732.2,
+          724,
+          192
+        ],
+        "#map-frame": [
+          48,
+          305,
+          724,
+          642.4
+        ]
+      },
+      "textColumnOrigins": {
+        "titles": [
+          147
+        ],
+        "names": [
+          69
+        ],
+        "meeting": [
+          69
+        ],
+        "tiers": [
+          286.2
+        ],
+        "favorites": [
+          711
+        ],
+        "home": [
+          706.6
+        ]
+      },
+      "documentOverflow": 0,
+      "reducedMotionPanelAnimations": 0,
+      "controls": {
+        ".wrap": [
+          48,
+          772,
+          724,
+          1014.2
+        ],
+        "#month-picker": [
+          543,
+          661,
+          118,
+          44
+        ],
+        "#field": [
+          422,
+          585,
+          163,
+          46
+        ],
+        ".view-switch": [
+          586.5,
+          772,
+          185.5,
+          52
+        ],
+        "#ai": [
+          178.3,
+          222.3,
+          44,
+          45.4
+        ],
+        ".summary-tiles": [
+          48,
+          772,
+          724,
+          92
+        ],
+        ".summary-tiles button": [
+          48,
+          218.5,
+          170.5,
+          92
+        ],
+        "#row-S017 .row-facts": [
+          69,
+          755,
+          686,
+          73.3
+        ],
+        "#row-S017 .row-facts .fact-abstract": [
+          424,
+          755,
+          331,
+          20.3
+        ],
+        "#row-S017 .row-facts .home-link": [
+          706.6,
+          755,
+          48.4,
+          44
+        ],
+        "#row-S169 .row-head .tier": [
+          286.2,
+          323.2,
+          37,
+          21.7
+        ],
+        "#row-S170 .fact-meeting": [
+          69,
+          400,
+          331,
+          20.3
+        ],
+        ".full-name": [
+          69,
+          755,
+          686,
+          21.6
+        ],
+        ".row-status": [
+          69,
+          755,
+          686,
+          20.1
+        ]
+      },
+      "tileSymbols": [
+        {
+          "box": [
+            67,
+            84,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            251.5,
+            268.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            436,
+            453,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            620.5,
+            637.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        }
+      ],
+      "rowHoverColors": [
+        "color(srgb 1 0.985725 0.929647)",
+        "color(srgb 1 0.964314 0.824118)"
+      ]
+    }
+  },
+  {
+    "fieldColors": {
+      "clay": 6.94,
+      "slate": 6.86,
+      "teal": 6.6,
+      "amber": 7.13,
+      "rose": 7.19,
+      "olive": 6.82,
+      "blue": 6.61
+    },
+    "width": 768,
+    "height": 1024,
+    "rows": 194,
+    "overflow": 0,
+    "headingFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bodyFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bounds": {
+      "#calendar": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      ".mast": [
+        48,
+        0,
+        672,
+        65
+      ],
+      "#month-days": [
+        48,
+        316,
+        672,
+        654.13
+      ],
+      "#calendar-title": [
+        48,
+        244.3,
+        154.47,
+        35.39
+      ],
+      "#map-section": [
+        48,
+        232,
+        672,
+        772.27
+      ],
+      "#map-frame": [
+        48,
+        305,
+        672,
+        632.47
+      ],
+      "#world-map": [
+        49,
+        306,
+        670,
+        630.47
+      ],
+      "#schedule": [
+        0,
+        1024,
+        768,
+        40940.53
+      ],
+      ".full-name": [
+        69,
+        1657.3,
+        634,
+        21.59
+      ],
+      "#row-S170 .fact-meeting": [
+        69,
+        3353.94,
+        305,
+        20.3
+      ],
+      "#row-S169 .row-head .tier": [
+        277.88,
+        41076.97,
+        37,
+        21.69
+      ]
+    },
+    "tierX": [
+      277.88
+    ],
+    "meetingX": [
+      69
+    ],
+    "bands": {
+      "week-abstract": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 8.09
+      },
+      "month-abstract": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 7.37
+      },
+      "month": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 241, 186)",
+        "ratio": 6.51
+      },
+      "week": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 235, 232)",
+        "ratio": 7.05
+      },
+      "two-months": {
+        "fg": "rgb(54, 83, 42)",
+        "bg": "rgb(230, 240, 209)",
+        "ratio": 7.31
+      },
+      "later": {
+        "fg": "rgb(73, 85, 101)",
+        "bg": "rgb(234, 240, 243)",
+        "ratio": 6.59
+      },
+      "inactive": {
+        "fg": "rgb(90, 99, 92)",
+        "bg": "rgb(241, 243, 239)",
+        "ratio": 5.57
+      }
+    },
+    "alignment": {
+      "rows": 194,
+      "rowOverlapsOrClipping": [],
+      "cardOverflows": [],
+      "cardColumns": "329px 329px",
+      "outerBounds": {
+        ".summary-tiles": [
+          48,
+          72,
+          672,
+          92
+        ],
+        ".panel-stack": [
+          48,
+          232,
+          672,
+          772.3
+        ],
+        "#month-days": [
+          48,
+          316,
+          672,
+          654.1
+        ],
+        ".filters": [
+          48,
+          1193.1,
+          672,
+          235.1
+        ],
+        ".results-head": [
+          48,
+          1452.2,
+          672,
+          52
+        ],
+        "#rows": [
+          48,
+          1528.2,
+          672,
+          40364.4
+        ],
+        ".conf-row": [
+          48,
+          1576.2,
+          672,
+          192
+        ],
+        "#map-frame": [
+          48,
+          305,
+          672,
+          632.5
+        ]
+      },
+      "textColumnOrigins": {
+        "titles": [
+          147
+        ],
+        "names": [
+          69
+        ],
+        "meeting": [
+          69
+        ],
+        "tiers": [
+          277.9
+        ],
+        "favorites": [
+          659
+        ],
+        "home": [
+          654.6
+        ]
+      },
+      "documentOverflow": 0,
+      "reducedMotionPanelAnimations": 0,
+      "controls": {
+        ".wrap": [
+          48,
+          720,
+          672,
+          1004.3
+        ],
+        "#month-picker": [
+          491,
+          609,
+          118,
+          44
+        ],
+        "#field": [
+          396,
+          546,
+          150,
+          46
+        ],
+        ".view-switch": [
+          534.5,
+          720,
+          185.5,
+          52
+        ],
+        "#ai": [
+          174,
+          218,
+          44,
+          45.4
+        ],
+        ".summary-tiles": [
+          48,
+          720,
+          672,
+          92
+        ],
+        ".summary-tiles button": [
+          48,
+          205.5,
+          157.5,
+          92
+        ],
+        "#row-S017 .row-facts": [
+          69,
+          703,
+          634,
+          73.3
+        ],
+        "#row-S017 .row-facts .fact-abstract": [
+          398,
+          703,
+          305,
+          20.3
+        ],
+        "#row-S017 .row-facts .home-link": [
+          654.6,
+          703,
+          48.4,
+          44
+        ],
+        "#row-S169 .row-head .tier": [
+          277.9,
+          314.9,
+          37,
+          21.7
+        ],
+        "#row-S170 .fact-meeting": [
+          69,
+          374,
+          305,
+          20.3
+        ],
+        ".full-name": [
+          69,
+          703,
+          634,
+          21.6
+        ],
+        ".row-status": [
+          69,
+          703,
+          634,
+          20.1
+        ]
+      },
+      "tileSymbols": [
+        {
+          "box": [
+            67,
+            84,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            238.5,
+            255.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            410,
+            427,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            581.5,
+            598.5,
+            17,
+            17
+          ],
+          "paths": 1,
+          "circle": 1
+        }
+      ],
+      "rowHoverColors": [
+        "color(srgb 1 0.985725 0.929647)",
+        "color(srgb 1 0.964314 0.824118)"
+      ]
+    }
+  },
+  {
+    "fieldColors": {
+      "clay": 6.94,
+      "slate": 6.86,
+      "teal": 6.6,
+      "amber": 7.13,
+      "rose": 7.19,
+      "olive": 6.82,
+      "blue": 6.61
+    },
+    "width": 390,
+    "height": 844,
+    "rows": 194,
+    "overflow": 0,
+    "headingFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bodyFont": "\"Deadline Sans\", system-ui, sans-serif",
+    "bounds": {
+      "#calendar": [
+        0,
+        0,
+        390,
+        844
+      ],
+      ".mast": [
+        24,
+        0,
+        342,
+        65
+      ],
+      "#month-days": [
+        24,
+        357.14,
+        342,
+        392.77
+      ],
+      "#calendar-title": [
+        24,
+        241.75,
+        154.47,
+        35.39
+      ],
+      "#map-section": [
+        24,
+        225.75,
+        342,
+        601.23
+      ],
+      "#map-frame": [
+        24,
+        339.34,
+        342,
+        404.05
+      ],
+      "#world-map": [
+        25,
+        340.34,
+        340,
+        370
+      ],
+      "#schedule": [
+        0,
+        844,
+        390,
+        53653.58
+      ],
+      ".full-name": [
+        38,
+        1599.47,
+        318,
+        43.19
+      ],
+      "#row-S170 .fact-meeting": [
+        38,
+        3998.92,
+        210.47,
+        20.3
+      ],
+      "#row-S169 .row-head .tier": [
+        276,
+        53514.91,
+        27.2,
+        20.14
+      ]
+    },
+    "tierX": [
+      276
+    ],
+    "meetingX": [
+      38
+    ],
+    "bands": {
+      "month": {
+        "fg": "rgb(113, 80, 0)",
+        "bg": "rgb(255, 241, 186)",
+        "ratio": 6.51
+      },
+      "week": {
+        "fg": "rgb(146, 43, 38)",
+        "bg": "rgb(255, 235, 232)",
+        "ratio": 7.05
+      },
+      "two-months": {
+        "fg": "rgb(54, 83, 42)",
+        "bg": "rgb(230, 240, 209)",
+        "ratio": 7.31
+      },
+      "later": {
+        "fg": "rgb(73, 85, 101)",
+        "bg": "rgb(234, 240, 243)",
+        "ratio": 6.59
+      },
+      "inactive": {
+        "fg": "rgb(90, 99, 92)",
+        "bg": "rgb(241, 243, 239)",
+        "ratio": 5.57
+      }
+    },
+    "alignment": {
+      "rows": 194,
+      "rowOverlapsOrClipping": [],
+      "cardOverflows": [],
+      "cardColumns": "342px",
+      "outerBounds": {
+        ".summary-tiles": [
+          24,
+          77,
+          342,
+          78.8
+        ],
+        ".panel-stack": [
+          24,
+          225.8,
+          342,
+          601.2
+        ],
+        "#month-days": [
+          24,
+          357.1,
+          342,
+          392.8
+        ],
+        ".filters": [
+          24,
+          998.3,
+          342,
+          342.6
+        ],
+        ".results-head": [
+          24,
+          1364.8,
+          342,
+          52
+        ],
+        "#rows": [
+          24,
+          1440.8,
+          342,
+          53008.7
+        ],
+        ".conf-row": [
+          24,
+          1488.8,
+          342,
+          289.7
+        ],
+        "#map-frame": [
+          24,
+          339.3,
+          342,
+          404
+        ]
+      },
+      "textColumnOrigins": {
+        "titles": [
+          119.5
+        ],
+        "names": [
+          38
+        ],
+        "meeting": [
+          38
+        ],
+        "tiers": [
+          276
+        ],
+        "favorites": [
+          312
+        ],
+        "home": [
+          38
+        ]
+      },
+      "documentOverflow": 0,
+      "reducedMotionPanelAnimations": 0,
+      "controls": {
+        ".wrap": [
+          24,
+          366,
+          342,
+          827
+        ],
+        "#month-picker": [
+          70,
+          184,
+          114,
+          44
+        ],
+        "#field": [
+          24,
+          191,
+          167,
+          46
+        ],
+        ".view-switch": [
+          199,
+          366,
+          167,
+          52
+        ],
+        "#ai": [
+          199,
+          366,
+          167,
+          44
+        ],
+        ".summary-tiles": [
+          24,
+          366,
+          342,
+          78.8
+        ],
+        ".summary-tiles button": [
+          24,
+          105.8,
+          81.8,
+          78.8
+        ],
+        "#row-S017 .row-facts": [
+          38,
+          356,
+          318,
+          116.9
+        ],
+        "#row-S017 .row-facts .fact-abstract": [
+          38,
+          276,
+          238,
+          20.3
+        ],
+        "#row-S017 .row-facts .home-link": [
+          38,
+          86.4,
+          48.4,
+          44
+        ],
+        "#row-S169 .row-head .tier": [
+          276,
+          303.2,
+          27.2,
+          20.1
+        ],
+        "#row-S170 .fact-meeting": [
+          38,
+          248.5,
+          210.5,
+          20.3
+        ],
+        ".full-name": [
+          38,
+          356,
+          318,
+          43.2
+        ],
+        ".row-status": [
+          38,
+          356,
+          318,
+          20.1
+        ]
+      },
+      "tileSymbols": [
+        {
+          "box": [
+            31,
+            43,
+            12,
+            12
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            117.8,
+            129.8,
+            12,
+            12
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            204.5,
+            216.5,
+            12,
+            12
+          ],
+          "paths": 1,
+          "circle": 1
+        },
+        {
+          "box": [
+            291.3,
+            303.3,
+            12,
+            12
+          ],
+          "paths": 1,
+          "circle": 1
+        }
+      ],
+      "rowHoverColors": [
+        "color(srgb 1 0.985725 0.929647)",
+        "color(srgb 1 0.964314 0.824118)"
+      ]
+    }
+  }
+]

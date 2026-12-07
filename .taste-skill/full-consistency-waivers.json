@@ -1,5 +1,5 @@
 {
-  "scope": "다섯 폭에서 현재 재현된 기존 면제",
+  "scope": "다섯 폭 전체 검사에 대한 검토 기록. gate.mjs의 공식 면제는 waivers.json 다섯 건이며, 공식 OPEN은 그대로 공개한다.",
   "evidence": "docs/design-measurements.json",
   "findings": [
     {
@@ -7,279 +7,590 @@
       "check": "cut-text",
       "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
       "text": "2",
-      "message": "cut 43px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "waived",
-      "reason": "회전 숫자가 제자리에서 표시되도록 주변 자릿수를 잘라내는 기존 counter-rolls 모션이다."
+      "message": "cut 44px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
+      "observedAt": 1440,
+      "review": "reviewed",
+      "reason": "푸터 두 카운터에서 접근성 이름 194와 45가 완성된 가시 숫자와 일치했다. 한 자리 창이 잘라내는 대상은 움직이는 숫자띠의 이웃 숫자다."
     },
     {
       "width": 1440,
-      "check": "loop-pause",
-      "target": "div#collage",
-      "text": "2026년 12월 전체 달력 보기 일 월 화 수 목 금 토 1 2 3 4 5 6 7 8",
-      "message": "still moving 6 s after it came on screen (1.9% of it changed in 2.6 s), with no pause button",
-      "review": "waived",
-      "reason": "실제 히어로 정지 단추를 누르고 7.5초 동안 WebGL draw 호출이 0회였고, 재생 후 1.2초 안에 호출이 재개됐다."
+      "check": "card-visual",
+      "target": "section#calendar > div.wrap > div.summary-tiles",
+      "text": "전체 학회 194 접수 진행·예정 55 30일 이내 마감 15 7일 이내 마감 7",
+      "message": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+      "observedAt": 1440,
+      "review": "gate-open",
+      "reason": "숫자와 라벨을 누르는 요약 타일 4개다. 브라우저에서 네 버튼에 실제 SVG가 있었고 이 폭의 첫 아이콘은 17×17px였다. 각 SVG의 색 점 안에 타일별 기호가 그려진다."
+    },
+    {
+      "width": 1440,
+      "check": "cta",
+      "target": "section#calendar",
+      "text": "",
+      "message": "the hero has no button (the nav's does not count)",
+      "observedAt": 1440,
+      "review": "reviewed",
+      "reason": "요청한 첫 화면은 실제 숫자 필터 4개와 달력·위치 탭 2개다. 별도의 소개 버튼을 요구하는 히어로 검사다. 공개 브라우저에서 타일과 탭을 실제로 눌렀다."
     },
     {
       "width": 1440,
       "check": "section-height",
       "target": "section#schedule",
-      "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
-      "message": "the section is 28457px tall (31.6 screens), 26657px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60",
+      "message": "the section is 31126px tall (34.6 screens), 29326px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "observedAt": 1440,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 1440,
       "check": "section-height",
       "target": "footer#sources",
-      "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
-      "message": "the section starts at 31157px, 343px above the screen grid (35 x 900px): sections start on whole screens (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "the section starts at 32026px, 374px above the screen grid (36 x 900px): sections start on whole screens (SR-2)",
+      "observedAt": 1440,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 1440,
       "check": "one-section",
       "target": "div.closing__cta.close--word > div.section-head--split > div > h2",
       "text": "마감 자료 출처",
-      "message": "the screen at scroll 30600px (stride 34) shows 343px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "waived",
-      "reason": "학회 목록 끝과 출처가 같은 화면에 들어온다."
+      "message": "the screen at scroll 31500px (stride 35) shows 374px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "observedAt": 1440,
+      "review": "gate-open",
+      "reason": "펼친 학회 목록 아래 출처가 바로 이어지거나, 실제 월간 달력 아래 필터가 시작된다. 사용자가 지정한 연속 스크롤 화면이다. 겹친 요소나 잘린 텍스트는 없었다."
+    },
+    {
+      "width": 1440,
+      "check": "one-heading",
+      "target": "h2#calendar-title",
+      "text": "2026년 12월",
+      "message": "the hero holds an h2 (1): its heading is the h1, and an h2 opens the next section (SR-5)",
+      "observedAt": 1440,
+      "review": "reviewed",
+      "reason": "h1은 사이트 이름, h2는 실제 선택 월이다. 사용자 지정 대시보드에서 키보드·보조기기로 두 정보를 구별하는 구조다."
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "target": "section#calendar > div.wrap",
+      "text": "학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:12:0",
+      "message": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+      "observedAt": 1440,
+      "review": "reviewed",
+      "reason": "사용자가 첫 화면에 통계 타일과 달력·지도 탭을 지정했다. 검사기는 hero-text 래퍼를 요구한다. 이 폭에서 요약·달력·필터·행 외곽은 모두 x=80–1360px다."
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "target": "article#row-S058 > div.row-facts > span.fact-abstract",
+      "text": "초록 마감 예상 2027년 4월 14일 수 20:59",
+      "message": "2 text blocks start on a left line at x 523, 443px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"초록 마감 예상 2027년 5월 2일 일 20:59\") (SR-6)",
+      "observedAt": 1440,
+      "review": "gate-open",
+      "reason": "개별 학회 블록의 내부 열이 기준이다. 1440px에서 전체 블록 외곽 x=80–1360, 194개 정식명 x=101, 개최 x=839.5, 초록 열 x=523px였다. 전 항목의 잘림과 겹침은 0건이었다."
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "target": "article#row-S017 > p.full-name",
+      "text": "International Symposium on Computer Arch",
+      "message": "314 text blocks start on a left line at x 101, 21px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"ACM Conference on Data and Appli\", \"ACM International Conference on \", \"USENIX Symposium on Operating Sy\") (SR-6)",
+      "observedAt": 1440,
+      "review": "gate-open",
+      "reason": "개별 학회 블록의 내부 열이 기준이다. 1440px에서 전체 블록 외곽 x=80–1360, 194개 정식명 x=101, 개최 x=839.5, 초록 열 x=523px였다. 전 항목의 잘림과 겹침은 0건이었다."
+    },
+    {
+      "width": 1440,
+      "check": "row-lines",
+      "target": "article#row-S017 > div.row-facts",
+      "text": "논문 마감 2026년 12월 14일 월 20:59초록 마감 2026년 1",
+      "message": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (SR-7)",
+      "observedAt": 1440,
+      "review": "gate-open",
+      "reason": "날짜 3개에 이어 넷째 요소인 홈페이지가 있다. 검사는 처음 세 항목만 센다. 실측한 전체 정보 행 x=101–1343, 링크 오른쪽 x=1343, 블록 바깥 x=80–1360px였다. 행마다 동일한 안쪽 여백을 쓴다."
+    },
+    {
+      "width": 1440,
+      "check": "row-lines",
+      "target": "article#row-S145 > div.row-facts",
+      "text": "논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12",
+      "message": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (SR-7)",
+      "observedAt": 1440,
+      "review": "gate-open",
+      "reason": "날짜 3개에 이어 넷째 요소인 홈페이지가 있다. 검사는 처음 세 항목만 센다. 실측한 전체 정보 행 x=101–1343, 링크 오른쪽 x=1343, 블록 바깥 x=80–1360px였다. 행마다 동일한 안쪽 여백을 쓴다."
+    },
+    {
+      "width": 1440,
+      "check": "row-lines",
+      "target": "article#row-S113 > div.row-facts",
+      "text": "논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12",
+      "message": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (and 100 more like it: \"논문 마감 2026년 12월 9일 수 07:\", \"논문 마감 2026년 12월 9일 수 20:\", \"논문 마감 2026년 12월 11일 금 20\") (SR-7)",
+      "observedAt": 1440,
+      "review": "gate-open",
+      "reason": "날짜 3개에 이어 넷째 요소인 홈페이지가 있다. 검사는 처음 세 항목만 센다. 실측한 전체 정보 행 x=101–1343, 링크 오른쪽 x=1343, 블록 바깥 x=80–1360px였다. 행마다 동일한 안쪽 여백을 쓴다."
+    },
+    {
+      "width": 1440,
+      "check": "section-height",
+      "target": "footer#sources",
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "with every answer and tab open, the section starts at 32026px, 374px above the screen grid (36 x 900px): sections start on whole screens (SR-2)",
+      "observedAt": 1440,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 1024,
       "check": "cut-text",
       "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
       "text": "2",
-      "message": "cut 38px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "waived",
-      "reason": "회전 숫자가 제자리에서 표시되도록 주변 자릿수를 잘라내는 기존 counter-rolls 모션이다."
+      "message": "cut 39px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "푸터 두 카운터에서 접근성 이름 194와 45가 완성된 가시 숫자와 일치했다. 한 자리 창이 잘라내는 대상은 움직이는 숫자띠의 이웃 숫자다."
     },
     {
       "width": 1024,
-      "check": "loop-pause",
-      "target": "div#collage",
-      "text": "2026년 12월 전체 달력 보기 일 월 화 수 목 금 토 1 2 3 4 5 6 7 8",
-      "message": "still moving 6 s after it came on screen (2.0% of it changed in 2.6 s), with no pause button",
-      "review": "waived",
-      "reason": "실제 히어로 정지 단추를 누르고 7.5초 동안 WebGL draw 호출이 0회였고, 재생 후 1.2초 안에 호출이 재개됐다."
+      "check": "card-visual",
+      "target": "section#calendar > div.wrap > div.summary-tiles",
+      "text": "전체 학회 194 접수 진행·예정 55 30일 이내 마감 15 7일 이내 마감 7",
+      "message": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "숫자와 라벨을 누르는 요약 타일 4개다. 브라우저에서 네 버튼에 실제 SVG가 있었고 이 폭의 첫 아이콘은 17×17px였다. 각 SVG의 색 점 안에 타일별 기호가 그려진다."
+    },
+    {
+      "width": 1024,
+      "check": "cta",
+      "target": "section#calendar",
+      "text": "",
+      "message": "the hero has no button (the nav's does not count)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "요청한 첫 화면은 실제 숫자 필터 4개와 달력·위치 탭 2개다. 별도의 소개 버튼을 요구하는 히어로 검사다. 공개 브라우저에서 타일과 탭을 실제로 눌렀다."
+    },
+    {
+      "width": 1024,
+      "check": "hero-screen",
+      "target": "section#calendar",
+      "text": "학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:11:2",
+      "message": "the hero ends at 853px on a 768px screen, 85px below the fold: it ends at the fold, 1px either way (SR-1)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "사용자 지정 달력과 네 타일이 들어간다. 1024×768 시 달력·탭 높이 853px, 화면 밖 85px로 측정했다. 전체 내용을 읽을 수 있고 가로 넘침은 0px다."
     },
     {
       "width": 1024,
       "check": "section-height",
       "target": "section#schedule",
-      "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
-      "message": "the section is 27586px tall (35.9 screens), 26050px over two screens (1536px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60",
+      "message": "the section is 31973px tall (41.6 screens), 30437px over two screens (1536px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 1024,
       "check": "section-height",
       "target": "footer#sources",
-      "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
-      "message": "the section starts at 29890px, 62px above the screen grid (39 x 768px): sections start on whole screens (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "the section starts at 32826px, 198px above the screen grid (43 x 768px): sections start on whole screens (SR-2)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
+    },
+    {
+      "width": 1024,
+      "check": "section-height",
+      "target": "section#schedule",
+      "text": "학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60",
+      "message": "the section starts at 853px, 85px below the screen grid (1 x 768px): sections start on whole screens (SR-2)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "1024×768에서 첫 화면에 달력이 85px 더 필요해 목록이 y=853px에 시작한다. 타일과 달력 전체 폭을 유지하는 사용자 지정 배치다."
+    },
+    {
+      "width": 1024,
+      "check": "one-section",
+      "target": "div.closing__cta.close--word > div.section-head--split > div > h2",
+      "text": "마감 자료 출처",
+      "message": "the screen at scroll 32256px (stride 42) shows 198px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "펼친 학회 목록 아래 출처가 바로 이어지거나, 실제 월간 달력 아래 필터가 시작된다. 사용자가 지정한 연속 스크롤 화면이다. 겹친 요소나 잘린 텍스트는 없었다."
+    },
+    {
+      "width": 1024,
+      "check": "one-section",
+      "target": "section#calendar",
+      "text": "학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:11:2",
+      "message": "the screen at scroll 768px (stride 1) shows 85px of section 1 and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "펼친 학회 목록 아래 출처가 바로 이어지거나, 실제 월간 달력 아래 필터가 시작된다. 사용자가 지정한 연속 스크롤 화면이다. 겹친 요소나 잘린 텍스트는 없었다."
+    },
+    {
+      "width": 1024,
+      "check": "one-heading",
+      "target": "h2#calendar-title",
+      "text": "2026년 12월",
+      "message": "the hero holds an h2 (1): its heading is the h1, and an h2 opens the next section (SR-5)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "h1은 사이트 이름, h2는 실제 선택 월이다. 사용자 지정 대시보드에서 키보드·보조기기로 두 정보를 구별하는 구조다."
     },
     {
       "width": 1024,
       "check": "container-edges",
-      "target": "div#collage",
-      "text": "2026년 12월전체 달력 보기일월화수목금토1234567891011121",
-      "message": "a box over half the container wide runs 450-944px, not on the container's lines at 80-944px (SR-6)",
-      "review": "waived",
-      "reason": "이전에 면제한 1024px 히어로의 두 열 배치다. 패널의 오른쪽 선과 전체 컨테이너의 오른쪽 선이 실측 x=944px다."
+      "target": "section#calendar > div.wrap",
+      "text": "학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:11:2",
+      "message": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "사용자가 첫 화면에 통계 타일과 달력·지도 탭을 지정했다. 검사기는 hero-text 래퍼를 요구한다. 이 폭에서 요약·달력·필터·행 외곽은 모두 x=80–944px다."
+    },
+    {
+      "width": 1024,
+      "check": "container-edges",
+      "target": "article#row-S058 > div.row-facts > span.fact-abstract",
+      "text": "초록 마감 예상 2027년 4월 14일 수 20:59",
+      "message": "2 text blocks start on a left line at x 455, 375px from the container's left: text starts on the container's left, or on one split line (x 450, 524, 598) (also \"초록 마감 예상 2027년 5월 2일 일 20:59\") (SR-6)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "개별 학회 블록의 내부 열이 기준이다. 1024px에서 전체 블록 외곽 x=80–944, 194개 정식명 x=101, 개최 x=596.8, 초록 열 x=455.2px였다. 전 항목의 잘림과 겹침은 0건이었다."
+    },
+    {
+      "width": 1024,
+      "check": "container-edges",
+      "target": "article#row-S017 > p.full-name",
+      "text": "International Symposium on Computer Arch",
+      "message": "314 text blocks start on a left line at x 101, 21px from the container's left: text starts on the container's left, or on one split line (x 450, 524, 598) (also \"ACM Conference on Data and Appli\", \"ACM International Conference on \", \"USENIX Symposium on Operating Sy\") (SR-6)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "개별 학회 블록의 내부 열이 기준이다. 1024px에서 전체 블록 외곽 x=80–944, 194개 정식명 x=101, 개최 x=596.8, 초록 열 x=455.2px였다. 전 항목의 잘림과 겹침은 0건이었다."
+    },
+    {
+      "width": 1024,
+      "check": "section-height",
+      "target": "footer#sources",
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "with every answer and tab open, the section starts at 32826px, 198px above the screen grid (43 x 768px): sections start on whole screens (SR-2)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
+    },
+    {
+      "width": 1024,
+      "check": "section-height",
+      "target": "section#schedule",
+      "text": "학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60",
+      "message": "with every answer and tab open, the section starts at 853px, 85px below the screen grid (1 x 768px): sections start on whole screens (SR-2)",
+      "observedAt": 1024,
+      "review": "reviewed",
+      "reason": "1024×768에서 첫 화면에 달력이 85px 더 필요해 목록이 y=853px에 시작한다. 타일과 달력 전체 폭을 유지하는 사용자 지정 배치다."
     },
     {
       "width": 820,
+      "check": "cut-text",
+      "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(1)",
+      "text": "1",
+      "message": "cut 6px at the top by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"9\", \"4\", \"4\", \"5\")",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "푸터 두 카운터에서 접근성 이름 194와 45가 완성된 가시 숫자와 일치했다. 한 자리 창이 잘라내는 대상은 움직이는 숫자띠의 이웃 숫자다."
+    },
+    {
+      "width": 820,
+      "check": "cut-text",
+      "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
+      "text": "2",
+      "message": "cut 37px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "푸터 두 카운터에서 접근성 이름 194와 45가 완성된 가시 숫자와 일치했다. 한 자리 창이 잘라내는 대상은 움직이는 숫자띠의 이웃 숫자다."
+    },
+    {
+      "width": 820,
+      "check": "card-visual",
+      "target": "section#calendar > div.wrap > div.summary-tiles",
+      "text": "전체 학회 194 접수 진행·예정 55 30일 이내 마감 15 7일 이내 마감 7",
+      "message": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "숫자와 라벨을 누르는 요약 타일 4개다. 브라우저에서 네 버튼에 실제 SVG가 있었고 이 폭의 첫 아이콘은 17×17px였다. 각 SVG의 색 점 안에 타일별 기호가 그려진다."
+    },
+    {
+      "width": 820,
+      "check": "cta",
+      "target": "section#calendar",
+      "text": "",
+      "message": "the hero has no button (the nav's does not count)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "요청한 첫 화면은 실제 숫자 필터 4개와 달력·위치 탭 2개다. 별도의 소개 버튼을 요구하는 히어로 검사다. 공개 브라우저에서 타일과 탭을 실제로 눌렀다."
+    },
+    {
+      "width": 820,
+      "check": "section-height",
+      "target": "section#schedule",
+      "text": "학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60",
+      "message": "the section is 40748px tall (34.5 screens), 38388px over two screens (2360px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
+    },
+    {
+      "width": 820,
+      "check": "section-height",
+      "target": "footer#sources",
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "the section starts at 41928px, 552px above the screen grid (36 x 1180px): sections start on whole screens (SR-2)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
+    },
+    {
+      "width": 820,
+      "check": "one-section",
+      "target": "div.closing__cta.close--word > div.section-head--split > div > h2",
+      "text": "마감 자료 출처",
+      "message": "the screen at scroll 41300px (stride 35) shows 552px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "펼친 학회 목록 아래 출처가 바로 이어지거나, 실제 월간 달력 아래 필터가 시작된다. 사용자가 지정한 연속 스크롤 화면이다. 겹친 요소나 잘린 텍스트는 없었다."
+    },
+    {
+      "width": 820,
+      "check": "one-heading",
+      "target": "h2#calendar-title",
+      "text": "2026년 12월",
+      "message": "the hero holds an h2 (1): its heading is the h1, and an h2 opens the next section (SR-5)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "h1은 사이트 이름, h2는 실제 선택 월이다. 사용자 지정 대시보드에서 키보드·보조기기로 두 정보를 구별하는 구조다."
+    },
+    {
+      "width": 820,
+      "check": "container-edges",
+      "target": "section#calendar > div.wrap",
+      "text": "학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:12:0",
+      "message": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "사용자가 첫 화면에 통계 타일과 달력·지도 탭을 지정했다. 검사기는 hero-text 래퍼를 요구한다. 이 폭에서 요약·달력·필터·행 외곽은 모두 x=48–772px다."
+    },
+    {
+      "width": 820,
+      "check": "container-edges",
+      "target": "article#row-S017 > div.row-head > span.row-status > span.state-name",
+      "text": "확정",
+      "message": "702 text blocks start on a left line at x 69, 21px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (also \"International Symposium on Compu\", \"개최 2027년 6월 5일–9일, 미국 애틀랜타\", \"확정\") (SR-6)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "개별 학회 블록의 내부 열이 기준이다. 820px에서 전체 블록 외곽 x=48–772, 194개 정식명 x=69, 개최 x=69, 초록 열 x=424px였다. 전 항목의 잘림과 겹침은 0건이었다."
+    },
+    {
+      "width": 820,
+      "check": "section-height",
+      "target": "footer#sources",
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "with every answer and tab open, the section starts at 41928px, 552px above the screen grid (36 x 1180px): sections start on whole screens (SR-2)",
+      "observedAt": 820,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
+    },
+    {
+      "width": 768,
       "check": "cut-text",
       "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
       "text": "2",
       "message": "cut 36px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "waived",
-      "reason": "회전 숫자가 제자리에서 표시되도록 주변 자릿수를 잘라내는 기존 counter-rolls 모션이다."
-    },
-    {
-      "width": 820,
-      "check": "loop-pause",
-      "target": "div#collage",
-      "text": "2026년 12월 전체 달력 보기 일 월 화 수 목 금 토 1 2 3 4 5 6 7 8",
-      "message": "still moving 6 s after it came on screen (3.6% of it changed in 2.6 s), with no pause button",
-      "review": "waived",
-      "reason": "실제 히어로 정지 단추를 누르고 7.5초 동안 WebGL draw 호출이 0회였고, 재생 후 1.2초 안에 호출이 재개됐다."
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "section#schedule",
-      "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
-      "message": "the section is 28269px tall (24 screens), 25909px over two screens (2360px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
-    },
-    {
-      "width": 820,
-      "check": "section-height",
-      "target": "footer#sources",
-      "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
-      "message": "the section starts at 31809px, 51px above the screen grid (27 x 1180px): sections start on whole screens (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
-    },
-    {
-      "width": 820,
-      "check": "container-edges",
-      "target": "div#mini-face > div.mini-head > b",
-      "text": "9건",
-      "message": "1 text block starts on a left line at x 567, 519px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (SR-6)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 패널 내부 기준선이다. 카운트다운의 모든 본문은 같은 x좌표이고 주간 건수 오른쪽 끝은 패널 헤더 오른쪽 끝과 일치한다."
-    },
-    {
-      "width": 820,
-      "check": "container-edges",
-      "target": "div#next-face > p",
-      "text": "T1 컴퓨터 구조·설계자동화",
-      "message": "3 text blocks start on a left line at x 150, 102px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (also \"04:29:58 남음\", \"2026년 12월 7일 월 20:59\") (SR-6)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 패널 내부 기준선이다. 카운트다운의 모든 본문은 같은 x좌표이고 주간 건수 오른쪽 끝은 패널 헤더 오른쪽 끝과 일치한다."
-    },
-    {
-      "width": 820,
-      "check": "row-lines",
-      "target": "div#calendar-face > div.cal-grid",
-      "text": "일월화수목금토123456789101112131415161718192021",
-      "message": "a row of 7 items: its first item starts at 112px, the container's left line at 48px; its last item ends at 594px, the container's right line at 772px (2px either way) (SR-7)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 달력의 내부 일곱 열이다. 첫 칸과 일곱째 칸의 양끝이 달력 표와 0.02px 이내로 일치한다."
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "푸터 두 카운터에서 접근성 이름 194와 45가 완성된 가시 숫자와 일치했다. 한 자리 창이 잘라내는 대상은 움직이는 숫자띠의 이웃 숫자다."
     },
     {
       "width": 768,
-      "check": "cut-text",
-      "target": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2)",
-      "text": "2",
-      "message": "cut 36px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
-      "review": "waived",
-      "reason": "회전 숫자가 제자리에서 표시되도록 주변 자릿수를 잘라내는 기존 counter-rolls 모션이다."
+      "check": "card-visual",
+      "target": "section#calendar > div.wrap > div.summary-tiles",
+      "text": "전체 학회 194 접수 진행·예정 55 30일 이내 마감 15 7일 이내 마감 7",
+      "message": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "숫자와 라벨을 누르는 요약 타일 4개다. 브라우저에서 네 버튼에 실제 SVG가 있었고 이 폭의 첫 아이콘은 17×17px였다. 각 SVG의 색 점 안에 타일별 기호가 그려진다."
     },
     {
       "width": 768,
-      "check": "loop-pause",
-      "target": "main#top > section.hero.hero--triptych > div.wrap > div.hero-text.grid",
-      "text": "연구자를 위한 학회 투고 마감 컴퓨터과학 학회 194개의 초록과 논문 마감을 한국 시간",
-      "message": "still moving 8 s after it came on screen (64x32px of the screen changes), with no pause button",
-      "review": "waived",
-      "reason": "실제 히어로 정지 단추를 누르고 7.5초 동안 WebGL draw 호출이 0회였고, 재생 후 1.2초 안에 호출이 재개됐다."
+      "check": "cta",
+      "target": "section#calendar",
+      "text": "",
+      "message": "the hero has no button (the nav's does not count)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "요청한 첫 화면은 실제 숫자 필터 4개와 달력·위치 탭 2개다. 별도의 소개 버튼을 요구하는 히어로 검사다. 공개 브라우저에서 타일과 탭을 실제로 눌렀다."
+    },
+    {
+      "width": 768,
+      "check": "hero-screen",
+      "target": "div#calendar-pane > div.calendar-key > label",
+      "text": "예상 포함",
+      "message": "\"예상 포함\" ends at 1001px, below the hero's content line at 1000px (the 1024px screen less 24px) (SR-1)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "768×1024px에서 예상 포함 레이블 끝 y=1001px. 실제 화면 하단까지 23px 여백이 있었고 클릭과 글자 표시를 확인했다. 히어로 권장 여백 24px와의 차이는 1px다."
     },
     {
       "width": 768,
       "check": "section-height",
       "target": "section#schedule",
-      "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
-      "message": "the section is 29916px tall (29.2 screens), 27868px over two screens (2048px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60",
+      "message": "the section is 40941px tall (40 screens), 38893px over two screens (2048px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 768,
       "check": "section-height",
       "target": "footer#sources",
-      "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
-      "message": "the section starts at 32988px, 220px below the screen grid (32 x 1024px): sections start on whole screens (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "the section starts at 41965px, 19px above the screen grid (41 x 1024px): sections start on whole screens (SR-2)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 768,
-      "check": "one-section",
-      "target": "section#schedule",
-      "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
-      "message": "the screen at scroll 32768px (stride 32) shows 148px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "waived",
-      "reason": "학회 목록 끝과 출처가 같은 화면에 들어온다."
-    },
-    {
-      "width": 768,
-      "check": "container-edges",
-      "target": "div#mini-face > div.mini-head > b",
-      "text": "9건",
-      "message": "1 text block starts on a left line at x 529, 481px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (SR-6)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 패널 내부 기준선이다. 카운트다운의 모든 본문은 같은 x좌표이고 주간 건수 오른쪽 끝은 패널 헤더 오른쪽 끝과 일치한다."
+      "check": "one-heading",
+      "target": "h2#calendar-title",
+      "text": "2026년 12월",
+      "message": "the hero holds an h2 (1): its heading is the h1, and an h2 opens the next section (SR-5)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "h1은 사이트 이름, h2는 실제 선택 월이다. 사용자 지정 대시보드에서 키보드·보조기기로 두 정보를 구별하는 구조다."
     },
     {
       "width": 768,
       "check": "container-edges",
-      "target": "div#next-face > p",
-      "text": "T1 컴퓨터 구조·설계자동화",
-      "message": "3 text blocks start on a left line at x 143, 95px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (also \"04:29:22 남음\", \"2026년 12월 7일 월 20:59\") (SR-6)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 패널 내부 기준선이다. 카운트다운의 모든 본문은 같은 x좌표이고 주간 건수 오른쪽 끝은 패널 헤더 오른쪽 끝과 일치한다."
+      "target": "section#calendar > div.wrap",
+      "text": "학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:11:3",
+      "message": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "사용자가 첫 화면에 통계 타일과 달력·지도 탭을 지정했다. 검사기는 hero-text 래퍼를 요구한다. 이 폭에서 요약·달력·필터·행 외곽은 모두 x=48–720px다."
     },
     {
       "width": 768,
-      "check": "row-lines",
-      "target": "div#calendar-face > div.cal-grid",
-      "text": "일월화수목금토123456789101112131415161718192021",
-      "message": "a row of 7 items: its first item starts at 107px, the container's left line at 48px; its last item ends at 555px, the container's right line at 720px (2px either way) (SR-7)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 달력의 내부 일곱 열이다. 첫 칸과 일곱째 칸의 양끝이 달력 표와 0.02px 이내로 일치한다."
+      "check": "container-edges",
+      "target": "article#row-S017 > div.row-head > span.row-status > span.state-name",
+      "text": "확정",
+      "message": "702 text blocks start on a left line at x 69, 21px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (also \"International Symposium on Compu\", \"개최 2027년 6월 5일–9일, 미국 애틀랜타\", \"확정\") (SR-6)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "개별 학회 블록의 내부 열이 기준이다. 768px에서 전체 블록 외곽 x=48–720, 194개 정식명 x=69, 개최 x=69, 초록 열 x=398px였다. 전 항목의 잘림과 겹침은 0건이었다."
+    },
+    {
+      "width": 768,
+      "check": "section-height",
+      "target": "footer#sources",
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "with every answer and tab open, the section starts at 41965px, 19px above the screen grid (41 x 1024px): sections start on whole screens (SR-2)",
+      "observedAt": 768,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
+    },
+    {
+      "width": 390,
+      "check": "cta",
+      "target": "section#calendar",
+      "text": "",
+      "message": "the hero has no button (the nav's does not count)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "요청한 첫 화면은 실제 숫자 필터 4개와 달력·위치 탭 2개다. 별도의 소개 버튼을 요구하는 히어로 검사다. 공개 브라우저에서 타일과 탭을 실제로 눌렀다."
+    },
+    {
+      "width": 390,
+      "check": "hover-move",
+      "target": "article#row-S017",
+      "text": "D-8 ISCA 2027 T1 컴퓨터 구조·설계자동화 2차 투고 확정 Internati",
+      "message": "a linked card or photo shows no change on hover (342x290): it does not lift, its photograph does not zoom, nothing darkens or draws (the page marks data-motion, but the motion layer does not reach this card); 30 of the page's linked cards and photos do the same: \"D-8 ISCA 2027 T1 컴퓨터 구조·설계자동화 \", \"D-2 CODASPY 2027 T4 보안·암호 확정 A\", \"D-2 ICS 2027 T3 고성능·병렬·분산 컴퓨팅 \", \"D-2 USENIX OSDI 2027 T1 시스템·스토\"",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "실제 Chrome에서 첫 학회 블록의 계산된 호버 전후 배경은 color(srgb 1 0.985725 0.929647) → color(srgb 1 0.964314 0.824118)였고 안쪽 테두리도 나타났다. 행의 좌표는 고정된다."
     },
     {
       "width": 390,
       "check": "section-height",
       "target": "section#schedule",
-      "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
-      "message": "the section is 54277px tall (64.3 screens), 52589px over two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60",
+      "message": "the section is 53654px tall (63.6 screens), 51966px over two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 390,
       "check": "section-height",
       "target": "footer#sources",
-      "text": "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예",
-      "message": "the section starts at 56809px, 261px below the screen grid (67 x 844px): sections start on whole screens (SR-2)",
-      "review": "waived",
-      "reason": "194개 행을 문서와 함께 펼쳐 목록과 그 뒤 푸터가 화면 배수를 벗어난다."
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "the section starts at 54498px, 362px above the screen grid (65 x 844px): sections start on whole screens (SR-2)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     },
     {
       "width": 390,
       "check": "one-section",
-      "target": "section#schedule",
-      "text": "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성",
-      "message": "the screen at scroll 56548px (stride 67) shows 205px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-      "review": "waived",
-      "reason": "학회 목록 끝과 출처가 같은 화면에 들어온다."
+      "target": "div.closing__cta.close--word > div.section-head--split > div > h2",
+      "text": "마감 자료 출처",
+      "message": "the screen at scroll 54016px (stride 64) shows 362px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "펼친 학회 목록 아래 출처가 바로 이어지거나, 실제 월간 달력 아래 필터가 시작된다. 사용자가 지정한 연속 스크롤 화면이다. 겹친 요소나 잘린 텍스트는 없었다."
+    },
+    {
+      "width": 390,
+      "check": "one-heading",
+      "target": "h2#calendar-title",
+      "text": "2026년 12월",
+      "message": "the hero holds an h2 (1): its heading is the h1, and an h2 opens the next section (SR-5)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "h1은 사이트 이름, h2는 실제 선택 월이다. 사용자 지정 대시보드에서 키보드·보조기기로 두 정보를 구별하는 구조다."
     },
     {
       "width": 390,
       "check": "container-edges",
-      "target": "div#mini-face > div.mini-head > b",
-      "text": "9건",
-      "message": "1 text block starts on a left line at x 261, 237px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (SR-6)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 패널 내부 기준선이다. 카운트다운의 모든 본문은 같은 x좌표이고 주간 건수 오른쪽 끝은 패널 헤더 오른쪽 끝과 일치한다."
+      "target": "section#calendar > div.wrap",
+      "text": "학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:09:3",
+      "message": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "사용자가 첫 화면에 통계 타일과 달력·지도 탭을 지정했다. 검사기는 hero-text 래퍼를 요구한다. 이 폭에서 요약·달력·필터·행 외곽은 모두 x=24–366px다."
     },
     {
       "width": 390,
       "check": "container-edges",
-      "target": "div#next-face > p",
-      "text": "T1 컴퓨터 구조·설계자동화",
-      "message": "3 text blocks start on a left line at x 78, 54px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also \"04:25:57 남음\", \"2026년 12월 7일 월 20:59\") (SR-6)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 패널 내부 기준선이다. 카운트다운의 모든 본문은 같은 x좌표이고 주간 건수 오른쪽 끝은 패널 헤더 오른쪽 끝과 일치한다."
+      "target": "article#row-S017 > div.row-head > span.row-status > span.state-name",
+      "text": "확정",
+      "message": "776 text blocks start on a left line at x 38, 14px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also \"International Symposium on Compu\", \"개최 2027년 6월 5일–9일, 미국 애틀랜타\", \"확정\") (SR-6)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "개별 학회 블록의 내부 열이 기준이다. 390px에서 전체 블록 외곽 x=24–366, 194개 정식명 x=38, 개최 x=38, 초록 열 x=38px였다. 전 항목의 잘림과 겹침은 0건이었다."
     },
     {
       "width": 390,
-      "check": "row-lines",
-      "target": "div#calendar-face > div.cal-grid",
-      "text": "일월화수목금토123456789101112131415161718192021",
-      "message": "a row of 7 items: its first item starts at 58px, the container's left line at 24px; its last item ends at 281px, the container's right line at 366px (2px either way) (SR-7)",
-      "review": "waived",
-      "reason": "이전에 면제한 히어로 달력의 내부 일곱 열이다. 첫 칸과 일곱째 칸의 양끝이 달력 표와 0.02px 이내로 일치한다."
+      "check": "section-height",
+      "target": "footer#sources",
+      "text": "마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. ",
+      "message": "with every answer and tab open, the section starts at 54498px, 362px above the screen grid (65 x 844px): sections start on whole screens (SR-2)",
+      "observedAt": 390,
+      "review": "reviewed",
+      "reason": "194개 묶음을 처음부터 펼치므로 목록 높이와 이어지는 푸터 위치가 내용으로 결정된다. 194행 전부 보이고 선택한 묶음을 닫으면 뒤 콘텐츠가 따라온다."
     }
   ]
 }

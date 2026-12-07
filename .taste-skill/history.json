@@ -1,9 +1,11 @@
 {
   "palettes": [
+    "white-mint-tiles",
     "white-mint-tiles"
   ],
   "types": [
-    "onest"
+    "onest",
+    "instrument"
   ],
   "dealt": [
     "instrument",
@@ -11,7 +13,10 @@
     "funnel",
     "onest",
     "geist",
-    "mona"
+    "mona",
+    "instrument",
+    "outfit",
+    "urbanist"
   ],
   "moments": [
     {
