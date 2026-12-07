@@ -4,6 +4,7 @@ dist/
 .DS_Store
 .taste-skill/chrome-*/
 .taste-skill/**/chrome-*/
+.taste-skill/gate/
 shots/
 consistency-report/
 public/assets/**/*

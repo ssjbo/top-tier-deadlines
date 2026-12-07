@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "collect": "tsx scripts/collect.ts",
     "validate": "tsx scripts/validate.ts",
-    "test": "vitest run scripts"
+    "test": "vitest run scripts",
+    "test:browser": "tsx scripts/browser-check.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

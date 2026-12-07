@@ -1,0 +1,213 @@
+# 기획서의 독립 대조표. 학회별 분야 배정을 검증한다.
+AI·기계학습:
+  - AAAI
+  - ICML
+  - NeurIPS
+  - IJCAI
+  - COLT
+  - UAI
+  - AAMAS
+  - AISTATS
+  - ICLR
+  - ECAI
+  - PKDD
+  - FACCT
+  - CoG
+  - MLSys
+컴퓨터 비전·멀티미디어:
+  - CVPR
+  - ICCV
+  - ECCV
+  - ACCV
+  - BMVC
+  - WACV
+  - ICIP
+  - MICCAI
+  - MM
+  - ICMR
+자연어처리·음성:
+  - ACL
+  - EMNLP
+  - NAACL
+  - COLING
+  - EACL
+  - CoNLL
+  - LREC
+  - InterSpeech
+  - ICASSP
+데이터마이닝·정보검색·웹:
+  - KDD
+  - SIGIR
+  - WWW
+  - CIKM
+  - ICDM
+  - WSDM
+  - RecSys
+  - SDM
+  - PAKDD
+  - ISWC
+  - ICWSM
+  - ICWS
+  - BIGDATA
+데이터베이스:
+  - SIGMOD
+  - VLDB
+  - ICDE
+  - PODS
+  - EDBT
+  - DASFAA
+로보틱스:
+  - ICRA
+  - RSS
+  - IROS
+그래픽스·시각화:
+  - SIGGRAPH (ASIA)
+  - VIS
+  - EG
+  - EuroVis
+  - PG
+  - EGSR
+  - HPG
+  - I3D
+  - SGP
+  - PacificVis
+HCI·VR/AR:
+  - CHI
+  - CSCW
+  - UIST
+  - UbiComp
+  - IUI
+  - DIS
+  - VR
+  - ISMAR
+  - VRST
+보안·암호:
+  - CCS
+  - S&P
+  - USENIX Security
+  - NDSS
+  - CRYPTO
+  - EUROCRYPT
+  - ASIACRYPT
+  - ACSAC
+  - ASIACCS
+  - ESORICS
+  - EuroS&P
+  - FC
+  - RAID
+  - CHES
+  - CODASPY
+  - SEC
+  - SOUPS
+시스템·스토리지·클라우드:
+  - SOSP
+  - USENIX OSDI
+  - EuroSys
+  - USENIX ATC
+  - USENIX FAST
+  - SOCC
+  - MIDDLEWARE
+  - SYSTOR
+  - VEE
+  - MSST
+  - DSN
+  - SRDS
+  - CLOUD
+컴퓨터 구조·설계자동화:
+  - ASPLOS
+  - HPCA
+  - ISCA
+  - MICRO
+  - DAC
+  - ICCAD
+  - DATE
+  - PACT
+  - FPGA
+  - ICCD
+  - ISLPED
+  - ISPASS
+  - IISWC
+실시간·임베디드:
+  - RTSS
+  - RTAS
+  - ECRTS
+  - EMSOFT
+  - CASES
+  - CODES
+  - LCTES
+네트워크·모바일·성능평가:
+  - SIGCOMM
+  - USENIX NSDI
+  - INFOCOM
+  - MobiCom
+  - CoNEXT
+  - MobiHoc
+  - MobiSys
+  - SenSys
+  - IPSN
+  - PerCom
+  - ICNP
+  - IMC
+  - ANCS
+  - NetSoft
+  - NOMS
+  - SECON
+  - WoWMoM
+  - SIGMETRICS
+  - MASCOTS
+  - PERFORMANCE
+고성능·병렬·분산 컴퓨팅:
+  - SC
+  - HPDC
+  - PPoPP
+  - ICS
+  - ICPP
+  - IPDPS
+  - SPAA
+  - PODC
+  - DISC
+  - ICDCS
+  - CCGrid
+  - CLUSTER
+  - EURO-PAR
+  - HiPC
+프로그래밍 언어·검증:
+  - PLDI
+  - POPL
+  - OOPSLA
+  - ICFP
+  - CAV
+  - ECOOP
+  - ESOP
+  - CC
+  - CGO
+  - TACAS
+  - SAS
+소프트웨어 공학:
+  - ICSE
+  - FSE
+  - ASE
+  - ISSTA
+  - ICSME
+  - MODELS
+  - APSEC
+  - FASE
+  - ICST
+  - MSR
+  - ISSRE
+  - SAC
+이론·알고리즘:
+  - STOC
+  - FOCS
+  - SODA
+  - SoCG
+  - CCC
+  - ICALP
+  - ESA
+  - LICS
+  - ISAAC
+  - STACS
+바이오인포매틱스:
+  - ISMB
+  - RECOMB
+  - BIBM

@@ -1458,7 +1458,7 @@
     - 의미론
     - 프로그램 논리
     - 타입 이론
-  url: https://etaps.org/conferences/esop/
+  url: https://etaps.org/about/esop/
   aliases: []
 - id: S104
   abbr: ESORICS
@@ -1528,7 +1528,7 @@
     - 자동자
     - 형식 언어
     - 계산 복잡도
-  url: https://icalp.uj.edu.pl/
+  url: https://eatcs.org/index.php/future-icalps
   aliases: []
 - id: S109
   abbr: ICLR
@@ -1626,7 +1626,7 @@
     - 서비스 조합
     - API
     - 품질 관리
-  url: https://services.conferences.computer.org/2026/icws-2026/
+  url: https://services.conferences.computer.org/2026/icws/
   aliases: []
 - id: S116
   abbr: IMC
@@ -1907,7 +1907,7 @@
     - 도구 검증
     - 형식 분석
     - 자동 추론
-  url: https://etaps.org/conferences/tacas/
+  url: https://etaps.org/about/tacas/
   aliases: []
 - id: S136
   abbr: ANCS
@@ -1921,7 +1921,7 @@
     - 스위치
     - 패킷 처리
     - 프로그래머블 장비
-  url: https://www.ancsconf.org/
+  url: https://ancs2021.hotcrp.com/
   aliases: []
 - id: S137
   abbr: APSEC
@@ -2190,7 +2190,7 @@
     - 형식 기법
     - 소프트웨어 설계
     - 분석
-  url: https://etaps.org/conferences/fase/
+  url: https://etaps.org/about/fase/
   aliases: []
 - id: S156
   abbr: FPGA
@@ -2428,7 +2428,7 @@
     - 언어 자원
     - 주석
     - 평가 데이터
-  url: https://lrec-conf.org/
+  url: https://www.elra.info/elra-events/lrec/
   aliases: []
 - id: S173
   abbr: MICCAI
@@ -2442,7 +2442,7 @@
     - 영상 정합
     - 분할
     - 수술 내비게이션
-  url: https://conferences.miccai.org/2028/en/
+  url: https://miccai.org/upcoming-conferences/
   aliases: []
 - id: S174
   abbr: MSR
@@ -2484,7 +2484,7 @@
     - NFV
     - 네트워크 자동화
     - 오케스트레이션
-  url: https://netsoft.ieee.org/
+  url: https://www.comsoc.org/conferences-events/ieee-international-conference-network-softwarization-2027
   aliases: []
 - id: S177
   abbr: NOMS

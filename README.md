@@ -26,11 +26,12 @@ npm run preview
 | [Hugging Face AI Deadlines](https://github.com/huggingface/ai-deadlines) | MIT, 학회별 YAML, 일정 파일 9월 1일 | 39개 연결. paper, submission, abstract 사용 |
 | [DS Deadlines](https://github.com/DS-Deadlines/DS-Deadlines.github.io) | MIT, 단일 YAML, 11월 4일 | 35개 연결. DISC 등을 보완 |
 | [CHES 2027](https://ches.iacr.org/2027/papersubmission.php) | 주최자 HTML, 현행표와 취소선으로 구분된 이전 표 | 날짜 사실만 읽는다. 3차 연장과 4차 취소가 커뮤니티 자료에 남아 있어 이 회차는 현행표 우선 |
+| [IEEE NetSoft 2027](https://www.comsoc.org/conferences-events/ieee-international-conference-network-softwarization-2027) | IEEE ComSoc HTML의 기술 논문 마감 및 개최일 | 커뮤니티에 누락된 2027년 회차를 수집한다. 화면에 날짜만 명시되어 AoE 23:59 가정을 표시한다. |
 | [Security and Privacy Deadlines](https://github.com/sec-deadlines/sec-deadlines.github.io) | YAML과 상대연도 패턴, 12월 5일, 저장소 라이선스 미표시 | 채택 보류. 보안 자료가 겹치며 추정 일정이 섞일 수 있다 |
 | [Systems Conference CFPs](https://github.com/IsaacKhor/cscfp.org) | CSV, 10월 23일, 저장소 라이선스 미표시 | 시간대와 시각 정보가 제한적이라 채택 보류 |
 | [WikiCFP](https://www.wikicfp.com/cfp/) | 행사별 커뮤니티 웹 페이지 | 대량 수집 형식 및 이용 조건을 이번 작업에서 확인하지 못해 제외 |
 
-**우선순위**는 사용자 수정, CHES 2027의 공식 현행표, CCF, Hugging Face, DS 순이다. 마지막 세 자료는 연도와 회차별로 병합한다. 원본의 회차 순서를 유지하며 같은 학회의 다른 연도·회차는 별도로 남긴다. 순서가 다른 자료를 결합하면 회차가 잘못 연결될 수 있으므로 원본 링크와 회차 설명도 상세에 제공한다. 약칭은 대소문자와 문장부호를 정규화하되 명시된 별칭과 일치해야 한다. 동명 FSE, SEC, SAC는 정식명으로 구분한다. 커뮤니티의 `확정`은 해당 주기 마감이 자료에 있다는 뜻이다. CFP 정정이 먼저 발표될 수 있다.
+**우선순위**는 사용자 수정, 해당 주최자의 공식 현행표(CHES·NetSoft 2027), CCF, Hugging Face, DS 순이다. 마지막 세 자료는 연도와 회차별로 병합한다. 원본의 회차 순서를 유지하며 같은 학회의 다른 연도·회차는 별도로 남긴다. 순서가 다른 자료를 결합하면 회차가 잘못 연결될 수 있으므로 원본 링크와 회차 설명도 상세에 제공한다. 약칭은 대소문자와 문장부호를 정규화하되 명시된 별칭과 일치해야 한다. 동명 FSE, SEC, SAC는 정식명으로 구분한다. 커뮤니티의 `확정`은 해당 주기 마감이 자료에 있다는 뜻이다. CFP 정정이 먼저 발표될 수 있다.
 
 날짜만 있으면 그날 23:59 AoE로 가정하고 가정을 화면에 표시한다. AoE는 UTC−12이고 PT는 미국 서부의 해당 날짜 서머타임을 따른다. 한국 시간은 브라우저의 지역에 관계없이 Asia/Seoul이다. 미정, 미발표 표식은 빈 날짜로 보존한다. 다가오는 확인 일정이 없으면 회차별로 원래 지역의 지난 마감에 1년만 더해 예상한다. 예상 일정은 행사 주기, 개최 확정, 개최 장소를 보장하지 않는다. 격년 학회에도 적용되는 산술 예상이므로 투고 전 공식 사이트를 확인한다. 지평선 한 눈금은 초록 또는 논문 마감 한 건이다. 목록은 학회별 가장 가까운 일정으로 묶고 각 묶음 안에서 정렬한다.
 
@@ -38,7 +39,7 @@ npm run preview
 
 ## 자동 갱신과 변경 이력
 
-GitHub Actions가 매시 17분 UTC에 수집하며 수동 실행도 지원한다. 외부 자료가 갱신된 뒤 최대 한 시간마다 확인한다. Actions 혼잡, 자료 제공 중단, 탭의 5분 확인 간격 때문에 더 늦어질 수 있다. 네 자료 중 하나라도 실패하면 파일을 쓰기 전에 작업이 실패한다. 이전 데이터와 이력은 계속 이용할 수 있다.
+GitHub Actions가 매시 17분 UTC에 수집하며 수동 실행도 지원한다. 외부 자료가 갱신된 뒤 최대 한 시간마다 확인한다. Actions 혼잡, 자료 제공 중단, 탭의 5분 확인 간격 때문에 더 늦어질 수 있다. 다섯 자료 중 하나라도 실패하면 파일을 쓰기 전에 작업이 실패한다. 이전 데이터와 이력은 계속 이용할 수 있다.
 
 `public/deadlines.json`에는 학회별 최근 주기 및 다가오는 모든 확정 회차, 추정 회차, 상태가 있다. `public/changes.json`에는 추가, 연장, 조정, 철회의 이전·새 시각과 감지 시각, 근거가 있다. 처음 수집할 때부터 존재한 마감은 변경으로 세지 않는다. 자료 내용과 상태가 같으면 파일과 수집 시각을 그대로 두고 커밋을 생략한다. 변경 커밋 후에는 같은 워크플로가 공개 및 Pages 허용 여부를 확인하고 그 커밋으로 배포한다. 브라우저는 최초, 5분마다, 탭 복귀 시 캐시 없이 파일을 읽고 변경 알림을 표시한다. 하단은 브라우저 파일 확인 시각과 자료가 바뀐 마지막 수집 시각을 구분한다.
 
@@ -48,6 +49,8 @@ GitHub Actions가 매시 17분 UTC에 수집하며 수동 실행도 지원한다
 gh workflow enable collect.yml --repo ssjbo/top-tier-deadlines
 gh workflow run collect.yml --repo ssjbo/top-tier-deadlines --ref main
 ```
+
+공개 Pages에서 하단의 마지막 자료 확인은 성공한 수집 워크플로의 종료 시각을 조회한다. 로컬 실행이나 GitHub API 장애 시에는 마지막 저장 시각을 ‘저장된 자료’로 표시한다. 개별 학회의 상세 창에는 이 두 시각을 함께 제공한다.
 
 ## 공개와 배포
 

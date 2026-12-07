@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-07T03:50:07.797Z",
+  "collectedAt": "2026-12-07T04:15:00.644Z",
   "conferences": [
     {
       "id": "S001",
@@ -8698,7 +8698,7 @@
         "프로그램 논리",
         "타입 이론"
       ],
-      "url": "https://etaps.org/conferences/esop/",
+      "url": "https://etaps.org/about/esop/",
       "aliases": [],
       "rounds": [],
       "estimates": [],
@@ -9055,7 +9055,7 @@
         "형식 언어",
         "계산 복잡도"
       ],
-      "url": "https://icalp.uj.edu.pl/",
+      "url": "https://eatcs.org/index.php/future-icalps",
       "aliases": [],
       "rounds": [
         {
@@ -9105,7 +9105,7 @@
           },
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CT/icalp.yml",
-          "url": "https://icalp.uj.edu.pl/",
+          "url": "https://eatcs.org/index.php/future-icalps",
           "event": "",
           "place": ""
         }
@@ -9563,7 +9563,7 @@
         "API",
         "품질 관리"
       ],
-      "url": "https://services.conferences.computer.org/2026/icws-2026/",
+      "url": "https://services.conferences.computer.org/2026/icws/",
       "aliases": [],
       "rounds": [
         {
@@ -9613,7 +9613,7 @@
           },
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/icws.yml",
-          "url": "https://services.conferences.computer.org/2026/icws-2026/",
+          "url": "https://services.conferences.computer.org/2026/icws/",
           "event": "",
           "place": ""
         }
@@ -11076,7 +11076,7 @@
         "형식 분석",
         "자동 추론"
       ],
-      "url": "https://etaps.org/conferences/tacas/",
+      "url": "https://etaps.org/about/tacas/",
       "aliases": [],
       "rounds": [],
       "estimates": [],
@@ -11096,7 +11096,7 @@
         "패킷 처리",
         "프로그래머블 장비"
       ],
-      "url": "https://www.ancsconf.org/",
+      "url": "https://ancs2021.hotcrp.com/",
       "aliases": [],
       "rounds": [],
       "estimates": [],
@@ -12389,7 +12389,7 @@
         "소프트웨어 설계",
         "분석"
       ],
-      "url": "https://etaps.org/conferences/fase/",
+      "url": "https://etaps.org/about/fase/",
       "aliases": [],
       "rounds": [],
       "estimates": [],
@@ -13340,7 +13340,7 @@
         "주석",
         "평가 데이터"
       ],
-      "url": "https://lrec-conf.org/",
+      "url": "https://www.elra.info/elra-events/lrec/",
       "aliases": [],
       "rounds": [
         {
@@ -13376,7 +13376,7 @@
         "분할",
         "수술 내비게이션"
       ],
-      "url": "https://conferences.miccai.org/2028/en/",
+      "url": "https://miccai.org/upcoming-conferences/",
       "aliases": [],
       "rounds": [
         {
@@ -13566,11 +13566,28 @@
         "네트워크 자동화",
         "오케스트레이션"
       ],
-      "url": "https://netsoft.ieee.org/",
+      "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-network-softwarization-2027",
       "aliases": [],
-      "rounds": [],
+      "rounds": [
+        {
+          "year": 2027,
+          "slot": 1,
+          "label": "Technical Papers",
+          "source": "https://www.comsoc.org/conferences-events/ieee-international-conference-network-softwarization-2027",
+          "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-network-softwarization-2027",
+          "event": "2027-06-28 – 2027-07-02",
+          "place": "Seoul, South Korea",
+          "abstract": null,
+          "paper": {
+            "utc": "2027-01-16T11:59:00.000Z",
+            "local": "2027-01-15 23:59:00",
+            "zone": "AoE",
+            "assumed": true
+          }
+        }
+      ],
       "estimates": [],
-      "status": "미정"
+      "status": "확정"
     },
     {
       "id": "S177",
