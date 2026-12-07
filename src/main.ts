@@ -85,8 +85,9 @@ function paintHero(all: Occurrence[], now: number) {
       ).join('') +
       '</div>'
   }
+  const following = all.filter((o) => !o.estimated && o.t > now + 7 * DAY).slice(0, 3)
   drawCalendar('calendar-face', date, true)
-  drawCalendar('calendar-follow', boundaries(date)[1] - DAY, false)
+  drawCalendar('calendar-follow', following[0]?.t ?? date, !!following.length)
   $('next-face').innerHTML = first
     ? '<span class="sheet-label"><i></i> 다음 ' +
       kindName(first.kind) +
@@ -118,7 +119,6 @@ function paintHero(all: Occurrence[], now: number) {
       )
       .join('') +
     (week.length ? '' : '<p>등록된 일정이 없습니다.</p>')
-  const following = all.filter((o) => !o.estimated && o.t > now + 7 * DAY).slice(0, 3)
   $('mini-follow').innerHTML =
     '<div class="mini-head">다음 주 이후 마감</div>' +
     following

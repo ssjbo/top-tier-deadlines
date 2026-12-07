@@ -1,0 +1,814 @@
+{
+ "start": "2026-12-07T03:37:06.053Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-07T04:02:40.997Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 27,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T04:06:03.267Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 16,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T04:28:14.510Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 3,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "software",
+  "category": "컴퓨터과학 학회 투고 마감 추적기",
+  "primary": "마감 일정 보기",
+  "rounds": 3,
+  "start": "2026-12-07T03:37:06.053Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "4412b508bbf1e98b:1f4e279a",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "4412b508bbf1e98b",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "off-grid",
+    "where": "div#filters > div.filter-buttons > button:nth-of-type(1) \"T1\"",
+    "msg": "left edge at 114px, 9px off a common edge of its section at 105px (7 elements, like summary); 1 more in this section off the grid too (button#stars at 413px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div#filters > div.filter-buttons > button:nth-of-type(1) \"T1\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
+    "msg": "the section is 1546px tall (1.7 screens), 254px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
+     "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\"",
+    "msg": "the section starts at 3346px, 254px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
+    "msg": "the screen at scroll 2700px (stride 3) shows 254px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#ruler > div.ticks \"마감 눈금. 방향키로 이동하고 엔터로 학회 행을 엽니다.\"",
+    "msg": "a box over half the container wide runs 80-1352px, not on the container's lines at 80-1360px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#ruler > div.ticks \"마감 눈금. 방향키로 이동하고 엔터로 학회 행을 엽니다.\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\"",
+    "msg": "framed, 254px of the footer shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "cut-text",
+    "where": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2) \"2\"",
+    "msg": "cut 43px at the bottom by the overflow of div.footer-facts > div:nth-of-type(1) > span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (inside a held section or scroll scene, whose motion --quick does not check) (and 4 more like it: \"0\", \"5\", \"5\", \"6\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "footer#sources > div.wrap > div.closing__links > div.footer-facts \"1 2 3 4 5 6 7 8 9 0 1 9 0 1 2 3 4 5 6 7 \"",
+    "msg": "starts an animation (1.4 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-cr__strip (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-h \"연구자를 위한 학회 투고 마감\"",
+    "msg": "\"연구자를 위한 학회 투고 마감\": no category known to check it against (pass --category, or write the <title> as \"Name: what it is for whom\")",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(1) \"일\"",
+    "msg": "centred text 179px left of the middle of its box (600px against 779px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(2) \"월\"",
+    "msg": "centred text 119px left of the middle of its box (659px against 779px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(3) \"화\"",
+    "msg": "centred text 60px left of the middle of its box (719px against 779px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(5) \"목\"",
+    "msg": "centred text 60px right of the middle of its box (839px against 779px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(6) \"금\"",
+    "msg": "centred text 119px right of the middle of its box (898px against 779px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > small:nth-of-type(7) \"토\"",
+    "msg": "centred text 179px right of the middle of its box (958px against 779px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#horizon / section#schedule",
+    "msg": "uneven space at the edge of a band: 116px outside its edge, 74px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link \"출처\"",
+    "msg": "\"출처\" goes to #sources, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#schedule \"학회별 투고 일정\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"학회별 투고 일정\" 933, \"연구자를 위한 학회 투고 마감\" 91); 477 words a screen across the page (1766 words in 3.7 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#horizon \"12개월 마감 지평선\"",
+    "msg": "44% of the section is empty: 224px of empty rows between its content, 13% beside content that covers under half the container, in its 729px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"본문으로 이동\"",
+    "msg": "the first Tab stop is \"본문으로 이동\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"마감 일정 보기\"",
+    "msg": "\"마감 일정 보기\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "span.t-stat.mo-cr > span.mo-cr__col:nth-of-type(2) > span.mo-cr__strip > span:nth-of-type(20) \"8\"",
+    "msg": "1 text block starts on a left line at x 104, 24px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#horizon \"12개월 마감 지평선\"",
+    "msg": "pictures, effects and mocks cover 25% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "button#stars \"내 학회\"",
+    "msg": "on the phone 2 buttons run the full width of their column, but  \"내 학회\" is 72px of 342px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div#row-S017 > button.row-main > span.tier > i.fill.t1",
+    "msg": "two common left edges of one section 4px apart: 285px (4 elements, like this one) and 281px (14)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(1) \"1\"",
+    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(3) \"3\"",
+    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(4) \"4\"",
+    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(5) \"5\"",
+    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(6) \"6\"",
+    "msg": "centred text 96px left of the middle of its box (74px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span.circled \"7\"",
+    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(8) \"8\"",
+    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(10) \"10\"",
+    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(11) \"11\"",
+    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(12) \"12\"",
+    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(13) \"13\"",
+    "msg": "centred text 96px left of the middle of its box (73px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(14) \"14\"",
+    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(15) \"15\"",
+    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(17) \"17\"",
+    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(18) \"18\"",
+    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(19) \"19\"",
+    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(20) \"20\"",
+    "msg": "centred text 96px left of the middle of its box (73px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(21) \"21\"",
+    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(22) \"22\"",
+    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(24) \"24\"",
+    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(25) \"25\"",
+    "msg": "centred text 64px right of the middle of its box (233px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(26) \"26\"",
+    "msg": "centred text 96px right of the middle of its box (265px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(27) \"27\"",
+    "msg": "centred text 96px left of the middle of its box (73px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(28) \"28\"",
+    "msg": "centred text 64px left of the middle of its box (105px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(29) \"29\"",
+    "msg": "centred text 32px left of the middle of its box (137px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#calendar-face > div.cal-grid > span:nth-of-type(31) \"31\"",
+    "msg": "centred text 32px right of the middle of its box (201px against 169px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--triptych / section#horizon",
+    "msg": "uneven space at the edge of a band: 24px outside its edge, 90px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tab-wrap",
+    "where": "button#stars \"내 학회\"",
+    "msg": "the row of 6 tabs wraps onto 2 lines and leaves \"내 학회\" alone on the last",
+    "fix": "fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div#mini-face > div.mini-row:nth-of-type(2) > b \"ISCA\"",
+    "msg": "a line of the hero text is sliced by the bottom of the first screen",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div#mini-face > div.mini-row:nth-of-type(2) > span \"12월 7일\"",
+    "msg": "a line of the hero text is sliced by the bottom of the first screen",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 88,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "off-grid",
+   "where": "div#filters > div.filter-buttons > button:nth-of-type(1) \"T1\"",
+   "msg": "left edge at 114px, 9px off a common edge of its section at 105px (7 elements, like summary); 1 more in this section off the grid too (button#stars at 413px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div#filters > div.filter-buttons > button:nth-of-type(1) \"T1\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#ruler > div.ticks \"마감 눈금. 방향키로 이동하고 엔터로 학회 행을 엽니다.\"",
+   "msg": "a box over half the container wide runs 80-1352px, not on the container's lines at 80-1360px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#ruler > div.ticks \"마감 눈금. 방향키로 이동하고 엔터로 학회 행을 엽니다.\""
+   ]
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "section-height",
+   "where": "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
+   "msg": "the section is 1546px tall (1.7 screens), 254px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#schedule \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성\"",
+    "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
+   ],
+   "reason": "194개 학회의 묶음을 펼치면 문서가 함께 길어져야 한다. 일정표를 고정 높이로 자르면 별도 스크롤이 필요하다."
+  },
+  {
+   "check": "section-height",
+   "where": "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\"",
+   "msg": "the section starts at 3346px, 254px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer#sources \"마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예\""
+   ],
+   "reason": "출처는 펼친 일정 목록 바로 다음에 온다. 앞 목록 높이가 달라져 정수 화면 배수에서 시작하지 않는다."
+  },
+  {
+   "check": "one-section",
+   "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
+   "msg": "the screen at scroll 2700px (stride 3) shows 254px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\""
+   ],
+   "reason": "학회 목록 뒤에 출처가 이어져 목록 끝과 출처 제목을 한 화면에서 볼 수 있다. 목록의 연속 스크롤을 유지한다."
+  },
+  {
+   "check": "neighbour",
+   "where": "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\"",
+   "msg": "framed, 254px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#schedule section.section \"학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI\""
+   ],
+   "reason": "목록 끝에서 푸터가 일부 보인다. 사용자가 목록을 펼친 길이만큼 페이지가 늘어나기 때문이다."
+  }
+ ],
+ "warnCount": 50,
+ "at": "2026-12-07T04:28:14.511Z",
+ "openTold": true
+}

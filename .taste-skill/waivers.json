@@ -1,0 +1,22 @@
+[
+  {
+    "check": "section-height",
+    "target": "section#schedule",
+    "reason": "194개 학회의 묶음을 펼치면 문서가 함께 길어져야 한다. 일정표를 고정 높이로 자르면 별도 스크롤이 필요하다."
+  },
+  {
+    "check": "section-height",
+    "target": "footer#sources",
+    "reason": "출처는 펼친 일정 목록 바로 다음에 온다. 앞 목록 높이가 달라져 정수 화면 배수에서 시작하지 않는다."
+  },
+  {
+    "check": "one-section",
+    "target": "div.closing__cta.close--word",
+    "reason": "학회 목록 뒤에 출처가 이어져 목록 끝과 출처 제목을 한 화면에서 볼 수 있다. 목록의 연속 스크롤을 유지한다."
+  },
+  {
+    "check": "neighbour",
+    "target": "#schedule section.section",
+    "reason": "목록 끝에서 푸터가 일부 보인다. 사용자가 목록을 펼친 길이만큼 페이지가 늘어나기 때문이다."
+  }
+]

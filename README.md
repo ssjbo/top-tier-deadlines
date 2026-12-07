@@ -31,6 +31,8 @@ npm run preview
 | [Systems Conference CFPs](https://github.com/IsaacKhor/cscfp.org) | CSV, 10월 23일, 저장소 라이선스 미표시 | 시간대와 시각 정보가 제한적이라 채택 보류 |
 | [WikiCFP](https://www.wikicfp.com/cfp/) | 행사별 커뮤니티 웹 페이지 | 대량 수집 형식 및 이용 조건을 이번 작업에서 확인하지 못해 제외 |
 
+CHES와 IEEE NetSoft의 웹페이지에서 별도 개방형 데이터 라이선스를 확인하지 못했다. 두 페이지에서는 일정 날짜와 개최 장소만 추출하고 CFP 본문은 저장하거나 배포하지 않는다.
+
 **우선순위**는 사용자 수정, 해당 주최자의 공식 현행표(CHES·NetSoft 2027), CCF, Hugging Face, DS 순이다. 마지막 세 자료는 연도와 회차별로 병합한다. 원본의 회차 순서를 유지하며 같은 학회의 다른 연도·회차는 별도로 남긴다. 순서가 다른 자료를 결합하면 회차가 잘못 연결될 수 있으므로 원본 링크와 회차 설명도 상세에 제공한다. 약칭은 대소문자와 문장부호를 정규화하되 명시된 별칭과 일치해야 한다. 동명 FSE, SEC, SAC는 정식명으로 구분한다. 커뮤니티의 `확정`은 해당 주기 마감이 자료에 있다는 뜻이다. CFP 정정이 먼저 발표될 수 있다.
 
 날짜만 있으면 그날 23:59 AoE로 가정하고 가정을 화면에 표시한다. AoE는 UTC−12이고 PT는 미국 서부의 해당 날짜 서머타임을 따른다. 한국 시간은 브라우저의 지역에 관계없이 Asia/Seoul이다. 미정, 미발표 표식은 빈 날짜로 보존한다. 다가오는 확인 일정이 없으면 회차별로 원래 지역의 지난 마감에 1년만 더해 예상한다. 예상 일정은 행사 주기, 개최 확정, 개최 장소를 보장하지 않는다. 격년 학회에도 적용되는 산술 예상이므로 투고 전 공식 사이트를 확인한다. 지평선 한 눈금은 초록 또는 논문 마감 한 건이다. 목록은 학회별 가장 가까운 일정으로 묶고 각 묶음 안에서 정렬한다.
@@ -64,6 +66,10 @@ gh workflow run pages.yml --repo ssjbo/top-tier-deadlines --ref main
 ```
 
 예정 배포 경로는 `https://ssjbo.github.io/top-tier-deadlines/`다. [GitHub Pages API](https://docs.github.com/en/rest/pages/pages#create-a-github-pages-site)
+
+## 검증 자료
+
+`npm run build && npm run test:browser`는 로컬 Chrome과 네트워크를 사용한다. 별도 사본에서 실제 수집기를 돌려 기존 탭의 변경 알림과 즐겨찾기, .ics 파일, 320px 폭을 확인한다. 실행 후 사본을 삭제한다. 한국어 UI 숫자 폭과 공식 CFP 대조 결과, 디자인 검사 및 캡처는 [검증 보고서](docs/verification.md)에 있다.
 
 ## 디자인과 라이선스
 
