@@ -37,30 +37,7 @@ export async function latestCollection(): Promise<{ record: Collection | null; v
     if (valid(item)) previous = item
   } catch {}
   try {
-    // A failure during deployment does not invalidate a successful collection.
-    async function successfulJob(run: { id: number; run_attempt: number }): Promise<Collection | null> {
-      if (previous?.runId === run.id && run.run_attempt === 1) return previous
-      const jobs = await request('/runs/' + Number(run.id) + '/jobs?filter=all&per_page=100')
-      const successes = jobs.jobs
-        .filter(
-          (j: { name: string; conclusion: string; completed_at?: string }) =>
-            j.name === 'collect' && j.conclusion === 'success' && j.completed_at,
-        )
-        .map((j: { completed_at: string }) => j.completed_at as string)
-        .sort()
-      const record = { time: successes.at(-1), runId: run.id }
-      return valid(record) ? record : null
-    }
-    let newest: Collection | null = null
-    for (let page = 1; !newest; page++) {
-      const runs = await request('/workflows/collect.yml/runs?branch=main&per_page=30&page=' + page)
-      for (const run of runs.workflow_runs) {
-        if (['queued', 'requested', 'waiting'].includes(run.status)) continue
-        newest = await successfulJob(run)
-        if (newest) break
-      }
-      if (runs.workflow_runs.length < 30) break
-    }
+    let newest = await findSuccessfulCollection(request, previous)
     if (newest && previous && Date.parse(previous.time) > Date.parse(newest.time)) newest = previous
     if (newest) {
       try {
@@ -69,5 +46,47 @@ export async function latestCollection(): Promise<{ record: Collection | null; v
       return { record: newest, verified: true }
     }
   } catch {}
+  try {
+    const response = await fetch(new URL('collection-health.json', location.href), {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(4000),
+    })
+    if (response.ok) {
+      const deployed = await response.json()
+      if (valid(deployed) && (!previous || Date.parse(deployed.time) > Date.parse(previous.time)))
+        previous = deployed
+    }
+  } catch {}
   return { record: previous, verified: false }
+}
+
+export async function findSuccessfulCollection(
+  request: (path: string) => Promise<any>,
+  previous: Collection | null = null,
+) {
+  // A failure during deployment does not invalidate a successful collection.
+  async function successfulJob(run: { id: number; run_attempt: number }): Promise<Collection | null> {
+    if (previous?.runId === run.id && run.run_attempt === 1) return previous
+    const jobs = await request('/runs/' + Number(run.id) + '/jobs?filter=all&per_page=100')
+    const successes = jobs.jobs
+      .filter(
+        (j: { name: string; conclusion: string; completed_at?: string }) =>
+          j.name === 'collect' && j.conclusion === 'success' && j.completed_at,
+      )
+      .map((j: { completed_at: string }) => j.completed_at as string)
+      .sort()
+    const record = { time: successes.at(-1), runId: run.id }
+    return valid(record) ? record : null
+  }
+  let newest: Collection | null = null
+  for (let page = 1; !newest; page++) {
+    const runs = await request('/workflows/collect.yml/runs?branch=main&per_page=30&page=' + page)
+    for (const run of runs.workflow_runs) {
+      if (['queued', 'requested', 'waiting'].includes(run.status)) continue
+      newest = await successfulJob(run)
+      if (newest) break
+    }
+    if (runs.workflow_runs.length < 30) break
+  }
+  return newest
 }

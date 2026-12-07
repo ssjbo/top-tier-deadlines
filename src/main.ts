@@ -213,7 +213,7 @@ function paintHealth() {
         ? '마지막 확인 ' + hours + '시간 전. 자동 수집이 지연되고 있습니다.'
         : ''
       : '최근 수집 기록을 확인할 수 없습니다.' +
-        (hours ? ' 마지막으로 확인된 자료는 ' + hours + '시간 전입니다.' : '')
+        (hours ? ' 마지막 확인 ' + hours + '시간 전입니다. 자동 수집이 지연될 수 있습니다.' : '')
   if (delay.textContent !== status) delay.textContent = status
   delay.hidden = !status
 }

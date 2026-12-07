@@ -42,6 +42,7 @@ jobs:
     needs: collect
     if: needs.collect.outputs.changed == 'true' && github.event.repository.private == false && vars.PAGES_ENABLED == 'true'
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
