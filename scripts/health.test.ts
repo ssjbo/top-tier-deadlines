@@ -3,11 +3,11 @@ import { collectionDelay, latestCollection } from '../src/health'
 
 describe('collection status', () => {
   afterEach(() => vi.unstubAllGlobals())
-  it('shows a delay only after two hours and labels the elapsed hours', () => {
+  it('shows a delay only after a six-hour run is missed and labels the elapsed hours', () => {
     const time = '2026-12-07T04:29:20Z'
-    expect(collectionDelay(time, Date.parse(time) + 26 * 3600000)).toBe(0)
-    expect(collectionDelay(time, Date.parse(time) + 26 * 3600000 + 1)).toBe(26)
-    expect(collectionDelay(time, Date.parse(time) + 27.5 * 3600000)).toBe(27)
+    expect(collectionDelay(time, Date.parse(time) + 8 * 3600000)).toBe(0)
+    expect(collectionDelay(time, Date.parse(time) + 8 * 3600000 + 1)).toBe(8)
+    expect(collectionDelay(time, Date.parse(time) + 9.5 * 3600000)).toBe(9)
   })
   it('uses the successful collection job, including when a later publish job fails', async () => {
     vi.stubGlobal('location', { hostname: 'ssjbo.github.io' })

@@ -20,6 +20,22 @@
    "status": "done",
    "reason": "첫 제목 Top-Tier 학회 일정 이걸로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘",
    "round": 1
+  },
+  {
+   "at": "2026-12-07T15:03:09.133Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-12-07T15:03:45.309Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
   }
  ],
  "max": 3,

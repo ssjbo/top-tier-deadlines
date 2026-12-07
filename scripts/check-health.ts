@@ -4,14 +4,14 @@ import type { Browser } from 'playwright'
 /** Exercise the public-origin footer against controlled GitHub responses, without touching the live site. */
 export async function checkHealth(browser: Browser, local: string) {
   const page = await browser.newPage()
-  let elapsed = 27,
+  let elapsed = 9,
     online = true,
     id = 100
   const origin = 'https://ssjbo.github.io'
   await page.route(origin + '/**', async (r) => {
     const u = new URL(r.request().url())
     if (u.pathname.endsWith('/collection-health.json'))
-      return r.fulfill({ json: { runId: 99, time: new Date(Date.now() - 30 * 3600000).toISOString() } })
+      return r.fulfill({ json: { runId: 99, time: new Date(Date.now() - 12 * 3600000).toISOString() } })
     await r.fulfill({ response: await page.request.get(local + u.pathname + u.search) })
   })
   await page.route('https://api.github.com/**', async (r) => {
@@ -26,7 +26,7 @@ export async function checkHealth(browser: Browser, local: string) {
   await page.goto(site)
   const status = page.locator('#collection-delay')
   await status.waitFor()
-  assert.match(await status.innerText(), /마지막 확인 27시간 전.*지연/)
+  assert.match(await status.innerText(), /마지막 확인 9시간 전.*지연/)
   assert.match(await page.locator('#checked').innerText(), /마지막 성공 수집/)
   elapsed = 0
   id = 101
@@ -41,8 +41,8 @@ export async function checkHealth(browser: Browser, local: string) {
   await page.evaluate(() => localStorage.clear())
   await page.reload()
   await page.waitForFunction(() =>
-    /30시간 전/.test(document.querySelector('#collection-delay')?.textContent ?? ''),
+    /12시간 전/.test(document.querySelector('#collection-delay')?.textContent ?? ''),
   )
-  console.log('Footer: missed daily run, fresh successful job, and cached result on API failure passed.')
+  console.log('Footer: missed six-hour run, fresh successful job, and cached result on API failure passed.')
   await page.close()
 }
