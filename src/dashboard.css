@@ -11,6 +11,13 @@
 .mast h1 {
   font-weight: 800;
 }
+/* The lab's mark, traced from its logo file; its two colours are the lab's own. */
+.mast h1 .lab-mark {
+  flex: none;
+  height: 1.05em;
+  width: auto;
+  aspect-ratio: 439 / 504;
+}
 .summary-tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
