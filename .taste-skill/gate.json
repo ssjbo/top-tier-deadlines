@@ -23,6 +23,14 @@
    "status": "done",
    "reason": "30일 이내 마감은 노란색으로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘",
    "round": 0
+  },
+  {
+   "at": "2026-12-07T14:57:16.200Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
   }
  ],
  "max": 3,
