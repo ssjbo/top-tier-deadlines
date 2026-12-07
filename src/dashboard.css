@@ -596,3 +596,71 @@ time,
     align-content: stretch;
   }
 }
+@media (min-width: 640px) {
+  .summary-tiles {
+    margin-top: 7px;
+  }
+}
+.summary-tiles .tile-symbol {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--dot);
+}
+#rows .group-heading::after {
+  margin-inline-start: auto;
+}
+@media (min-width: 821px) {
+  .row-head .row-main {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .row-main strong {
+    width: clamp(143px, 14vw, 194px);
+    flex: 0 1 auto;
+  }
+  .row-main .tier {
+    width: 37px;
+    flex: none;
+  }
+  .row-main .field-name {
+    width: clamp(130px, 14vw, 178px);
+    flex: 0 1 auto;
+  }
+  .row-main .round-name {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 639px) {
+  .summary-tiles .tile-symbol {
+    width: 12px;
+    height: 12px;
+  }
+  #filters {
+    column-gap: 8px;
+  }
+  #filters .filter-line {
+    display: block;
+  }
+  #filters .filter-label {
+    display: block;
+    margin-bottom: 3px;
+  }
+  #filters .filter-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  #filters .filter-options button {
+    width: 100%;
+  }
+  #schedule .due-key {
+    column-gap: 8px;
+  }
+}

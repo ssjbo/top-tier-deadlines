@@ -158,9 +158,9 @@ function render() {
           i +
           '"><summary class="group-heading">' +
           name +
-          ' <small>' +
+          ' (' +
           members.length +
-          '</small></summary><div class="group-members">' +
+          '개)</summary><div class="group-members">' +
           members
             .map(({ c, o, g }) =>
               (presentation.view() === 'cards' ? conferenceCard : conferenceRow)(

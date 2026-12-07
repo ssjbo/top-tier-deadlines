@@ -47,13 +47,61 @@
           </header>
           <div class="summary-tiles" role="group" aria-label="학회 집계로 필터">
             <button type="button" data-scope="all" aria-pressed="false">
-              <span><i aria-hidden="true"></i>전체 학회</span><strong>…</strong></button
+              <span
+                ><svg class="tile-symbol" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="10" fill="currentColor" />
+                  <path
+                    d="M4 7l6-3 6 3-6 3z M4 10l6 3 6-3 M4 13l6 3 6-3"
+                    stroke="white"
+                    fill="none"
+                    stroke-width="1.35"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  /></svg
+                >전체 학회</span
+              ><strong>…</strong></button
             ><button type="button" data-scope="open" aria-pressed="false">
-              <span><i aria-hidden="true"></i>접수 진행·예정</span><strong>…</strong></button
+              <span
+                ><svg class="tile-symbol" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="10" fill="currentColor" />
+                  <path
+                    d="M4 5h12v10H4z M4 6l6 5 6-5"
+                    stroke="white"
+                    fill="none"
+                    stroke-width="1.35"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  /></svg
+                >접수 진행·예정</span
+              ><strong>…</strong></button
             ><button type="button" data-scope="month" aria-pressed="false">
-              <span><i aria-hidden="true"></i>30일 이내 마감</span><strong>…</strong></button
+              <span
+                ><svg class="tile-symbol" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="10" fill="currentColor" />
+                  <path
+                    d="M4 6h12v10H4z M4 9h12 M7 4v4 M13 4v4"
+                    stroke="white"
+                    fill="none"
+                    stroke-width="1.35"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  /></svg
+                >30일 이내 마감</span
+              ><strong>…</strong></button
             ><button type="button" data-scope="week" aria-pressed="false">
-              <span><i aria-hidden="true"></i>7일 이내 마감</span><strong>…</strong>
+              <span
+                ><svg class="tile-symbol" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="10" fill="currentColor" />
+                  <path
+                    d="M10 5v5l3 2 M8 3h4"
+                    stroke="white"
+                    fill="none"
+                    stroke-width="1.35"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  /></svg
+                >7일 이내 마감</span
+              ><strong>…</strong>
             </button>
           </div>
           <div class="panel-tabs" role="tablist" aria-label="마감 탐색">
