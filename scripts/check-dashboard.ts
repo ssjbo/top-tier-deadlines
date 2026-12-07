@@ -32,6 +32,11 @@ export async function checkDashboard(page: Page, data: Snapshot) {
   assert.equal(await page.locator('#map-tab').getAttribute('aria-selected'), 'true')
   assert.equal(new URL(page.url()).searchParams.get('tab'), 'map')
   assert.equal(await scheduleY(), y)
+  if (page.viewportSize()!.width >= 1024) {
+    const map = await page.locator('#world-map').boundingBox(),
+      pane = await page.locator('#map-section').boundingBox()
+    assert.ok(map && pane && map.height > pane.height * 0.7, 'The map should fill its shared tab panel')
+  }
   await page.reload()
   await page.waitForSelector('.conf-row')
   assert.ok(await page.locator('#map-frame').isVisible())

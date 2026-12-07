@@ -566,10 +566,9 @@ time,
 @media (min-width: 821px) {
   .row-head .row-main {
     display: grid;
-    grid-template-columns: minmax(105px, clamp(148px, 15vw, 214px)) 42px minmax(
-        120px,
-        clamp(135px, 15vw, 200px)
-      ) minmax(0, 1fr);
+    grid-template-columns:
+      minmax(105px, clamp(148px, 15vw, 214px)) 42px minmax(120px, clamp(135px, 15vw, 200px))
+      minmax(0, 1fr);
     justify-items: start;
     gap: 8px;
   }
@@ -591,4 +590,9 @@ time,
 }
 #map-section #world-map {
   max-height: none;
+}
+@media (min-width: 640px) {
+  #map-section {
+    align-content: stretch;
+  }
 }
