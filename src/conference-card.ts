@@ -24,7 +24,7 @@ export function conferenceCard(
   changed: boolean,
   starred: boolean,
 ) {
-  const r = o?.r,
+  const r = o?.r ?? c.announced,
     est = !!o?.estimated,
     attrs = openAttrs(c, r, est),
     dates = cardDates(r, est)
@@ -90,7 +90,7 @@ export function conferenceCard(
     html(c.name) +
     '</p><p class="card-place">' +
     icon('pin') +
-    html((!est && r?.placeKo) || '개최 정보 미정') +
+    html(r?.placeKo || '개최 정보 미정') +
     '</p><div class="card-tags">' +
     fieldTag(c.field) +
     tier(c.tier) +

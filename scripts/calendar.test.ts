@@ -63,7 +63,10 @@ describe('회차별 개최 정보', () => {
     const c = classify(conference, [round], '2027-03-01')
     expect(c.status).toBe('예상')
     expect(c.estimates[0]).toMatchObject({ eventStart: null, eventEnd: null, place: '', placeKo: '' })
-    expect(meetingText(round, true)).toBe('개최 정보 미정')
+    expect(meetingText(c.estimates[0])).toBe('개최 정보 미정')
+    expect(
+      meetingText({ ...c.estimates[0], eventStart: '2028-06-01', eventEnd: '2028-06-03', placeKo: '대한민국 서울' }),
+    ).toBe('2028년 6월 1일–3일, 대한민국 서울')
     expect(meetingText(round)).toContain('캐나다 밴쿠버')
     expect(homepage(c, round, true)).toBe(conference.url)
     expect(homepage(c, round)).toBe(round.url)

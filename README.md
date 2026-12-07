@@ -39,6 +39,8 @@ CHES와 IEEE NetSoft의 웹페이지에서 별도 개방형 데이터 라이선�
 
 `data/overrides.yml`은 배열이다. `id`, `year`, `slot`(1부터), 공식 근거 `source`가 필요하다. `paper`, `abstract`, `timezone`, `label`, `event`, `place`, `url` 중 수정할 값만 더한다. 시각은 `YYYY-MM-DD HH:mm:ss`, 날짜는 `YYYY-MM-DD` 형식이다. 빈 마감(`null`)은 철회를 뜻한다.
 
+`data/meetings.yml`은 마감 자료보다 먼저 발표된 개최 정보를 담는다. `id`, `year`, 개최지 `place`, 공식 근거 `source`가 필요하고 개최일 `event`(예: `October 3-7, 2027`)는 발표된 경우에만 적는다. 해당 연도 회차의 개최지가 수집 자료에 없을 때만 채우며, 마감이 아직 작년 기준 예상인 회차에도 표시한다. 다가오는 마감이 전혀 없는 학회는 발표된 다음 회차의 개최 정보만 보여 준다. 추정하거나 지난 회차에서 복사한 장소는 넣지 않는다. 새 도시는 `scripts/venues.ts`의 한글 이름과 `data/venue-coordinates.json`의 GeoNames 좌표를 함께 추가한다.
+
 ## 자동 갱신과 변경 이력
 
 GitHub Actions가 매일 한국 시간 0시(15:00 UTC)에 수집을 예약하며 수동 실행도 지원한다. 예약은 실제 실행 시각을 보장하지 않는다. Actions 혼잡, 자료 제공 중단, 탭의 5분 확인 간격 때문에 더 늦어질 수 있다. 필요한 자료 중 하나라도 실패하면 파일을 쓰기 전에 작업이 실패한다. 이전 데이터와 이력은 계속 이용할 수 있다.
@@ -78,4 +80,4 @@ gh workflow run pages.yml --repo ssjbo/top-tier-deadlines --ref main
 
 `public/assets`에서 사용 중인 tasteskill 런타임 파일은 원본 그대로 제공한다. Vite 빌드는 실제 사용하는 파일만 복사한다. 제목과 본문은 Pretendard Variable, 숫자와 날짜는 JetBrains Mono를 자체 호스팅한다. 두 웹폰트는 사용하는 글리프로 줄였다. Pretendard의 예약 이름을 존중해 수정본의 내부 패밀리명은 Deadline Sans로 등록했다. 글꼴 OFL 및 자료 라이선스는 `public/licenses`에 있다.
 
-CCF의 회차별 `decision_deadline`, Hugging Face의 `notification`과 `camera_ready` 및 CHES의 공식 회차별 일정을 수집한다. Hugging Face에서 여러 회차가 있는 경우 같은 회차임을 구분할 수 있는 항목만 연결한다. 서로 다른 자료의 보조 일정은 초록 또는 논문 마감 시각이 일치하는 회차에서만 보완한다. 예상 회차에 통지·최종본·개최일을 복사하지 않는다. 카드의 캘린더 버튼은 선택한 일정 하나를 내보내며 개최 기간은 현지 날짜 기준 종일 행사로 기록한다.
+CCF의 회차별 `decision_deadline`, Hugging Face의 `notification`과 `camera_ready` 및 CHES의 공식 회차별 일정을 수집한다. Hugging Face에서 여러 회차가 있는 경우 같은 회차임을 구분할 수 있는 항목만 연결한다. 서로 다른 자료의 보조 일정은 초록 또는 논문 마감 시각이 일치하는 회차에서만 보완한다. 예상 회차에 지난 회차의 통지·최종본·개최일을 복사하지 않는다. 공식 발표된 개최 정보(`data/meetings.yml`)만 예상 회차에 붙인다. 카드의 캘린더 버튼은 선택한 일정 하나를 내보내며 개최 기간은 현지 날짜 기준 종일 행사로 기록한다.

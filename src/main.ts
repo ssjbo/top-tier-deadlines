@@ -187,7 +187,7 @@ function render() {
   const displayed = new Map(
     snapshot.conferences.map((c) => [
       c.id,
-      displayedOccurrence(stamps.get(c.id)!, now),
+      displayedOccurrence(stamps.get(c.id)!, now, !!c.announced),
     ]),
   );
   presentation.count([...displayed.values()], now);
@@ -369,11 +369,15 @@ document.addEventListener("click", (e) => {
       ?.querySelector<HTMLElement>(".row-main");
     const c = snapshot.conferences.find((x) => x.id === head?.dataset.open);
     const est = head?.dataset.estimate === "1";
-    const r = (est ? c?.estimates : c?.rounds)?.find(
-      (x) =>
-        x.year === Number(head?.dataset.year) &&
-        x.slot === Number(head?.dataset.slot),
-    );
+    const r =
+      (est ? c?.estimates : c?.rounds)?.find(
+        (x) =>
+          x.year === Number(head?.dataset.year) &&
+          x.slot === Number(head?.dataset.slot),
+      ) ??
+      (c?.announced?.year === Number(head?.dataset.year)
+        ? c.announced
+        : undefined);
     const d = cardDates(r, est).find((x) => x.kind === btn.dataset.ics);
     if (c && r && d)
       downloadIcs(

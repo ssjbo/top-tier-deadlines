@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-07T13:26:51.134Z",
+  "collectedAt": "2026-12-07T14:47:07.485Z",
   "conferences": [
     {
       "id": "S001",
@@ -746,12 +746,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/HI/chi.yml",
           "url": "https://chi2027.acm.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "May 8-12, 2028",
+          "place": "Cape Town, South Africa",
+          "eventStart": "2028-05-08",
+          "eventEnd": "2028-05-12",
+          "placeKo": "남아프리카 케이프타운",
+          "hosts": [
+            {
+              "code": "ZA",
+              "city": "케이프타운",
+              "lon": 18.4232,
+              "lat": -33.9258
+            }
+          ],
+          "meetingSource": "https://chi2028.acm.org/"
         }
       ],
       "status": "예상"
@@ -840,11 +848,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/crypto.yml",
           "url": "https://crypto.iacr.org/2026/",
           "event": "",
-          "place": "",
+          "place": "Santa Barbara, CA, USA",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "미국 샌타바버라",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "샌타바버라",
+              "lon": -119.6982,
+              "lat": 34.4208
+            }
+          ],
+          "meetingSource": "https://crypto.iacr.org/2027/"
         }
       ],
       "status": "예상"
@@ -957,11 +973,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/cvpr.yml",
           "url": "https://cvpr.thecvf.com/Conferences/2027",
           "event": "",
-          "place": "",
+          "place": "San Antonio, TX, USA",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "미국 샌안토니오",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "샌안토니오",
+              "lon": -98.4936,
+              "lat": 29.4241
+            }
+          ],
+          "meetingSource": "https://tc.computer.org/tcpami/conferences/"
         }
       ],
       "status": "예상"
@@ -1260,11 +1284,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/fse.yml",
           "url": "https://conf.researchr.org/home/fse-2027",
           "event": "",
-          "place": "",
+          "place": "Milan, Italy",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "이탈리아 밀라노",
+          "hosts": [
+            {
+              "code": "IT",
+              "city": "밀라노",
+              "lon": 9.1895,
+              "lat": 45.4643
+            }
+          ],
+          "meetingSource": "https://www.esec-fse.org/upcoming_events"
         }
       ],
       "status": "예상"
@@ -1435,7 +1467,30 @@
         }
       ],
       "estimates": [],
-      "status": "지남"
+      "status": "지남",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://iccv.thecvf.com/Conferences/2027",
+        "event": "October 2-8, 2027",
+        "place": "Hong Kong, China",
+        "eventStart": "2027-10-02",
+        "eventEnd": "2027-10-08",
+        "placeKo": "중국 홍콩",
+        "hosts": [
+          {
+            "code": "HK",
+            "city": "홍콩",
+            "lon": 114.1747,
+            "lat": 22.2783
+          }
+        ],
+        "meetingSource": "https://iccv.thecvf.com/Conferences/2027",
+        "source": "https://iccv.thecvf.com/Conferences/2027"
+      }
     },
     {
       "id": "S014",
@@ -1661,12 +1716,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/icse.yml",
           "url": "https://conf.researchr.org/home/icse-2027",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "April 29 - May 7, 2028",
+          "place": "Waikoloa, HI, USA",
+          "eventStart": "2028-04-29",
+          "eventEnd": "2028-05-07",
+          "placeKo": "미국 와이콜로아",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "와이콜로아",
+              "lon": -155.7893,
+              "lat": 19.9394
+            }
+          ],
+          "meetingSource": "https://conf.researchr.org/home/icse-2028"
         }
       ],
       "status": "예상"
@@ -2902,12 +2965,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/rtss.yml",
           "url": "http://2026.rtss.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "November 30 - December 3, 2027",
+          "place": "Naples, Italy",
+          "eventStart": "2027-11-30",
+          "eventEnd": "2027-12-03",
+          "placeKo": "이탈리아 나폴리",
+          "hosts": [
+            {
+              "code": "IT",
+              "city": "나폴리",
+              "lon": 14.2681,
+              "lat": 40.8522
+            }
+          ],
+          "meetingSource": "https://2027.rtss.org/"
         }
       ],
       "status": "예상"
@@ -3289,12 +3360,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/siga.yml",
           "url": "https://asia.siggraph.org/2026/about-the-event/siggraph-asia-2027/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "November 30 - December 3, 2027",
+          "place": "Tokyo, Japan",
+          "eventStart": "2027-11-30",
+          "eventEnd": "2027-12-03",
+          "placeKo": "일본 도쿄",
+          "hosts": [
+            {
+              "code": "JP",
+              "city": "도쿄",
+              "lon": 139.6917,
+              "lat": 35.6895
+            }
+          ],
+          "meetingSource": "https://asia.siggraph.org/2026/about-the-event/siggraph-asia-2027/"
         }
       ],
       "status": "예상"
@@ -3697,12 +3776,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigmod.yml",
           "url": "https://2027.sigmod.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "June 17-23, 2028",
+          "place": "Seoul, South Korea",
+          "eventStart": "2028-06-17",
+          "eventEnd": "2028-06-23",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ],
+          "meetingSource": "https://2028.sigmod.org/"
         },
         {
           "year": 2028,
@@ -3720,12 +3807,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigmod.yml",
           "url": "https://2027.sigmod.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "June 17-23, 2028",
+          "place": "Seoul, South Korea",
+          "eventStart": "2028-06-17",
+          "eventEnd": "2028-06-23",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ],
+          "meetingSource": "https://2028.sigmod.org/"
         },
         {
           "year": 2028,
@@ -3743,12 +3838,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigmod.yml",
           "url": "https://2027.sigmod.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "June 17-23, 2028",
+          "place": "Seoul, South Korea",
+          "eventStart": "2028-06-17",
+          "eventEnd": "2028-06-23",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ],
+          "meetingSource": "https://2028.sigmod.org/"
         },
         {
           "year": 2028,
@@ -3766,12 +3869,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigmod.yml",
           "url": "https://2027.sigmod.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "June 17-23, 2028",
+          "place": "Seoul, South Korea",
+          "eventStart": "2028-06-17",
+          "eventEnd": "2028-06-23",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ],
+          "meetingSource": "https://2028.sigmod.org/"
         }
       ],
       "status": "예상"
@@ -3872,11 +3983,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/sosp.yml",
           "url": "https://sigops.org/s/conferences/sosp/2026/index.html",
           "event": "",
-          "place": "",
+          "place": "Vancouver, Canada",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "캐나다 밴쿠버",
+          "hosts": [
+            {
+              "code": "CA",
+              "city": "밴쿠버",
+              "lon": -123.1193,
+              "lat": 49.2497
+            }
+          ],
+          "meetingSource": "https://www.sigops.org/newsletter-issue/3952/"
         }
       ],
       "status": "예상"
@@ -4137,12 +4256,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/nsdi.yml",
           "url": "https://www.usenix.org/conferences/byname/178",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "May 9-11, 2028",
+          "place": "Santa Clara, CA, USA",
+          "eventStart": "2028-05-09",
+          "eventEnd": "2028-05-11",
+          "placeKo": "미국 샌타클래라",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "샌타클래라",
+              "lon": -121.9552,
+              "lat": 37.3541
+            }
+          ],
+          "meetingSource": "https://www.usenix.org/conferences/byname/178"
         },
         {
           "year": 2028,
@@ -4160,12 +4287,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/nsdi.yml",
           "url": "https://www.usenix.org/conferences/byname/178",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "May 9-11, 2028",
+          "place": "Santa Clara, CA, USA",
+          "eventStart": "2028-05-09",
+          "eventEnd": "2028-05-11",
+          "placeKo": "미국 샌타클래라",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "샌타클래라",
+              "lon": -121.9552,
+              "lat": 37.3541
+            }
+          ],
+          "meetingSource": "https://www.usenix.org/conferences/byname/178"
         }
       ],
       "status": "예상"
@@ -4357,11 +4492,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/vis.yml",
           "url": "https://ieeevis.org/year/2026/welcome",
           "event": "",
-          "place": "",
+          "place": "Chicago, IL, USA",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "미국 시카고",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "시카고",
+              "lon": -87.65,
+              "lat": 41.85
+            }
+          ],
+          "meetingSource": "https://ieeevis.org/year/2026/welcome"
         }
       ],
       "status": "예상"
@@ -5181,11 +5324,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/www.yml",
           "url": "https://www2027.thewebconf.org/",
           "event": "",
-          "place": "",
+          "place": "Edmonton, Canada",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "캐나다 에드먼턴",
+          "hosts": [
+            {
+              "code": "CA",
+              "city": "에드먼턴",
+              "lon": -113.4687,
+              "lat": 53.5501
+            }
+          ],
+          "meetingSource": "https://www.sigweb.hosting.acm.org/conferences/upcoming/83-announcement-of-the-venue-for-acm-webconf-2028"
         }
       ],
       "status": "예상"
@@ -5273,12 +5424,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ase.yml",
           "url": "https://conf.researchr.org/home/ase-2026",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 24-28, 2027",
+          "place": "El Paso, TX, USA",
+          "eventStart": "2027-10-24",
+          "eventEnd": "2027-10-28",
+          "placeKo": "미국 엘패소",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "엘패소",
+              "lon": -106.4869,
+              "lat": 31.7587
+            }
+          ],
+          "meetingSource": "https://conf.researchr.org/home/ase-2027"
         }
       ],
       "status": "예상"
@@ -5385,11 +5544,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/cikm.yml",
           "url": "https://cikm2026.diag.uniroma1.it/",
           "event": "",
-          "place": "",
+          "place": "Sydney, Australia",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "호주 시드니",
+          "hosts": [
+            {
+              "code": "AU",
+              "city": "시드니",
+              "lon": 151.2073,
+              "lat": -33.8678
+            }
+          ],
+          "meetingSource": "https://conferences.cs.umbc.edu/cikm/"
         }
       ],
       "status": "예상"
@@ -5717,7 +5884,30 @@
         }
       ],
       "estimates": [],
-      "status": "지남"
+      "status": "지남",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://cscw.acm.org/2027/",
+        "event": "October 16-20, 2027",
+        "place": "Philadelphia, PA, USA",
+        "eventStart": "2027-10-16",
+        "eventEnd": "2027-10-20",
+        "placeKo": "미국 필라델피아",
+        "hosts": [
+          {
+            "code": "US",
+            "city": "필라델피아",
+            "lon": -75.1636,
+            "lat": 39.9524
+          }
+        ],
+        "meetingSource": "https://cscw.acm.org/2027/",
+        "source": "https://cscw.acm.org/2027/"
+      }
     },
     {
       "id": "S043",
@@ -5821,11 +6011,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/dac.yml",
           "url": "https://dac.com/2027/authors/call-for-contributions",
           "event": "",
-          "place": "",
+          "place": "San Jose, CA, USA",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "미국 새너제이",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "새너제이",
+              "lon": -121.895,
+              "lat": 37.3394
+            }
+          ],
+          "meetingSource": "https://archive.dac.com/media-center/dac-press-releases/siliconvalley-welcomes-dac.html"
         }
       ],
       "status": "예상"
@@ -7482,12 +7680,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/mm.yml",
           "url": "https://2027.acmmm.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "November 8-12, 2027",
+          "place": "Hong Kong, China",
+          "eventStart": "2027-11-08",
+          "eventEnd": "2027-11-12",
+          "placeKo": "중국 홍콩",
+          "hosts": [
+            {
+              "code": "HK",
+              "city": "홍콩",
+              "lon": 114.1747,
+              "lat": 22.2783
+            }
+          ],
+          "meetingSource": "https://2027.acmmm.org/"
         }
       ],
       "status": "예상"
@@ -8059,11 +8265,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/pact.yml",
           "url": "https://pact2026.github.io/",
           "event": "",
-          "place": "",
+          "place": "Tokyo, Japan",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "일본 도쿄",
+          "hosts": [
+            {
+              "code": "JP",
+              "city": "도쿄",
+              "lon": 139.6917,
+              "lat": 35.6895
+            }
+          ],
+          "meetingSource": "https://pact2026.github.io/"
         }
       ],
       "status": "예상"
@@ -8268,12 +8482,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/podc.yml",
           "url": "https://www.podc.org/podc2026/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "June 21-25, 2027",
+          "place": "Reykjavik, Iceland",
+          "eventStart": "2027-06-21",
+          "eventEnd": "2027-06-25",
+          "placeKo": "아이슬란드 레이캬비크",
+          "hosts": [
+            {
+              "code": "IS",
+              "city": "레이캬비크",
+              "lon": -21.8954,
+              "lat": 64.1355
+            }
+          ],
+          "meetingSource": "https://www.podc.org/podc2027/"
         }
       ],
       "status": "예상"
@@ -9211,11 +9433,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CT/socg.yml",
           "url": "https://cgweek27.computational-geometry.org/",
           "event": "",
-          "place": "",
+          "place": "Vienna, Austria",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "오스트리아 빈",
+          "hosts": [
+            {
+              "code": "AT",
+              "city": "빈",
+              "lon": 16.3721,
+              "lat": 48.2085
+            }
+          ],
+          "meetingSource": "https://computational-geometry.org/cg-week/"
         }
       ],
       "status": "예상"
@@ -9666,12 +9896,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/HI/ubicomp.yml",
           "url": "https://sigchi.org/events/ubicomp-2027/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 3-7, 2027",
+          "place": "Seoul, South Korea",
+          "eventStart": "2027-10-03",
+          "eventEnd": "2027-10-07",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ],
+          "meetingSource": "https://sigchi.org/events/ubicomp-2027/"
         },
         {
           "year": 2027,
@@ -9685,12 +9923,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/HI/ubicomp.yml",
           "url": "https://sigchi.org/events/ubicomp-2027/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 3-7, 2027",
+          "place": "Seoul, South Korea",
+          "eventStart": "2027-10-03",
+          "eventEnd": "2027-10-07",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ],
+          "meetingSource": "https://sigchi.org/events/ubicomp-2027/"
         }
       ],
       "status": "예상"
@@ -11149,12 +11395,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/asiacrypt.yml",
           "url": "https://asiacrypt.iacr.org/2026/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "December 13-17, 2027",
+          "place": "Nagoya, Japan",
+          "eventStart": "2027-12-13",
+          "eventEnd": "2027-12-17",
+          "placeKo": "일본 나고야",
+          "hosts": [
+            {
+              "code": "JP",
+              "city": "나고야",
+              "lon": 136.9064,
+              "lat": 35.1815
+            }
+          ],
+          "meetingSource": "https://www.iacr.org/events/"
         }
       ],
       "status": "예상"
@@ -11177,7 +11431,30 @@
       "aliases": [],
       "rounds": [],
       "estimates": [],
-      "status": "미정"
+      "status": "미정",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://esweek.org/cases/",
+        "event": "October 10-15, 2027",
+        "place": "Long Beach, CA, USA",
+        "eventStart": "2027-10-10",
+        "eventEnd": "2027-10-15",
+        "placeKo": "미국 롱비치",
+        "hosts": [
+          {
+            "code": "US",
+            "city": "롱비치",
+            "lon": -118.1892,
+            "lat": 33.767
+          }
+        ],
+        "meetingSource": "https://esweek.org/cases/",
+        "source": "https://esweek.org/cases/"
+      }
     },
     {
       "id": "S089",
@@ -11590,12 +11867,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/codesisss.yml",
           "url": "https://esweek.org/codes_isss_cfp/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 10-15, 2027",
+          "place": "Long Beach, CA, USA",
+          "eventStart": "2027-10-10",
+          "eventEnd": "2027-10-15",
+          "placeKo": "미국 롱비치",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "롱비치",
+              "lon": -118.1892,
+              "lat": 33.767
+            }
+          ],
+          "meetingSource": "https://esweek.org/"
         }
       ],
       "status": "예상"
@@ -12628,11 +12913,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/eg.yml",
           "url": "https://eg2027.isti.cnr.it/",
           "event": "",
-          "place": "",
+          "place": "Zaragoza, Spain",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "스페인 사라고사",
+          "hosts": [
+            {
+              "code": "ES",
+              "city": "사라고사",
+              "lon": -0.8773,
+              "lat": 41.6561
+            }
+          ],
+          "meetingSource": "https://www.eg.org/wp/eurographics-annual-conference/"
         }
       ],
       "status": "예상"
@@ -12732,12 +13025,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/emsoft.yml",
           "url": "https://esweek.org/emsoft/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 10-15, 2027",
+          "place": "Long Beach, CA, USA",
+          "eventStart": "2027-10-10",
+          "eventEnd": "2027-10-15",
+          "placeKo": "미국 롱비치",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "롱비치",
+              "lon": -118.1892,
+              "lat": 33.767
+            }
+          ],
+          "meetingSource": "https://esweek.org/"
         }
       ],
       "status": "예상"
@@ -12861,7 +13162,30 @@
       "aliases": [],
       "rounds": [],
       "estimates": [],
-      "status": "미정"
+      "status": "미정",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://etaps.org/about/esop/",
+        "event": "April 12-15, 2027",
+        "place": "Copenhagen, Denmark",
+        "eventStart": "2027-04-12",
+        "eventEnd": "2027-04-15",
+        "placeKo": "덴마크 코펜하겐",
+        "hosts": [
+          {
+            "code": "DK",
+            "city": "코펜하겐",
+            "lon": 12.5655,
+            "lat": 55.6759
+          }
+        ],
+        "meetingSource": "https://etaps.org/2027/",
+        "source": "https://etaps.org/2027/"
+      }
     },
     {
       "id": "S104",
@@ -12998,12 +13322,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml",
           "url": "https://sites.google.com/di.uniroma1.it/esorics2026/home",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "September 13-17, 2027",
+          "place": "Vienna, Austria",
+          "eventStart": "2027-09-13",
+          "eventEnd": "2027-09-17",
+          "placeKo": "오스트리아 빈",
+          "hosts": [
+            {
+              "code": "AT",
+              "city": "빈",
+              "lon": 16.3721,
+              "lat": 48.2085
+            }
+          ],
+          "meetingSource": "https://www.esorics2027.org/"
         },
         {
           "year": 2027,
@@ -13017,12 +13349,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml",
           "url": "https://sites.google.com/di.uniroma1.it/esorics2026/home",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "September 13-17, 2027",
+          "place": "Vienna, Austria",
+          "eventStart": "2027-09-13",
+          "eventEnd": "2027-09-17",
+          "placeKo": "오스트리아 빈",
+          "hosts": [
+            {
+              "code": "AT",
+              "city": "빈",
+              "lon": 16.3721,
+              "lat": 48.2085
+            }
+          ],
+          "meetingSource": "https://www.esorics2027.org/"
         }
       ],
       "status": "예상"
@@ -13758,12 +14098,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/icpp.yml",
           "url": "https://icpp2026.github.io/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "September 13-17, 2027",
+          "place": "Sapporo, Japan",
+          "eventStart": "2027-09-13",
+          "eventEnd": "2027-09-17",
+          "placeKo": "일본 삿포로",
+          "hosts": [
+            {
+              "code": "JP",
+              "city": "삿포로",
+              "lon": 141.35,
+              "lat": 43.0667
+            }
+          ],
+          "meetingSource": "https://icpp2027.github.io/"
         }
       ],
       "status": "예상"
@@ -14630,12 +14978,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/ismar.yml",
           "url": "https://www.ieeeismar.net/2027/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 11-15, 2027",
+          "place": "Kobe, Japan",
+          "eventStart": "2027-10-11",
+          "eventEnd": "2027-10-15",
+          "placeKo": "일본 고베",
+          "hosts": [
+            {
+              "code": "JP",
+              "city": "고베",
+              "lon": 135.183,
+              "lat": 34.6913
+            }
+          ],
+          "meetingSource": "https://www.ieeeismar.net/2027/"
         }
       ],
       "status": "예상"
@@ -14820,12 +15176,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/iswc.yml",
           "url": "https://iswc2027.semanticweb.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 24-28, 2027",
+          "place": "Montevideo, Uruguay",
+          "eventStart": "2027-10-24",
+          "eventEnd": "2027-10-28",
+          "placeKo": "우루과이 몬테비데오",
+          "hosts": [
+            {
+              "code": "UY",
+              "city": "몬테비데오",
+              "lon": -56.1882,
+              "lat": -34.9033
+            }
+          ],
+          "meetingSource": "https://iswc2027.semanticweb.org/"
         }
       ],
       "status": "예상"
@@ -15550,12 +15914,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/pg.yml",
           "url": "https://pacificgraphics2027.github.io/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 10-13, 2027",
+          "place": "Hong Kong, China",
+          "eventStart": "2027-10-10",
+          "eventEnd": "2027-10-13",
+          "placeKo": "중국 홍콩",
+          "hosts": [
+            {
+              "code": "HK",
+              "city": "홍콩",
+              "lon": 114.1747,
+              "lat": 22.2783
+            }
+          ],
+          "meetingSource": "https://pacificgraphics2027.github.io/"
         }
       ],
       "status": "예상"
@@ -15644,11 +16016,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/raid.yml",
           "url": "https://raid2026.org",
           "event": "",
-          "place": "",
+          "place": "Chicago, IL, USA",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "미국 시카고",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "시카고",
+              "lon": -87.65,
+              "lat": 41.85
+            }
+          ],
+          "meetingSource": "https://raid2027.org/"
         }
       ],
       "status": "예상"
@@ -15859,12 +16239,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/recsys.yml",
           "url": "https://recsys.acm.org/recsys27/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "August 23-27, 2027",
+          "place": "Honolulu, HI, USA",
+          "eventStart": "2027-08-23",
+          "eventEnd": "2027-08-27",
+          "placeKo": "미국 호놀룰루",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "호놀룰루",
+              "lon": -157.8583,
+              "lat": 21.3069
+            }
+          ],
+          "meetingSource": "https://recsys.acm.org/recsys27/"
         }
       ],
       "status": "예상"
@@ -16252,7 +16640,30 @@
       "aliases": [],
       "rounds": [],
       "estimates": [],
-      "status": "미정"
+      "status": "미정",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://etaps.org/about/tacas/",
+        "event": "April 12-15, 2027",
+        "place": "Copenhagen, Denmark",
+        "eventStart": "2027-04-12",
+        "eventEnd": "2027-04-15",
+        "placeKo": "덴마크 코펜하겐",
+        "hosts": [
+          {
+            "code": "DK",
+            "city": "코펜하겐",
+            "lon": 12.5655,
+            "lat": 55.6759
+          }
+        ],
+        "meetingSource": "https://etaps.org/2027/",
+        "source": "https://etaps.org/2027/"
+      }
     },
     {
       "id": "S136",
@@ -17195,12 +17606,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/cluster.yml",
           "url": "https://clustercomp.org/2026",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "September 21-24, 2027",
+          "place": "Rennes, France",
+          "eventStart": "2027-09-21",
+          "eventEnd": "2027-09-24",
+          "placeKo": "프랑스 렌",
+          "hosts": [
+            {
+              "code": "FR",
+              "city": "렌",
+              "lon": -1.6743,
+              "lat": 48.1111
+            }
+          ],
+          "meetingSource": "https://clustercomp.org/2027/"
         }
       ],
       "status": "예상"
@@ -17814,7 +18233,30 @@
       "aliases": [],
       "rounds": [],
       "estimates": [],
-      "status": "미정"
+      "status": "미정",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://www.ecrts.org/",
+        "event": "July 13-16, 2027",
+        "place": "Prague, Czech Republic",
+        "eventStart": "2027-07-13",
+        "eventEnd": "2027-07-16",
+        "placeKo": "체코 프라하",
+        "hosts": [
+          {
+            "code": "CZ",
+            "city": "프라하",
+            "lon": 14.4208,
+            "lat": 50.088
+          }
+        ],
+        "meetingSource": "https://www.ecrts.org/",
+        "source": "https://www.ecrts.org/"
+      }
     },
     {
       "id": "S152",
@@ -17911,12 +18353,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/egsr.yml",
           "url": "https://www.egsr2027.usi.ch/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "July 5-7, 2027",
+          "place": "Lugano, Switzerland",
+          "eventStart": "2027-07-05",
+          "eventEnd": "2027-07-07",
+          "placeKo": "스위스 루가노",
+          "hosts": [
+            {
+              "code": "CH",
+              "city": "루가노",
+              "lon": 8.96,
+              "lat": 46.0101
+            }
+          ],
+          "meetingSource": "https://www.egsr2027.usi.ch/"
         }
       ],
       "status": "예상"
@@ -18016,12 +18466,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/europar.yml",
           "url": "https://2026.euro-par.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "August 23-27, 2027",
+          "place": "Groningen, Netherlands",
+          "eventStart": "2027-08-23",
+          "eventEnd": "2027-08-27",
+          "placeKo": "네덜란드 흐로닝언",
+          "hosts": [
+            {
+              "code": "NL",
+              "city": "흐로닝언",
+              "lon": 6.5667,
+              "lat": 53.2192
+            }
+          ],
+          "meetingSource": "https://2027.euro-par.org/"
         }
       ],
       "status": "예상"
@@ -18120,12 +18578,20 @@
           },
           "source": "https://github.com/huggingface/ai-deadlines/blob/main/src/data/conferences/facct.yml",
           "url": "https://facctconference.org/",
-          "event": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "place": "",
-          "placeKo": "",
-          "hosts": []
+          "event": "June 21-24, 2027",
+          "eventStart": "2027-06-21",
+          "eventEnd": "2027-06-24",
+          "place": "Vila Nova de Gaia, Portugal",
+          "placeKo": "포르투갈 빌라노바드가이아",
+          "hosts": [
+            {
+              "code": "PT",
+              "city": "빌라노바드가이아",
+              "lon": -8.6124,
+              "lat": 41.124
+            }
+          ],
+          "meetingSource": "https://facctconference.org/2027/"
         },
         {
           "year": 2027,
@@ -18139,12 +18605,20 @@
           "abstract": null,
           "source": "https://github.com/huggingface/ai-deadlines/blob/main/src/data/conferences/facct.yml",
           "url": "https://facctconference.org/",
-          "event": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "place": "",
-          "placeKo": "",
-          "hosts": []
+          "event": "June 21-24, 2027",
+          "eventStart": "2027-06-21",
+          "eventEnd": "2027-06-24",
+          "place": "Vila Nova de Gaia, Portugal",
+          "placeKo": "포르투갈 빌라노바드가이아",
+          "hosts": [
+            {
+              "code": "PT",
+              "city": "빌라노바드가이아",
+              "lon": -8.6124,
+              "lat": 41.124
+            }
+          ],
+          "meetingSource": "https://facctconference.org/2027/"
         }
       ],
       "status": "예상"
@@ -18318,7 +18792,30 @@
       "aliases": [],
       "rounds": [],
       "estimates": [],
-      "status": "미정"
+      "status": "미정",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://www.highperformancegraphics.org/",
+        "event": "July 7-9, 2027",
+        "place": "Lugano, Switzerland",
+        "eventStart": "2027-07-07",
+        "eventEnd": "2027-07-09",
+        "placeKo": "스위스 루가노",
+        "hosts": [
+          {
+            "code": "CH",
+            "city": "루가노",
+            "lon": 8.96,
+            "lat": 46.0101
+          }
+        ],
+        "meetingSource": "https://www.highperformancegraphics.org/2027/",
+        "source": "https://www.highperformancegraphics.org/2027/"
+      }
     },
     {
       "id": "S159",
@@ -18429,12 +18926,20 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/icassp.yml",
           "url": "https://2028.ieeeicassp.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "May 28 - June 2, 2028",
+          "place": "Tokyo, Japan",
+          "eventStart": "2028-05-28",
+          "eventEnd": "2028-06-02",
+          "placeKo": "일본 도쿄",
+          "hosts": [
+            {
+              "code": "JP",
+              "city": "도쿄",
+              "lon": 139.6917,
+              "lat": 35.6895
+            }
+          ],
+          "meetingSource": "https://2028.ieeeicassp.org/"
         }
       ],
       "status": "예상"
@@ -19479,12 +19984,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/issre.yml",
           "url": "https://conf.researchr.org/home/issre-2027",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "October 19-22, 2027",
+          "place": "Macau, China",
+          "eventStart": "2027-10-19",
+          "eventEnd": "2027-10-22",
+          "placeKo": "중국 마카오",
+          "hosts": [
+            {
+              "code": "MO",
+              "city": "마카오",
+              "lon": 113.5461,
+              "lat": 22.2006
+            }
+          ],
+          "meetingSource": "https://conf.researchr.org/home/issre-2027"
         }
       ],
       "status": "예상"
@@ -20609,12 +21122,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml",
           "url": "https://ecmlpkdd.org/2027/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "August 30 - September 3, 2027",
+          "place": "Eindhoven, Netherlands",
+          "eventStart": "2027-08-30",
+          "eventEnd": "2027-09-03",
+          "placeKo": "네덜란드 에인트호번",
+          "hosts": [
+            {
+              "code": "NL",
+              "city": "에인트호번",
+              "lon": 5.4778,
+              "lat": 51.4408
+            }
+          ],
+          "meetingSource": "https://ecmlpkdd.org/2027/"
         },
         {
           "year": 2027,
@@ -20632,12 +21153,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml",
           "url": "https://ecmlpkdd.org/2027/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "August 30 - September 3, 2027",
+          "place": "Eindhoven, Netherlands",
+          "eventStart": "2027-08-30",
+          "eventEnd": "2027-09-03",
+          "placeKo": "네덜란드 에인트호번",
+          "hosts": [
+            {
+              "code": "NL",
+              "city": "에인트호번",
+              "lon": 5.4778,
+              "lat": 51.4408
+            }
+          ],
+          "meetingSource": "https://ecmlpkdd.org/2027/"
         }
       ],
       "status": "예상"
@@ -20801,11 +21330,19 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/sas.yml",
           "url": "https://conf.researchr.org/home/splash-issta-2026/sas-2026",
           "event": "",
-          "place": "",
+          "place": "Prague, Czech Republic",
           "eventStart": null,
           "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "placeKo": "체코 프라하",
+          "hosts": [
+            {
+              "code": "CZ",
+              "city": "프라하",
+              "lon": 14.4208,
+              "lat": 50.088
+            }
+          ],
+          "meetingSource": "https://staticanalysis.org/"
         }
       ],
       "status": "예상"
@@ -21129,12 +21666,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/sgp.yml",
           "url": "https://sgp2027.github.io/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "June 21-25, 2027",
+          "place": "Singapore",
+          "eventStart": "2027-06-21",
+          "eventEnd": "2027-06-25",
+          "placeKo": "싱가포르",
+          "hosts": [
+            {
+              "code": "SG",
+              "city": "싱가포르",
+              "lon": 103.8501,
+              "lat": 1.2897
+            }
+          ],
+          "meetingSource": "https://sgp2027.github.io/"
         },
         {
           "year": 2027,
@@ -21152,12 +21697,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/sgp.yml",
           "url": "https://sgp2027.github.io/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "June 21-25, 2027",
+          "place": "Singapore",
+          "eventStart": "2027-06-21",
+          "eventEnd": "2027-06-25",
+          "placeKo": "싱가포르",
+          "hosts": [
+            {
+              "code": "SG",
+              "city": "싱가포르",
+              "lon": 103.8501,
+              "lat": 1.2897
+            }
+          ],
+          "meetingSource": "https://sgp2027.github.io/"
         }
       ],
       "status": "예상"
@@ -21257,12 +21810,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/soups.yml",
           "url": "https://www.usenix.org/conference/soups2027",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "August 8-10, 2027",
+          "place": "Denver, CO, USA",
+          "eventStart": "2027-08-08",
+          "eventEnd": "2027-08-10",
+          "placeKo": "미국 덴버",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "덴버",
+              "lon": -104.9847,
+              "lat": 39.7392
+            }
+          ],
+          "meetingSource": "https://www.usenix.org/conference/soups2027"
         }
       ],
       "status": "예상"
@@ -21354,12 +21915,20 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/srds.yml",
           "url": "https://srds-conference.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "September 13-17, 2027",
+          "place": "Neuchatel, Switzerland",
+          "eventStart": "2027-09-13",
+          "eventEnd": "2027-09-17",
+          "placeKo": "스위스 뇌샤텔",
+          "hosts": [
+            {
+              "code": "CH",
+              "city": "뇌샤텔",
+              "lon": 6.931,
+              "lat": 46.9918
+            }
+          ],
+          "meetingSource": "https://srds-conference.org/"
         }
       ],
       "status": "예상"
@@ -21382,7 +21951,30 @@
       "aliases": [],
       "rounds": [],
       "estimates": [],
-      "status": "미정"
+      "status": "미정",
+      "announced": {
+        "year": 2027,
+        "slot": 1,
+        "label": "",
+        "paper": null,
+        "abstract": null,
+        "url": "https://www.stacs-conf.org/",
+        "event": "March 8-12, 2027",
+        "place": "Göttingen, Germany",
+        "eventStart": "2027-03-08",
+        "eventEnd": "2027-03-12",
+        "placeKo": "독일 괴팅겐",
+        "hosts": [
+          {
+            "code": "DE",
+            "city": "괴팅겐",
+            "lon": 9.9323,
+            "lat": 51.5344
+          }
+        ],
+        "meetingSource": "https://www.stacs-conf.org/",
+        "source": "https://www.stacs-conf.org/"
+      }
     },
     {
       "id": "S190",

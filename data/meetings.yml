@@ -1,0 +1,240 @@
+# Meetings announced before the deadline feeds carry that edition. One record per conference and edition year.
+# Each place and date was read from the cited official page on 2026-12-07. The feeds win once they list the edition.
+# A record without `event` means the organisers have named the city but not the dates.
+- id: S006 # CHI
+  year: 2028
+  place: Cape Town, South Africa
+  event: May 8-12, 2028
+  source: https://chi2028.acm.org/
+- id: S007 # CRYPTO
+  year: 2027
+  place: Santa Barbara, CA, USA
+  source: https://crypto.iacr.org/2027/
+- id: S008 # CVPR
+  year: 2028
+  place: San Antonio, TX, USA
+  source: https://tc.computer.org/tcpami/conferences/
+- id: S011 # FSE
+  year: 2028
+  place: Milan, Italy
+  source: https://www.esec-fse.org/upcoming_events
+- id: S013 # ICCV
+  year: 2027
+  place: Hong Kong, China
+  event: October 2-8, 2027
+  source: https://iccv.thecvf.com/Conferences/2027
+- id: S015 # ICSE
+  year: 2028
+  place: Waikoloa, HI, USA
+  event: April 29 - May 7, 2028
+  source: https://conf.researchr.org/home/icse-2028
+- id: S025 # RTSS
+  year: 2027
+  place: Naples, Italy
+  event: November 30 - December 3, 2027
+  source: https://2027.rtss.org/
+- id: S028 # SIGGRAPH (ASIA)
+  year: 2027
+  place: Tokyo, Japan
+  event: November 30 - December 3, 2027
+  source: https://asia.siggraph.org/2026/about-the-event/siggraph-asia-2027/
+- id: S030 # SIGMOD
+  year: 2028
+  place: Seoul, South Korea
+  event: June 17-23, 2028
+  source: https://2028.sigmod.org/
+- id: S031 # SOSP
+  year: 2027
+  place: Vancouver, Canada
+  source: https://www.sigops.org/newsletter-issue/3952/
+- id: S033 # USENIX NSDI
+  year: 2028
+  place: Santa Clara, CA, USA
+  event: May 9-11, 2028
+  source: https://www.usenix.org/conferences/byname/178
+- id: S035 # VIS
+  year: 2027
+  place: Chicago, IL, USA
+  source: https://ieeevis.org/year/2026/welcome
+- id: S037 # WWW
+  year: 2028
+  place: Edmonton, Canada
+  source: https://www.sigweb.hosting.acm.org/conferences/upcoming/83-announcement-of-the-venue-for-acm-webconf-2028
+- id: S038 # ASE
+  year: 2027
+  place: El Paso, TX, USA
+  event: October 24-28, 2027
+  source: https://conf.researchr.org/home/ase-2027
+- id: S039 # CIKM
+  year: 2027
+  place: Sydney, Australia
+  source: https://conferences.cs.umbc.edu/cikm/
+- id: S042 # CSCW
+  year: 2027
+  place: Philadelphia, PA, USA
+  event: October 16-20, 2027
+  source: https://cscw.acm.org/2027/
+- id: S043 # DAC
+  year: 2028
+  place: San Jose, CA, USA
+  source: https://archive.dac.com/media-center/dac-press-releases/siliconvalley-welcomes-dac.html
+- id: S057 # MM
+  year: 2027
+  place: Hong Kong, China
+  event: November 8-12, 2027
+  source: https://2027.acmmm.org/
+- id: S062 # PACT
+  year: 2027
+  place: Tokyo, Japan
+  source: https://pact2026.github.io/
+- id: S064 # PODC
+  year: 2027
+  place: Reykjavik, Iceland
+  event: June 21-25, 2027
+  source: https://www.podc.org/podc2027/
+- id: S071 # SoCG
+  year: 2028
+  place: Vienna, Austria
+  source: https://computational-geometry.org/cg-week/
+- id: S075 # UbiComp
+  year: 2027
+  place: Seoul, South Korea
+  event: October 3-7, 2027
+  source: https://sigchi.org/events/ubicomp-2027/
+- id: S087 # ASIACRYPT
+  year: 2027
+  place: Nagoya, Japan
+  event: December 13-17, 2027
+  source: https://www.iacr.org/events/
+- id: S088 # CASES
+  year: 2027
+  place: Long Beach, CA, USA
+  event: October 10-15, 2027
+  source: https://esweek.org/cases/
+- id: S092 # CODES
+  year: 2027
+  place: Long Beach, CA, USA
+  event: October 10-15, 2027
+  source: https://esweek.org/
+- id: S100 # EG
+  year: 2028
+  place: Zaragoza, Spain
+  source: https://www.eg.org/wp/eurographics-annual-conference/
+- id: S101 # EMSOFT
+  year: 2027
+  place: Long Beach, CA, USA
+  event: October 10-15, 2027
+  source: https://esweek.org/
+- id: S103 # ESOP
+  year: 2027
+  place: Copenhagen, Denmark
+  event: April 12-15, 2027
+  source: https://etaps.org/2027/
+- id: S104 # ESORICS
+  year: 2027
+  place: Vienna, Austria
+  event: September 13-17, 2027
+  source: https://www.esorics2027.org/
+- id: S111 # ICPP
+  year: 2027
+  place: Sapporo, Japan
+  event: September 13-17, 2027
+  source: https://icpp2027.github.io/
+- id: S119 # ISMAR
+  year: 2027
+  place: Kobe, Japan
+  event: October 11-15, 2027
+  source: https://www.ieeeismar.net/2027/
+- id: S121 # ISWC
+  year: 2027
+  place: Montevideo, Uruguay
+  event: October 24-28, 2027
+  source: https://iswc2027.semanticweb.org/
+- id: S128 # PG
+  year: 2027
+  place: Hong Kong, China
+  event: October 10-13, 2027
+  source: https://pacificgraphics2027.github.io/
+- id: S129 # RAID
+  year: 2027
+  place: Chicago, IL, USA
+  source: https://raid2027.org/
+- id: S131 # RecSys
+  year: 2027
+  place: Honolulu, HI, USA
+  event: August 23-27, 2027
+  source: https://recsys.acm.org/recsys27/
+- id: S135 # TACAS
+  year: 2027
+  place: Copenhagen, Denmark
+  event: April 12-15, 2027
+  source: https://etaps.org/2027/
+- id: S144 # CLUSTER
+  year: 2027
+  place: Rennes, France
+  event: September 21-24, 2027
+  source: https://clustercomp.org/2027/
+- id: S151 # ECRTS
+  year: 2027
+  place: Prague, Czech Republic
+  event: July 13-16, 2027
+  source: https://www.ecrts.org/
+- id: S152 # EGSR
+  year: 2027
+  place: Lugano, Switzerland
+  event: July 5-7, 2027
+  source: https://www.egsr2027.usi.ch/
+- id: S153 # EURO-PAR
+  year: 2027
+  place: Groningen, Netherlands
+  event: August 23-27, 2027
+  source: https://2027.euro-par.org/
+- id: S154 # FACCT
+  year: 2027
+  place: Vila Nova de Gaia, Portugal
+  event: June 21-24, 2027
+  source: https://facctconference.org/2027/
+- id: S158 # HPG
+  year: 2027
+  place: Lugano, Switzerland
+  event: July 7-9, 2027
+  source: https://www.highperformancegraphics.org/2027/
+- id: S160 # ICASSP
+  year: 2028
+  place: Tokyo, Japan
+  event: May 28 - June 2, 2028
+  source: https://2028.ieeeicassp.org/
+- id: S171 # ISSRE
+  year: 2027
+  place: Macau, China
+  event: October 19-22, 2027
+  source: https://conf.researchr.org/home/issre-2027
+- id: S181 # PKDD
+  year: 2027
+  place: Eindhoven, Netherlands
+  event: August 30 - September 3, 2027
+  source: https://ecmlpkdd.org/2027/
+- id: S183 # SAS
+  year: 2027
+  place: Prague, Czech Republic
+  source: https://staticanalysis.org/
+- id: S186 # SGP
+  year: 2027
+  place: Singapore
+  event: June 21-25, 2027
+  source: https://sgp2027.github.io/
+- id: S187 # SOUPS
+  year: 2027
+  place: Denver, CO, USA
+  event: August 8-10, 2027
+  source: https://www.usenix.org/conference/soups2027
+- id: S188 # SRDS
+  year: 2027
+  place: Neuchatel, Switzerland
+  event: September 13-17, 2027
+  source: https://srds-conference.org/
+- id: S189 # STACS
+  year: 2027
+  place: Göttingen, Germany
+  event: March 8-12, 2027
+  source: https://www.stacs-conf.org/

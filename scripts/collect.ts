@@ -29,6 +29,15 @@ interface Override {
   place?: string
 }
 const overrides: Override[] = parse(readFileSync('data/overrides.yml', 'utf8'))
+// Venues announced before the feeds carry that edition's deadlines; each was read from the cited page.
+interface Meeting {
+  id: string
+  year: number
+  place: string
+  event?: string
+  source: string
+}
+const meetings: Meeting[] = parse(readFileSync('data/meetings.yml', 'utf8')) ?? []
 const now = new Date().toISOString()
 const file = 'public/deadlines.json',
   log = 'public/changes.json'
@@ -43,6 +52,16 @@ for (const o of overrides)
     !/^https?:\/\//.test(o.source)
   )
     throw Error('Invalid override for ' + o.id)
+for (const m of meetings)
+  if (
+    !cs.some((c) => c.id === m.id) ||
+    !Number.isInteger(m.year) ||
+    !m.place ||
+    !/^https?:\/\//.test(m.source) ||
+    (m.event && !parseEventDates(m.event).eventStart)
+  )
+    throw Error('Invalid meeting for ' + m.id + ' ' + m.year)
+const announced = new Map(meetings.map((m) => [m.id + '/' + m.year, m]))
 const overrideSource = new Map(overrides.map((o) => [[o.id, o.year, o.slot].join('/'), o.source]))
 const models = cs.find((c) => c.abbr === 'MODELS')!
 const needsModels = (ccf.get(models.id) ?? []).some(
@@ -83,7 +102,7 @@ const conferences = cs.map((c) => {
       (x) => x.paper || x.abstract,
     )
   }
-  return classify(
+  const entry = classify(
     c,
     rounds.map((r) => {
       const dates = parseEventDates(r.event)
@@ -96,6 +115,42 @@ const conferences = cs.map((c) => {
     now,
     cancelled,
   )
+  // The feeds win; an announced meeting only fills an edition they leave without a place.
+  for (const r of [...entry.rounds, ...entry.estimates]) {
+    const m = announced.get(c.id + '/' + r.year)
+    if (!m || r.placeKo) continue
+    const dates = r.eventStart ? {} : parseEventDates(m.event ?? '')
+    Object.assign(r, {
+      place: m.place,
+      event: r.event || m.event || '',
+      ...dates,
+      placeKo: placeLabel(m.place),
+      hosts: hosts(m.place),
+      meetingSource: m.source,
+    })
+  }
+  // Without an upcoming round, the nearest announced edition after the last known one is shown by itself.
+  const next = meetings
+    .filter((m) => m.id === c.id && m.year > Math.max(0, ...entry.rounds.map((r) => r.year)))
+    .sort((a, b) => a.year - b.year)
+    .find((m) => (parseEventDates(m.event ?? '').eventEnd ?? m.year + '-12-31') >= now.slice(0, 10))
+  if (next && (entry.status === '지남' || entry.status === '미정'))
+    entry.announced = {
+      year: next.year,
+      slot: 1,
+      label: '',
+      paper: null,
+      abstract: null,
+      url: c.url,
+      event: next.event ?? '',
+      place: next.place,
+      ...parseEventDates(next.event ?? ''),
+      placeKo: placeLabel(next.place),
+      hosts: hosts(next.place),
+      meetingSource: next.source,
+      source: next.source,
+    }
+  return entry
 })
 console.log(
   Object.fromEntries(

@@ -44,6 +44,8 @@ export type Status = '확정' | '예상' | '지남' | '미정'
 export interface Entry extends Conference {
   rounds: Round[]
   estimates: Round[]
+  // The next edition's meeting, announced before any of its deadlines. It carries no deadline.
+  announced?: Round
   status: Status
 }
 export interface Snapshot {

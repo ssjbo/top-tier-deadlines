@@ -960,7 +960,7 @@ html {
   --num: #1d6a3a;
 }
 #calendar .summary-tiles button[data-scope="month"] {
-  --num: #8a5c00;
+  --num: #f4b833;
 }
 #calendar .summary-tiles button[data-scope="week"] {
   --num: #b0372f;
@@ -1031,4 +1031,12 @@ html {
     justify-content: space-between;
     border-radius: 28px;
   }
+}
+
+/* Thirty-day yellow: the tile's count, its icon and the D-day of each row in that band share one yellow. */
+#calendar .summary-tiles button[data-scope="month"] {
+  --dot: #f4b833;
+}
+#schedule #rows .conf-row .row-head .when[data-band="month"] {
+  color: #eca800;
 }

@@ -26,8 +26,9 @@ export function meetingDates(r: Round) {
   if (date && /to be confirmed|tentative/i.test(r.event)) date += ' (잠정)'
   return date
 }
-export function meetingText(r?: Round, estimated = false) {
-  if (!r || estimated) return '개최 정보 미정'
+// An estimated round carries a meeting only when its venue was announced ahead of its deadlines.
+export function meetingText(r?: Round) {
+  if (!r) return '개최 정보 미정'
   const date = meetingDates(r)
   if (!date && !r.placeKo) return '개최 정보 미정'
   return [date || '개최일 미정', r.placeKo || '장소 미정'].join(', ')

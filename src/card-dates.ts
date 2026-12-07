@@ -26,7 +26,7 @@ export function cardDates(r: Round | undefined, estimated: boolean): CardDate[] 
     } else
       list.push({ kind: key, title: (estimated ? '예상 ' : '') + title, start: s.utc, label: kst(s.utc) })
   }
-  if (!estimated && r.eventStart)
+  if (r.eventStart)
     list.push({
       kind: 'meeting',
       title: '개최 기간',

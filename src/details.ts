@@ -77,7 +77,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
             .join('') +
           '</dl>' +
           '<p>' +
-          html(meetingText(r, expected)) +
+          html(meetingText(r)) +
           '</p>' +
           homeLink(c, r, expected) +
           '　' +
@@ -92,7 +92,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
   const requested = (choice?.estimated ? c.estimates : c.rounds).find(
     (r) => r.year === choice?.year && r.slot === choice?.slot,
   )
-  const displayed = requested ?? upcoming[0]?.r ?? past[0],
+  const displayed = requested ?? upcoming[0]?.r ?? c.announced ?? past[0],
     expected = requested ? !!choice?.estimated : !!upcoming[0]?.estimated
   const previous =
     expected && displayed
@@ -112,10 +112,10 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
     section(
       '개최 정보',
       '<p>' +
-        html(meetingText(displayed, expected)) +
+        html(meetingText(displayed)) +
         '</p>' +
         homeLink(c, displayed, expected) +
-        (!expected && displayed?.meetingSource ? '　' + link(displayed.meetingSource, '개최 자료') : '') +
+        (displayed?.meetingSource ? '　' + link(displayed.meetingSource, '개최 자료') : '') +
         (previous ? '<p>지난 회차 (' + previous.year + '년)　' + html(meetingText(previous)) + '</p>' : ''),
     ) +
     section(

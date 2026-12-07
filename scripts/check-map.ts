@@ -9,10 +9,15 @@ export async function checkMap(page: Page, data: Snapshot) {
     absent = new Set<string>(),
     now = Date.now()
   for (const c of data.conferences) {
-    const dated = c.rounds
-      .flatMap((r) => [r.abstract, r.paper].flatMap((s) => (s ? [{ r, t: Date.parse(s.utc) }] : [])))
-      .sort((a, b) => a.t - b.t)
-    const r = dated.find((o) => o.t >= now)?.r ?? (c.estimates.length ? undefined : dated.at(-1)?.r)
+    const stamps = (rounds: typeof c.rounds) =>
+      rounds
+        .flatMap((r) => [r.abstract, r.paper].flatMap((s) => (s ? [{ r, t: Date.parse(s.utc) }] : [])))
+        .sort((a, b) => a.t - b.t)
+    const dated = stamps(c.rounds)
+    // An estimated edition counts once its venue has been announced.
+    const r =
+      dated.find((o) => o.t >= now)?.r ??
+      (c.estimates.length ? stamps(c.estimates).find((o) => o.t >= now)?.r : (c.announced ?? dated.at(-1)?.r))
     if (!r?.hosts?.length && r?.placeKo !== '온라인') absent.add(c.id)
     for (const h of r?.hosts ?? []) {
       const ids = byCountry.get(h.code) ?? new Set()

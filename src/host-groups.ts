@@ -21,8 +21,8 @@ export function hostEditions(entries: Entry[], occurrences: Occurrence[], month:
           editions.push({ c, r: o.r, estimated: o.estimated })
         }
     } else {
-      const o = displayedOccurrence(items, now)
-      editions.push({ c, r: o?.r, estimated: !!o?.estimated })
+      const o = displayedOccurrence(items, now, !!c.announced)
+      editions.push({ c, r: o?.r ?? c.announced, estimated: !!o?.estimated })
     }
   }
   return editions
@@ -34,7 +34,7 @@ export function byHost(editions: HostEdition[]) {
     ids = new Set<string>()
   for (const e of editions) {
     ids.add(e.c.id)
-    if (e.estimated || !e.r) continue
+    if (!e.r) continue
     if (e.r.placeKo === '온라인') online.add(e.c.id)
     for (const code of new Set(e.r.hosts?.map((h) => h.code))) {
       known.add(e.c.id)

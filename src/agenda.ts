@@ -55,7 +55,7 @@ function listItem(o: Occurrence) {
     '<p lang="en">' +
     html(o.c.name) +
     '</p><div class="agenda-info"><span>' +
-    html(meetingText(o.r, o.estimated)) +
+    html(meetingText(o.r)) +
     '</span>' +
     homeLink(o.c, o.r, o.estimated) +
     '</div></li>'

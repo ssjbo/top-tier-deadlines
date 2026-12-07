@@ -41,7 +41,7 @@ export function conferenceRow(
   changed: boolean,
   starred: boolean,
 ) {
-  const r = o?.r,
+  const r = o?.r ?? c.announced,
     estimated = !!o?.estimated
   const multi =
     r &&
@@ -64,7 +64,7 @@ export function conferenceRow(
         ]
       : []
   })
-  const meeting = meetingText(r, estimated)
+  const meeting = meetingText(r)
   const status = g < 4 ? '확정' : g === 4 ? '작년 기준 예상' : g === 5 ? '지남' : '미정'
   return (
     '<article class="conf-row" data-band="' +

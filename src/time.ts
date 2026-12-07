@@ -70,11 +70,12 @@ export function events(c: Entry): Occurrence[] {
     )
     .sort((a, b) => a.t - b.t)
 }
-export function displayedOccurrence(items: Occurrence[], now: number) {
+// With the next meeting announced, a past round no longer stands for the conference.
+export function displayedOccurrence(items: Occurrence[], now: number, announced = false) {
   return (
     items.find((o) => !o.estimated && o.t >= now) ??
     items.find((o) => o.t >= now) ??
-    items.findLast((o) => !o.estimated)
+    (announced ? undefined : items.findLast((o) => !o.estimated))
   )
 }
 export function twoMonthsFrom(now: number) {
