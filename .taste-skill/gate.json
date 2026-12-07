@@ -1,36 +1,25 @@
 {
- "start": "2026-12-07T14:52:16.060Z",
- "round": 0,
+ "start": "2026-12-07T14:58:48.192Z",
+ "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "done",
  "history": [
   {
-   "at": "2026-12-07T14:56:51.413Z",
-   "mode": "hook",
-   "host": "claude",
+   "at": "2026-12-07T15:02:58.565Z",
+   "mode": "manual",
    "status": "fail",
-   "fails": 20,
-   "round": 0,
+   "fails": 21,
+   "round": 1,
    "reused": false,
-   "stopHookActive": false,
-   "decision": "block",
-   "reason": "20 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+   "stopHookActive": false
   },
   {
-   "at": "2026-12-07T14:57:06.365Z",
+   "at": "2026-12-07T15:03:02.987Z",
    "mode": "done",
    "status": "done",
-   "reason": "30일 이내 마감은 노란색으로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘",
-   "round": 0
-  },
-  {
-   "at": "2026-12-07T14:57:16.200Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
+   "reason": "첫 제목 Top-Tier 학회 일정 이걸로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘",
+   "round": 1
   }
  ],
  "max": 3,
@@ -42,14 +31,15 @@
   "category": "컴퓨터과학 학회 투고 마감 추적기",
   "primary": "마감 일정 보기",
   "rounds": 3,
-  "start": "2026-12-07T14:52:16.060Z",
+  "start": "2026-12-07T14:58:48.192Z",
   "by": "gate.mjs --start"
  },
- "roundKey": "f45e81072e0086ea:48316aae",
- "roundFree": true,
+ "manual": true,
+ "roundKey": "8ff51bcd66071abe:48316aae",
+ "roundFree": false,
  "idleFree": false,
- "blockKey": "f45e81072e0086ea:48316aae",
- "fp": "f45e81072e0086ea",
+ "blockKey": null,
+ "fp": "8ff51bcd66071abe",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -88,7 +78,7 @@
    },
    {
     "check": "centre-axis",
-    "where": "h1#agenda-title \"탑티어 학회 마감\"",
+    "where": "h1#agenda-title \"Top-Tier 학회 일정\"",
     "msg": "centred text 39px right of the middle of its page (759px against 720px)",
     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
     "widths": [
@@ -99,7 +89,7 @@
      "centre-axis"
     ],
     "wheres": [
-     "h1#agenda-title \"탑티어 학회 마감\""
+     "h1#agenda-title \"Top-Tier 학회 일정\""
     ]
    },
    {
@@ -125,8 +115,7 @@
     "msg": "a caption, label or muted line in #eca800 on #ffffff reads 2.07:1 (needs 4.5:1); 7 like it, like \"D-9\", \"D-16\", \"D-17\"",
     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency",
     "ids": [
@@ -189,7 +178,7 @@
    },
    {
     "check": "section-air",
-    "where": "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"D-1CODASPY 2027T4보안·암호확정ACM Conference o\"",
+    "where": "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"오늘CODASPY 2027T4보안·암호확정ACM Conference on\"",
     "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
     "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
     "widths": [
@@ -200,12 +189,12 @@
      "section-air"
     ],
     "wheres": [
-     "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"D-1CODASPY 2027T4보안·암호확정ACM Conference o\""
+     "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"오늘CODASPY 2027T4보안·암호확정ACM Conference on\""
     ]
    },
    {
     "check": "section-air",
-    "where": "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-9SEC 2027T4보안·암호확정IFIP International I\"",
+    "where": "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-8SEC 2027T4보안·암호확정IFIP International I\"",
     "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
     "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
     "widths": [
@@ -216,13 +205,13 @@
      "section-air"
     ],
     "wheres": [
-     "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-9SEC 2027T4보안·암호확정IFIP International I\""
+     "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-8SEC 2027T4보안·암호확정IFIP International I\""
     ]
    },
    {
     "check": "section-air",
-    "where": "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-38ICDCS 2027T2고성능·병렬·분산 컴퓨팅확정IEEE Inte\"",
-    "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 3 more like it: \"D-65InterSpeech 2027T3자연\", \"D-38FACCT 2027T4AI·기계학습1\", \"D+408LREC 2026T4자연어처리·음성\") (SR-3)",
+    "where": "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-35ISSTA 2027T2소프트웨어 공학확정ACM Internatio\"",
+    "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 3 more like it: \"D-64InterSpeech 2027T3자연\", \"D-37FACCT 2027T4AI·기계학습1\", \"D+409LREC 2026T4자연어처리·음성\") (SR-3)",
     "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
     "widths": [
      1440
@@ -232,7 +221,7 @@
      "section-air"
     ],
     "wheres": [
-     "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-38ICDCS 2027T2고성능·병렬·분산 컴퓨팅확정IEEE Inte\""
+     "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-35ISSTA 2027T2소프트웨어 공학확정ACM Internatio\""
     ]
    },
    {
@@ -428,6 +417,22 @@
     ]
    },
    {
+    "check": "text-contrast",
+    "where": "article#row-S170 > div.row-head > span.due-chip.when \"D-11\"",
+    "msg": "a caption, label or muted line in #eca800 on #ffffff reads 2.07:1 (needs 4.5:1); 7 like it, like \"D-8\", \"D-15\", \"D-16\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "article#row-S170 > div.row-head > span.due-chip.when \"D-11\""
+    ]
+   },
+   {
     "check": "hero-fold",
     "where": "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\"",
     "msg": "ends at y 1630, past the fold (900): 1.81 screens tall",
@@ -461,16 +466,6 @@
     "where": "footer#sources > div.wrap > div.closing__links > div.footer-facts \"1 2 3 4 5 6 7 8 9 0 1 9 0 1 2 3 4 5 6 7 \"",
     "msg": "starts an animation (1.4 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-cr__strip (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "copy-headline",
-    "where": "h1#agenda-title \"탑티어 학회 마감\"",
-    "msg": "\"탑티어 학회 마감\": no category known to check it against (pass --category, or write the <title> as \"Name: what it is for whom\")",
-    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
     "widths": [
      1440
     ],
@@ -746,7 +741,7 @@
    },
    {
     "check": "centre-axis",
-    "where": "div#next-face > div.face-body > strong.live-clock \"21:07:06 남음\"",
+    "where": "div#next-face > div.face-body > strong.live-clock \"21:00:59 남음\"",
     "msg": "centred text 24px right of the middle of its column (744px against 720px)",
     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
     "widths": [
@@ -889,7 +884,7 @@
    },
    {
     "check": "centre-axis",
-    "where": "div#next-face > div.face-body > strong.live-clock \"21:05:14 남음\"",
+    "where": "div#next-face > div.face-body > strong.live-clock \"20:59:08 남음\"",
     "msg": "centred text 44px left of the middle of its column (151px against 195px)",
     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
     "widths": [
@@ -960,7 +955,7 @@
   },
   {
    "check": "centre-axis",
-   "where": "h1#agenda-title \"탑티어 학회 마감\"",
+   "where": "h1#agenda-title \"Top-Tier 학회 일정\"",
    "msg": "centred text 39px right of the middle of its page (759px against 720px)",
    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
    "widths": [
@@ -971,7 +966,7 @@
     "centre-axis"
    ],
    "wheres": [
-    "h1#agenda-title \"탑티어 학회 마감\""
+    "h1#agenda-title \"Top-Tier 학회 일정\""
    ]
   },
   {
@@ -997,8 +992,7 @@
    "msg": "a caption, label or muted line in #eca800 on #ffffff reads 2.07:1 (needs 4.5:1); 7 like it, like \"D-9\", \"D-16\", \"D-17\"",
    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
    "widths": [
-    1440,
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
@@ -1026,7 +1020,7 @@
   },
   {
    "check": "section-air",
-   "where": "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"D-1CODASPY 2027T4보안·암호확정ACM Conference o\"",
+   "where": "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"오늘CODASPY 2027T4보안·암호확정ACM Conference on\"",
    "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
    "widths": [
@@ -1037,12 +1031,12 @@
     "section-air"
    ],
    "wheres": [
-    "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"D-1CODASPY 2027T4보안·암호확정ACM Conference o\""
+    "div#rows > details.schedule-group:nth-of-type(1) > div.group-members \"오늘CODASPY 2027T4보안·암호확정ACM Conference on\""
    ]
   },
   {
    "check": "section-air",
-   "where": "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-9SEC 2027T4보안·암호확정IFIP International I\"",
+   "where": "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-8SEC 2027T4보안·암호확정IFIP International I\"",
    "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
    "widths": [
@@ -1053,13 +1047,13 @@
     "section-air"
    ],
    "wheres": [
-    "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-9SEC 2027T4보안·암호확정IFIP International I\""
+    "div#rows > details.schedule-group:nth-of-type(2) > div.group-members \"D-8SEC 2027T4보안·암호확정IFIP International I\""
    ]
   },
   {
    "check": "section-air",
-   "where": "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-38ICDCS 2027T2고성능·병렬·분산 컴퓨팅확정IEEE Inte\"",
-   "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 3 more like it: \"D-65InterSpeech 2027T3자연\", \"D-38FACCT 2027T4AI·기계학습1\", \"D+408LREC 2026T4자연어처리·음성\") (SR-3)",
+   "where": "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-35ISSTA 2027T2소프트웨어 공학확정ACM Internatio\"",
+   "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 3 more like it: \"D-64InterSpeech 2027T3자연\", \"D-37FACCT 2027T4AI·기계학습1\", \"D+409LREC 2026T4자연어처리·음성\") (SR-3)",
    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
    "widths": [
     1440
@@ -1069,7 +1063,7 @@
     "section-air"
    ],
    "wheres": [
-    "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-38ICDCS 2027T2고성능·병렬·분산 컴퓨팅확정IEEE Inte\""
+    "div#rows > details.schedule-group:nth-of-type(3) > div.group-members \"D-35ISSTA 2027T2소프트웨어 공학확정ACM Internatio\""
    ]
   },
   {
@@ -1233,6 +1227,22 @@
    ]
   },
   {
+   "check": "text-contrast",
+   "where": "article#row-S170 > div.row-head > span.due-chip.when \"D-11\"",
+   "msg": "a caption, label or muted line in #eca800 on #ffffff reads 2.07:1 (needs 4.5:1); 7 like it, like \"D-8\", \"D-15\", \"D-16\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "article#row-S170 > div.row-head > span.due-chip.when \"D-11\""
+   ]
+  },
+  {
    "check": "hero-fold",
    "where": "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\"",
    "msg": "ends at y 1630, past the fold (900): 1.81 screens tall",
@@ -1323,8 +1333,7 @@
    "reason": "사용자가 첫 화면에 요약 타일, 달력·위치 탭을 지정했다. hero-text 요소를 요구하는 판정이며 타일과 탭 본문, 목록의 실제 양끝은 1440px에서 80px와 1360px로 일치한다."
   }
  ],
- "warnCount": 46,
- "at": "2026-12-07T14:57:06.366Z",
- "session": "ebb1f107-91bc-4608-82a6-a16c57ace3a0",
- "doneReason": "30일 이내 마감은 노란색으로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘"
+ "warnCount": 45,
+ "at": "2026-12-07T15:03:02.987Z",
+ "doneReason": "첫 제목 Top-Tier 학회 일정 이걸로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘"
 }
