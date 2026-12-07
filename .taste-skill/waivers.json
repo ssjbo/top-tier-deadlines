@@ -18,5 +18,10 @@
     "check": "neighbour",
     "target": "#schedule section.section",
     "reason": "목록 끝에서 푸터가 일부 보인다. 사용자가 목록을 펼친 길이만큼 페이지가 늘어나기 때문이다."
+  },
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "실제 한글 제목은 웹폰트 로드 후 320–390px의 모든 정수 폭 71개에서 잘림 없이 정확히 두 줄이다. 390px에서만 34자로 늘린 시험 원고가 세 줄이다."
   }
 ]

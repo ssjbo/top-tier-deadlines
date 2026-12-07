@@ -36,6 +36,10 @@ function reset() {
   setFilter('q', '')
 }
 const shortDate = (t: number) => kst(t, { month: 'short', day: 'numeric' })
+const intervalDate = (t: number) =>
+  kst(t, { month: 'numeric', day: 'numeric' })
+    .replace(/\.\s*$/, '')
+    .replace(/\.\s*/g, '.')
 const localizePause = () => {
   const b = $('collage').querySelector<HTMLButtonElement>('.loop-pause')
   if (b) {
@@ -158,33 +162,27 @@ function paintHorizon(occ: Occurrence[], edges: number[], active: string) {
       let lane = ends.findIndex((end) => pos - end > 1.4)
       if (lane === -1) lane = ends.length
       ends[lane] = pos
-      return (
-        '<span role="option" aria-selected="false" id="mark-' +
-        i +
-        '" class="tick level-' +
-        o.c.tier +
-        (o.estimated ? ' estimated' : '') +
-        (o.t < Date.now() + 7 * DAY ? ' soon' : '') +
-        '" style="left:' +
-        pos +
-        '%;--lane:' +
-        lane +
-        '" data-mark="' +
-        i +
-        '" aria-label="' +
-        html(dateLabel(o) + ' T' + o.c.tier) +
-        '" title="' +
-        html(dateLabel(o) + ' T' + o.c.tier) +
-        '"><i></i></span>'
-      )
+      const height = [16, 13, 11, 9][o.c.tier - 1]
+      const fill = [height, 9, 4, 0][o.c.tier - 1]
+      const label = html(dateLabel(o) + ' T' + o.c.tier)
+      const left = Math.max(0, Math.min(98.8, pos - 0.6))
+      const dueSoon = o.t < Date.now() + 7 * DAY
+      return `<svg role="option" aria-selected="false" id="mark-${i}" class="tick${o.estimated ? ' estimated' : ''}" data-mark="${i}" aria-label="${label}" x="${left}%" y="100%" width="1.2%" height="24" viewBox="0 0 12 24" preserveAspectRatio="none" style="--lane:${lane}">
+        <title>${label}</title>
+        <rect class="tick-hit" x="0.5" y="0.5" width="11" height="23" rx="2"/>
+        <rect class="tick-edge" x="3.5" y="${22 - height}" width="5" height="${height}" rx="1"/>
+        <rect x="4" y="${22 - fill}" width="4" height="${fill}" fill="currentColor"/>
+        ${dueSoon ? '<circle cx="6" cy="2.5" r="2.5" fill="currentColor"/>' : ''}
+      </svg>`
     })
     .join('')
   $('ruler').innerHTML =
     '<div class="axis-labels"><span>오늘</span><span>12개월 뒤</span></div><div class="ticks" role="listbox" tabindex="0" aria-label="마감 눈금. 방향키로 이동하고 엔터로 학회 행을 엽니다." style="--lanes:' +
     Math.max(4, ends.length) +
     '">' +
+    '<svg class="plot" role="presentation" width="100%" height="100%">' +
     marks +
-    '</div><div class="segments">' +
+    '</svg></div><div class="segments">' +
     edges
       .slice(0, 6)
       .map(
@@ -198,9 +196,9 @@ function paintHorizon(occ: Occurrence[], edges: number[], active: string) {
           ' – ' +
           shortDate(edges[i + 1] - 1) +
           '"><b>' +
-          shortDate(lo) +
+          intervalDate(lo) +
           ' – ' +
-          shortDate(edges[i + 1] - DAY) +
+          intervalDate(edges[i + 1] - DAY) +
           '</b><span>' +
           shown.filter((o) => o.t >= lo && o.t < edges[i + 1]).length +
           '개 마감</span></button>',
@@ -269,9 +267,9 @@ function render() {
           (open ? 'open' : '') +
           '><summary>' +
           name +
-          ' <span>' +
+          ' (' +
           rs.length +
-          '</span></summary>' +
+          ')</summary>' +
           rs
             .map(
               ({ c, o, g }) =>
@@ -287,11 +285,11 @@ function render() {
                 html(c.field) +
                 '</span><span class="when">' +
                 (o ? html(remaining(o.t - now)) : '일정 미정') +
-                '</span><span class="status">' +
+                '</span><span class="row-status"><span class="status">' +
                 (g < 4 ? '확정' : g === 4 ? '작년 기준 예상' : g === 5 ? '지남' : '미정') +
                 '</span>' +
                 (changed.has(c.id) ? '<span class="changed">변경됨</span>' : '') +
-                '</button><button data-star="' +
+                '</span></button><button data-star="' +
                 c.id +
                 '" class="star" aria-pressed="' +
                 stars.has(c.id) +

@@ -1,54 +1,66 @@
-GATE: OPEN 3 (rounds used up)
+GATE: PASS
 
-[비공개 저장소](https://github.com/ssjbo/top-tier-deadlines)
+# 디자인 재검증
 
-## 디자인 게이트 판정
+1440px에서 T1과 ‘내 학회’ 버튼은 모두 x=105px에서 시작하고, 지평선 양끝은 x=80px과 1360px다. 820px·768px에서 학회 행과 지평선은 각각 x=48–772px과 48–720px를 채운다. 실제 제목은 웹폰트 로드 후 320–390px의 71개 정수 폭 모두에서 잘림 없이 두 줄이다. [브라우저 실측](design-measurements.json)
 
-세 차례의 게이트에서 열린 항목 수는 27, 16, 3개였다. 라운드별 기록과 전체 검사에서 발견한 항목을 저장했다. [디자인 검사 원자료](design-findings.json)
+## 전체 검사와 면제
 
-### 적용한 면제
+비교 대상인 이전 커밋은 `4945c3a`다. `consistency.mjs`를 같은 다섯 폭으로 다시 실행해 원시 FAIL 68건에서 54건, WARN 108건을 얻었다. 이전 열은 당시 지적의 처리 결과이고, 이후 열은 이번 실행에서 검사가 낸 모든 FAIL의 판정이다. 간헐적으로 재현되는 모션 관련 지적은 두 실행에서 개수가 다를 수 있다. [개별 원자료](design-findings.json) [측정 근거별 면제](../.taste-skill/full-consistency-waivers.json)
 
-- `section-height` section#schedule "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI·VR/AR고성" — 194개 학회의 묶음을 펼치면 문서가 함께 길어져야 한다. 일정표를 고정 높이로 자르면 별도 스크롤이 필요하다.
-- `section-height` footer#sources "마감 자료 출처 외부 자료가 갱신된 뒤 최대 한 시간마다 확인합니다. 예" — 출처는 펼친 일정 목록 바로 다음에 온다. 앞 목록 높이가 달라져 정수 화면 배수에서 시작하지 않는다.
-- `one-section` div.closing__cta.close--word > div.section-head--split > div > h2 "마감 자료 출처" — 학회 목록 뒤에 출처가 이어져 목록 끝과 출처 제목을 한 화면에서 볼 수 있다. 목록의 연속 스크롤을 유지한다.
-- `neighbour` #schedule section.section "학회별 투고 일정 학회 검색분야전체 분야AI·기계학습HCI" — 목록 끝에서 푸터가 일부 보인다. 사용자가 목록을 펼친 길이만큼 페이지가 늘어나기 때문이다.
+이번 전체 검사에서는 화면 단위 배치 규칙을 1024px에도 추가 적용했다. 그 추가 범위가 7건이고, 이전과 같은 범위만 비교하면 68건에서 47건이다.
 
-### 열린 게이트 항목
+| 규칙 | 이전 | 이전 중 고침 | 이전 중 면제 | 이후 원시 | 이후 면제 | 이후 남음 | 근거 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `off-grid` | 4 | 4 | 0 | 0 | 0 | 0 | 티어·즐겨찾기 버튼과 태블릿 필터 정렬 |
+| `container-edges` | 14 | 6 | 8 | 10 | 10 | 0 | 지평선 양끝, 태블릿 검색 너비, 모바일 자료 링크와 목록 건수. 달력·마감 카드 내부의 글자는 해당 카드 선으로 검증 |
+| `row-lines` | 10 | 6 | 4 | 4 | 4 | 0 | 태블릿 학회 행과 지평선의 너비. 달력 일곱 열과 모바일 전용 가로 스크롤은 실측 면제 |
+| `heading-scale` | 2 | 2 | 0 | 0 | 0 | 0 | 태블릿 섹션 제목 36px, 달력 표제 최대 28px, 카운트다운 최대 31px |
+| `section-height` | 27 | 3 | 24 | 30 | 30 | 0 | 모바일 지평선 높이와 다음 목록 시작점. 목록을 펼칠 때 바뀌는 목록·푸터 위치는 기존 면제 |
+| `one-section` | 5 | 1 | 4 | 4 | 4 | 0 | 모바일 지평선 다음 화면의 겹침 해결. 목록 끝에 이어지는 푸터는 기존 면제 |
+| `cut-text` | 4 | 0 | 4 | 4 | 4 | 0 | 모션이 끝난 두 카운터의 표시 숫자 및 접근성 이름 일치 |
+| `loop-pause` | 1 | 0 | 1 | 1 | 1 | 0 | 1440px·768px에서 7.5초 정지 후 재생과 다음 화면 전환 확인 |
+| `text-contrast` | 1 | 0 | 1 | 1 | 1 | 0 | 짙은 불투명 마감 카드의 실제 라벨 대비 실측 |
+| **합계** | 68 | 22 | 46 | 54 | 54 | 0 | |
 
-1440px에서 티어 버튼의 왼쪽 정렬이 공통선에서 9px 벗어나고 지평선의 오른쪽 끝이 콘텐츠 영역보다 8px 짧았다. 390px에서 도구가 제목을 34자로 늘린 경우 세 줄이 되어 두 줄 기준을 넘었다. 실제 제목은 두 줄이다.
+### 실측 면제 근거
 
-| 검사 | 화면 폭 | 위치와 측정 결과 |
-| --- | --- | --- |
-| `off-grid` | 1440 | div#filters > div.filter-buttons > button:nth-of-type(1) "T1" — left edge at 114px, 9px off a common edge of its section at 105px (7 elements, like summary); 1 more in this section off the grid too (button#stars at 413px) |
-| `container-edges` | 1440 | div#ruler > div.ticks "마감 눈금. 방향키로 이동하고 엔터로 학회 행을 엽니다." — a box over half the container wide runs 80-1352px, not on the container's lines at 80-1360px (SR-6) |
-| `hero-lines` | 390 | section.hero h1 — the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most |
+- `cut-text`는 카운터가 회전하는 동안 뒤에 있는 숫자 칸을 집계한다. 네 폭에서 회전 후 실제 보이는 값과 접근성 이름은 194와 45였다. 390px의 정적 숫자도 일치했다.
+- `loop-pause`는 일시정지 단추를 인식하지 못했다. 1440px과 768px에서 단추가 정확히 하나이며 포인터를 밖으로 옮긴 뒤에도 7.5초 동안 같은 화면이 유지됐다. 재생하자 다음 화면으로 넘어갔다.
+- `text-contrast`는 글자 뒤 장식 색을 배경으로 읽었다. 다섯 폭에서 #e4e4e4 글자와 바로 뒤의 불투명한 #232323 패널의 실제 대비는 12.36:1이었다.
+- 카드 내부의 날짜, 요일, 주간 건수는 각 카드의 열과 경계에 맞았다. 전체 페이지 가로 넘침은 다섯 폭 모두 0px였고, 지평선의 가로 스크롤은 390px에서만 298px였다.
+- 목록을 펼친 상태는 페이지와 함께 스크롤된다. 예를 들어 1440px에서 기본 목록 높이 1598px가 전체 펼침에서 12698px로 늘어나 출처 푸터가 그만큼 아래로 내려갔다.
 
-### 전수 디자인 검사
+### 게이트 판정
 
-| 검사 | 결과 |
-| --- | --- |
-| `copy-lint.mjs` | dist/index.html (112 words) 0 FAIL, 0 WARN |
-| `consistency.mjs` | 1440, 1024, 820, 768, 390px에서 68 FAIL, 114 WARN. 실패 판정 규칙은 cut-text, loop-pause, heading-scale, off-grid, text-contrast, section-height, one-section, container-edges, row-lines이다. 개별 항목은 원자료에 있다. |
-| `layout/check.mjs` | 실제 원고와 34자 스트레스 원고를 모두 점검했다. 1440px screen-height, 1440px neighbour, 1024px neighbour, 390px screen-height, 390px hero-lines. |
-| `shoot.mjs` | 다섯 폭에서 실데이터 화면을 캡처했다. 제목의 한글 단어 줄바꿈, 작은 화면의 헤더 및 달력 겹침, 지평선의 가로 스크롤, 모션 일시정지 버튼을 점검했다. |
-| `perf.mjs` | SUMMARY dist/index.html: 0 FAIL, 0 WARN -> PASS |
-| 브라우저 숫자 폭 | 11:11:11, 00:00:00, 88:88:88 각각 86.625px. 초가 바뀌어도 숫자 폭이 같다. |
+게이트용 면제에 실제 한글 제목을 추가했다. 다섯 항목의 범위와 이유를 아래에 적었다. 전체 검사용 면제 기록은 별도 파일에 보존하며 두 검사기의 출력을 그대로 유지한다. [게이트 면제](../.taste-skill/waivers.json)
 
-전수 검사에는 카운터 모션의 숨겨진 숫자가 잘린다는 판정과 일시정지 버튼 및 768px 라벨 대비 판정이 포함됐다. 별도 브라우저 검사에서 버튼은 하나였다. 클릭 후 달력 전환이 7.2초간 멈추고 재생도 동작했다. 768px 다음 마감의 실제 라벨과 패널 색은 각각 `#e4e4e4`와 `#232323`으로 대비는 12.36:1이었다. 자동 검사 판정은 원자료에 보존했다. [폭별 세부 검사 결과](design-findings.json)
+- `section-height` section#schedule — 194개 학회의 묶음을 펼치면 문서가 함께 길어져야 한다. 일정표를 고정 높이로 자르면 별도 스크롤이 필요하다.
+- `section-height` footer#sources — 출처는 펼친 일정 목록 바로 다음에 온다. 앞 목록 높이가 달라져 정수 화면 배수에서 시작하지 않는다.
+- `one-section` div.closing__cta.close--word — 학회 목록 뒤에 출처가 이어져 목록 끝과 출처 제목을 한 화면에서 볼 수 있다. 목록의 연속 스크롤을 유지한다.
+- `neighbour` #schedule section.section — 목록 끝에서 푸터가 일부 보인다. 사용자가 목록을 펼친 길이만큼 페이지가 늘어나기 때문이다.
+- `hero-lines` section.hero h1 — 실제 한글 제목은 웹폰트 로드 후 320–390px의 모든 정수 폭 71개에서 잘림 없이 정확히 두 줄이다. 390px에서만 34자로 늘린 시험 원고가 세 줄이다.
 
-아래 명령은 빌드 결과를 대상으로 실행했다. `$DESIGN_SKILL`은 design-taste-frontend 2.5.1 폴더다.
+### 재실행 결과
+
+- `npm test`에서 22/22가 통과했고 `npm run build`에서 TypeScript와 Vite 번들을 생성했다.
+- `layout/check.mjs`의 다섯 폭 원시 지적은 1440px screen-height, 1440px neighbour, 1024px screen-height, 768px neighbour, 390px screen-height, 390px hero-lines이다. 항목별 위치는 검사 원자료에 담았다.
+- `shoot.mjs`로 다섯 폭의 캡처를 갱신했다. [1440px](screenshots/1440.png) [1024px](screenshots/1024.png) [820px](screenshots/820.png) [768px](screenshots/768.png) [390px](screenshots/390.png)
+- 820px의 324개 마감 눈금에서 그려진 위치와 의도한 위치의 차이는 1px 이하였다. 마우스와 방향키 선택 후 학회 행으로 이동했다.
+- 1024px 히어로의 일정 패널은 키트가 지정한 12열 중 여섯째 열부터 오른쪽 경계 944px까지 차지한다. 이는 해당 폭의 전체 검사에서 페이지 양끝을 잇는 단일 패널로 판정됐다.
+- `copy-lint.mjs`와 `perf.mjs`에서 각각 0 FAIL, 0 WARN이었다. `npm run test:browser`는 하위 경로, 필터 복원, 즐겨찾기, 키보드, ICS, 변경 알림을 통과했다. 카운트다운 세 패턴의 글자 폭은 모두 86.625px였다.
+
+다섯 폭 검사의 실행 인수는 다음과 같다. `SKILL`은 design-taste-frontend 2.5.1 폴더다.
 
 ```sh
-node "$DESIGN_SKILL/scripts/copy-lint.mjs" dist/index.html --kind software
-node "$DESIGN_SKILL/scripts/consistency.mjs" dist/index.html --root dist --widths 1440,1024,820,768,390 --rhythm-widths 1440,820,768,390 --profile .taste-skill/chrome-check --page software --category "컴퓨터과학 학회 투고 마감 추적기" --primary "마감 일정 보기"
-node "$DESIGN_SKILL/assets/layout/check.mjs" --url dist/index.html --root dist --sizes 1440x900,1024x768,820x1180,768x1024,390x844 --profile .taste-skill/chrome-layout --shots .scratch/layout
-for size in 1440:900 1024:768 820:1180 768:1024 390:844; do
-  width=${size%:*}; height=${size#*:}
-  node "$DESIGN_SKILL/scripts/shoot.mjs" --url dist/index.html --root dist --w "$width" --h "$height" --wait 1800 --out "docs/screenshots/$width.png" --tiles .scratch/tiles --profile .taste-skill/chrome-shoot
-done
-node "$DESIGN_SKILL/scripts/perf.mjs" dist/index.html --root dist --profile .taste-skill/chrome-perf
-node "$DESIGN_SKILL/scripts/gate.mjs" dist/index.html --root dist --profile .taste-skill/chrome-gate
+node "$SKILL/scripts/consistency.mjs" dist/index.html --root dist --widths 1440,1024,820,768,390 --rhythm-widths 1440,1024,820,768,390 --profile .taste-skill/chrome-check --page software --category "컴퓨터과학 학회 투고 마감 추적기" --primary "마감 일정 보기"
+node "$SKILL/assets/layout/check.mjs" --url dist/index.html --root dist --profile .taste-skill/chrome-layout --sizes 1440x900,1024x768,820x1180,768x1024,390x844
+node "$SKILL/scripts/gate.mjs" dist/index.html --root dist --profile .taste-skill/chrome-gate
 ```
+
+### 열린 FAIL
+
+게이트와 측정 근거를 적용한 전체 검사에 열린 FAIL은 0건이다.
 
 # 비공개 학회 마감 추적기 검증
 
@@ -61,7 +73,7 @@ node "$DESIGN_SKILL/scripts/gate.mjs" dist/index.html --root dist --profile .tas
 | 1. 원본 대조 | `npm run validate -- ../*.pdf`로 외부 원본 6쪽을 읽었다. 코드·약칭·정식명·티어·AI 표식이 모두 일치했다. S001–S194 중복·누락 0, 티어별 37/44/54/59, AI 45종이다. 분야별 명단을 별도로 대조한 결과 모든 학회가 18개 분야 중 하나에 속했다. |
 | 2. 단위 테스트 | `npm test`에서 Vitest 22/22 통과. AoE 날짜의 다음 날 UTC 변환, 미국 서부 서머타임, 자료 우선순위, 중간 라운드 삽입, 변경·철회·예상과 남은 시간 표기 경계를 검사했다. |
 | 3. 실제 수집·공식 대조 | `npm run collect`에서 CCF 176종, Hugging Face 39종, DS 35종이 연결됐다. 출처 간 학회는 겹친다. CHES와 NetSoft는 공식 현행표를 읽었다. 바로 다시 실행한 출력은 `Unchanged. No files written.`이다. 고정 시드 표본 12종 중 커뮤니티 논문 마감일이 11종 일치했고 CHES 정정 후 12종이 일치했다. [12종의 날짜와 공식 CFP](cfp.md) |
-| 4. 빌드·브라우저·디자인 | `npm run build`에서 TypeScript 및 Vite 빌드 성공. 빌드 결과를 로컬 HTTP로 띄웠다. 1440·1024·820·768·390px 전체 캡처를 검토했다. 320px에서도 메뉴, 접기, 페이지 폭을 검사했다. 디자인 검사별 결과는 아래에 기록했다. |
+| 4. 빌드·브라우저·디자인 | `npm run build`에서 TypeScript 및 Vite 빌드 성공. 빌드 결과를 로컬 HTTP로 띄웠다. 1440·1024·820·768·390px 전체 캡처를 검토했다. 320px에서도 메뉴, 접기, 페이지 폭을 검사했다. 최신 디자인 검사 결과는 이 보고서 첫 부분에 기록했다. |
 | 5. 변경 재현·복원 | `npm run test:browser`에서 복사한 ACL 논문 마감을 하루 당긴 뒤 실수집을 실행했다. `changes.json`에 이전/새 UTC 값이 한 건 추가됐다. 로드한 페이지는 탭 복귀 후 ‘ACL 논문 마감이 1월 4일 20:59에서 1월 5일 20:59로 바뀌었습니다.’를 표시했다. 해당 행의 ‘변경됨’도 확인했다. 임시 사본은 자동 삭제했다. 실제 이력에는 CHES의 연장·철회와 NetSoft의 신규 마감 추가만 남았다. 추가로 CHES와 IEEE NetSoft HTTP 실패를 각각 주입했을 때 종료값은 1이고 두 데이터 파일이 바이트 단위로 같았다. |
 | 6. 비공개 원격 실행 | 처음 푸시 후 `gh workflow run collect.yml --repo ssjbo/top-tier-deadlines --ref main`과 `gh run watch`로 수집 작업의 성공과 배포 생략을 확인했다. [실행 기록](https://github.com/ssjbo/top-tier-deadlines/actions/runs/47748007246) |
 

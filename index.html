@@ -88,25 +88,31 @@
       </section>
       <section class="section ground-inverse" id="horizon" aria-labelledby="hz-title" style="--h: 1">
         <div class="wrap horizon-wrap">
-          <div class="section-head">
-            <h2 id="hz-title">12개월 마감 지평선</h2>
-            <p>눈금을 선택하면 해당 학회로 이동합니다. 두 달 구간을 선택하면 그 기간의 마감만 표시합니다.</p>
-          </div>
-          <div class="horizon-app app-frame">
+          <div class="horizon-head">
+            <div class="section-head">
+              <h2 id="hz-title">12개월 마감 지평선</h2>
+              <p>두 달 구간을 선택하면 그 기간의 마감만 표시합니다.</p>
+            </div>
             <div class="hz-header">
               <strong id="hz-dates">오늘부터 12개월</strong><span id="hz-total"></span>
             </div>
+          </div>
+          <div class="horizon-app app-frame">
             <div class="ruler-scroll" aria-label="가로로 이동할 수 있는 마감 지평선">
               <div class="ruler" id="ruler"></div>
             </div>
             <p id="mark-hint" aria-live="polite">눈금에 초점을 두면 마감 이름과 날짜가 표시됩니다.</p>
           </div>
           <div class="legend">
-            <label for="pick-mark">마감 선택</label
-            ><select id="pick-mark" aria-label="학회 마감 선택"></select
-            ><a href="#schedule" id="go-mark" class="link">학회 행 보기</a><span>티어</span><span>● T1</span
-            ><span>◕ T2</span><span>◐ T3</span><span>○ T4</span><span>점선은 예상 일정</span
-            ><span>위에 점이 찍힌 마감은 7일 이내</span>
+            <div class="mark-picker">
+              <label for="pick-mark">마감 선택</label>
+              <select id="pick-mark" aria-label="학회 마감 선택"></select>
+              <a href="#schedule" id="go-mark" class="link">학회 행 보기</a>
+            </div>
+            <div class="mark-key">
+              <span class="tier-key">티어　● T1　◕ T2　◐ T3　○ T4</span>
+              <span>점선은 예상 일정</span><span>위에 점이 찍힌 마감은 7일 이내</span>
+            </div>
           </div>
         </div>
       </section>
@@ -127,10 +133,22 @@
               </select></label
             >
             <div class="filter-buttons" role="group" aria-label="티어 및 즐겨찾기">
-              <span>티어</span><button type="button" data-tier="1">T1</button
-              ><button type="button" data-tier="2">T2</button><button type="button" data-tier="3">T3</button
-              ><button type="button" data-tier="4">T4</button><button type="button" id="ai">AI 45종</button
-              ><button type="button" id="stars">내 학회</button>
+              <div class="filter-line" role="group" aria-label="티어">
+                <span class="filter-label">티어</span>
+                <div class="filter-options">
+                  <button type="button" data-tier="1">T1</button
+                  ><button type="button" data-tier="2">T2</button>
+                  <button type="button" data-tier="3">T3</button
+                  ><button type="button" data-tier="4">T4</button>
+                </div>
+              </div>
+              <div class="filter-line" role="group" aria-label="목록 보기">
+                <span class="filter-label">보기</span>
+                <div class="filter-options">
+                  <button type="button" id="stars">내 학회</button
+                  ><button type="button" id="ai">AI 45종</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="results-head">
