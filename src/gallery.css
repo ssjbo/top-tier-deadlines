@@ -1,15 +1,16 @@
 /* Gallery layer: a warm white wall, white cards hung on it, heavy display type over quiet text.
    Loaded last; it restyles the existing layout without moving any section. */
 :root {
-  --g-wall: #f5f4ef;
+  --g-wall: #ffffff;
+  --g-soft: #f3f7f4;
   --g-card: #ffffff;
-  --g-ink: #101512;
+  --g-ink: #0e341b;
   --g-green: #0e341b;
   --g-yellow: #f4b833;
-  --g-line: #e2e0d8;
-  --g-line-strong: #c9c6bb;
-  --g-text: #3d443f;
-  --g-muted: #5d635c;
+  --g-line: #dde6e0;
+  --g-line-strong: #c0cec5;
+  --g-text: #2f3d34;
+  --g-muted: #586860;
   --g-lift:
     0 1px 0 rgba(16, 21, 18, 0.04), 0 22px 44px -30px rgba(14, 52, 27, 0.42);
   --g-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -159,14 +160,10 @@ main > section,
   transform: translateY(0) scale(0.99);
 }
 #calendar .summary-tiles button[aria-pressed="true"] {
-  background: var(--g-green);
-  border-color: var(--g-green);
-  color: #fff;
-  box-shadow: var(--g-lift);
-}
-#calendar .summary-tiles button[aria-pressed="true"] span,
-#calendar .summary-tiles button[aria-pressed="true"]::before {
-  color: rgba(255, 255, 255, 0.78);
+  border-color: var(--dot);
+  box-shadow:
+    inset 0 0 0 1.5px var(--dot),
+    var(--g-lift);
 }
 
 /* ---------- Tabs ---------- */
@@ -195,7 +192,7 @@ main > section,
     transform 0.15s;
 }
 #calendar .panel-tabs button:hover {
-  background: var(--g-wall);
+  background: var(--g-soft);
   color: var(--g-ink);
 }
 #calendar .panel-tabs button:active {
@@ -207,15 +204,11 @@ main > section,
 }
 
 /* ---------- Calendar and map cards sit on the wall ---------- */
-#calendar #calendar-pane .month-panel.app-frame,
-#calendar #map-section .map-panel {
+#calendar #calendar-pane .month-panel.app-frame {
   border-radius: 24px;
   box-shadow:
     0 0 0 1px var(--g-line),
     0 30px 60px -48px rgba(14, 52, 27, 0.45);
-}
-#calendar #map-section .map-panel {
-  background: var(--g-card);
 }
 #calendar #calendar-pane .month-bar {
   background: var(--g-card);
@@ -231,7 +224,7 @@ main > section,
     transform 0.15s;
 }
 #calendar #calendar-pane .month-controls button:hover {
-  background: var(--g-wall);
+  background: var(--g-soft);
 }
 
 /* ---------- Schedule head ---------- */
@@ -308,7 +301,7 @@ main > section,
   width: 100%;
   min-height: 50px;
   padding: 0 16px;
-  background-color: var(--g-wall);
+  background-color: var(--g-soft);
   border: 1px solid transparent;
   border-radius: 14px;
   color: var(--g-ink);
@@ -411,7 +404,7 @@ main > section,
   transition: background 0.2s;
 }
 #schedule .view-switch button:hover {
-  background: var(--g-wall);
+  background: var(--g-soft);
 }
 #schedule .view-switch button[aria-pressed="true"] {
   background: var(--g-ink);
@@ -591,7 +584,7 @@ main > section,
     transform 0.15s;
 }
 #schedule #rows .star:hover {
-  background: var(--g-wall);
+  background: var(--g-soft);
 }
 #schedule #rows .star:active {
   transform: scale(0.9);
@@ -655,43 +648,23 @@ main > section,
   transition: background 0.2s;
 }
 #schedule #rows .conf-card .icon-button:hover {
-  background: var(--g-wall);
+  background: var(--g-soft);
 }
 
-/* ---------- Footer: a dark green closing wall ---------- */
-footer.closing {
-  background: var(--g-green);
-  color: #e9efe9;
-}
+/* ---------- Footer: light ground, green type ---------- */
 footer.closing .closing__cta h2 {
-  color: #fff;
+  color: var(--g-ink);
   font-weight: 850;
   letter-spacing: -0.045em;
 }
-footer.closing p,
-footer.closing .collection-health p {
-  color: rgba(233, 239, 233, 0.82);
-}
 footer.closing .close--word .close__word {
-  color: #fff;
+  color: var(--g-ink);
   font-weight: 850;
   letter-spacing: -0.065em;
 }
 footer.closing .t-stat {
-  color: var(--g-yellow);
-  font-weight: 800;
-}
-footer.closing .sources a {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.28);
-}
-footer.closing .btn--primary {
-  background: var(--g-yellow);
   color: var(--g-ink);
-  border-color: var(--g-yellow);
-}
-footer.closing #collection-delay {
-  color: var(--g-yellow);
+  font-weight: 800;
 }
 
 /* ---------- Tablet ---------- */
@@ -925,4 +898,74 @@ footer.closing #collection-delay {
 }
 #schedule #rows .conf-row .row-main strong {
   white-space: nowrap;
+}
+
+/* ---------- Colour in the type: each count and each D-day speaks in its own band colour ---------- */
+.eyebrow::before,
+#schedule .section-head .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: var(--g-yellow);
+}
+#calendar .summary-tiles button {
+  --num: #0e341b;
+  background: #f5f8f6;
+}
+#calendar .summary-tiles button[data-scope="open"] {
+  --num: #1d6a3a;
+  background: #eef7ef;
+}
+#calendar .summary-tiles button[data-scope="month"] {
+  --num: #8a5c00;
+  background: #fbf6e6;
+}
+#calendar .summary-tiles button[data-scope="week"] {
+  --num: #b0372f;
+  background: #fbf1ed;
+}
+#calendar .summary-tiles strong {
+  color: var(--num);
+}
+#calendar .panel-tabs {
+  background: var(--g-soft);
+}
+#calendar .panel-tabs button:hover {
+  background: #e4ece7;
+}
+#calendar .panel-tabs button[aria-selected="true"],
+#calendar .panel-tabs button[aria-selected="true"]:hover {
+  background: var(--g-ink);
+}
+#schedule #rows .conf-row .row-head .when {
+  border-right: 0;
+  border-radius: 19px 0 0 19px;
+  background: color-mix(in srgb, var(--chip-bg) 55%, white);
+}
+#schedule #rows .conf-row .row-head .when.predicted {
+  border-right: 0;
+}
+@media (max-width: 639px) {
+  #schedule #rows .conf-row .row-head .when {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    font-size: 19px;
+  }
+  #schedule #rows .conf-row .row-head .when::before {
+    display: none;
+  }
+}
+#calendar .panel-tabs button {
+  min-height: 50px;
+  padding: 0 28px;
+  font-size: 16px;
+}
+footer.closing .btn--primary {
+  background: var(--g-ink);
+  border-color: var(--g-ink);
+  color: #fff;
 }
