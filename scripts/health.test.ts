@@ -5,9 +5,9 @@ describe('collection status', () => {
   afterEach(() => vi.unstubAllGlobals())
   it('shows a delay only after two hours and labels the elapsed hours', () => {
     const time = '2026-12-07T04:29:20Z'
-    expect(collectionDelay(time, Date.parse(time) + 7200000)).toBe(0)
-    expect(collectionDelay(time, Date.parse(time) + 7200001)).toBe(2)
-    expect(collectionDelay(time, Date.parse(time) + 3.5 * 3600000)).toBe(3)
+    expect(collectionDelay(time, Date.parse(time) + 26 * 3600000)).toBe(0)
+    expect(collectionDelay(time, Date.parse(time) + 26 * 3600000 + 1)).toBe(26)
+    expect(collectionDelay(time, Date.parse(time) + 27.5 * 3600000)).toBe(27)
   })
   it('uses the successful collection job, including when a later publish job fails', async () => {
     vi.stubGlobal('location', { hostname: 'ssjbo.github.io' })

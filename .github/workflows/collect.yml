@@ -1,7 +1,8 @@
 name: Collect deadlines
 on:
   schedule:
-    - cron: '17,47 * * * *'
+    # Every day at 00:00 Korea time (15:00 UTC).
+    - cron: '0 15 * * *'
   workflow_dispatch:
 concurrency:
   group: deadline-collection
@@ -30,8 +31,8 @@ jobs:
           if git diff --quiet -- public/deadlines.json public/changes.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git config user.name 'ssjbo'
+            git config user.email '164757385+ssjbo@users.noreply.github.com'
             git add public/deadlines.json public/changes.json
             git commit -m 'Update conference deadlines'
             git push origin HEAD:main

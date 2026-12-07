@@ -13,7 +13,8 @@ const valid = (value: unknown): value is Collection => {
 }
 export function collectionDelay(time: string, now = Date.now()) {
   const age = now - Date.parse(time)
-  return age > 2 * 3600000 ? Math.floor(age / 3600000) : 0
+  // Collection runs once a day at Korean midnight; warn only when a whole run has been missed.
+  return age > 26 * 3600000 ? Math.floor(age / 3600000) : 0
 }
 
 async function request(path: string) {
