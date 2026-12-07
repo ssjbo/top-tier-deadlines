@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="public/mark.svg" width="64" alt="" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/lamda-dark.png" />
+  <img src="docs/readme/lamda.png" width="320" alt="LAMDA Lab" />
+</picture>
 
 # Top-Tier 학회 일정
 
