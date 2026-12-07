@@ -1,0 +1,504 @@
+/*
+ * The month calendar, drawn as one card: a title bar, a weekday strip, the day grid and a legend.
+ * Loaded last, so these rules settle the calendar's look in one place.
+ */
+#calendar #calendar-pane {
+  --cal-ink: #0e341b;
+  --cal-accent: #f4b833;
+  --cal-line: #e4ebe6;
+  --cal-soft: #f6f9f7;
+  --cal-muted: #6b7a70;
+}
+
+/* Card */
+#calendar #calendar-pane .month-panel.app-frame {
+  background: #fff;
+  /* The outline is a shadow ring, so the grid keeps the full width of the page column. */
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #dbe5de,
+    0 1px 2px #0e341b0d,
+    0 18px 40px -22px #0e341b3d;
+}
+
+/* Title bar */
+#calendar #calendar-pane .month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 22px 26px 20px;
+}
+#calendar #calendar-pane .month-caption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+#calendar #calendar-pane .month-bar h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+  margin: 0;
+  font: 800 clamp(30px, 3.1vw, 46px) / 1.05 var(--font-display);
+  letter-spacing: -0.045em;
+  color: var(--cal-ink);
+}
+#calendar #calendar-pane .month-bar h2 .title-year {
+  font-weight: 500;
+  color: #8a988e;
+}
+#calendar #calendar-pane #month-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--cal-muted);
+}
+#calendar #calendar-pane #month-total b {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #e9f3ec;
+  color: var(--cal-ink);
+  font-weight: 700;
+}
+
+/* Month controls: one joined group and a separate "this month" */
+#calendar #calendar-pane .month-controls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+#calendar #calendar-pane .month-controls button,
+#calendar #calendar-pane .month-controls select {
+  min-height: 44px;
+  border: 1px solid #d3ded6;
+  background: #fff;
+  color: var(--cal-ink);
+  font: 650 14px var(--font-text);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+#calendar #calendar-pane .month-controls #prev-month,
+#calendar #calendar-pane .month-controls #next-month {
+  min-width: 44px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+#calendar #calendar-pane .month-controls #prev-month {
+  border-radius: 12px 0 0 12px;
+}
+#calendar #calendar-pane .month-controls #next-month {
+  border-radius: 0 12px 12px 0;
+}
+#calendar #calendar-pane .month-controls select {
+  width: 126px;
+  margin-inline: -1px;
+  border-radius: 0;
+  padding: 2px 10px;
+  position: relative;
+}
+#calendar #calendar-pane .month-controls #this-month {
+  margin-left: 10px;
+  padding: 0 16px;
+  border-radius: 12px;
+}
+#calendar #calendar-pane .month-controls button:hover:not(:disabled),
+#calendar #calendar-pane .month-controls select:hover {
+  background: #f0f6f2;
+  border-color: #b7c9bd;
+}
+#calendar #calendar-pane .month-controls button:disabled {
+  color: #b3beb6;
+  cursor: default;
+}
+#calendar #calendar-pane .month-controls :focus-visible {
+  outline: 2px solid var(--cal-ink);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+/* Weekday strip */
+#calendar #calendar-pane .weekdays {
+  margin: 0;
+  padding: 0;
+  background: var(--cal-soft);
+  border-block: 1px solid var(--cal-line);
+}
+#calendar #calendar-pane .weekdays span {
+  height: auto;
+  padding: 11px 14px;
+  text-align: left;
+  font: 700 13px/1.2 var(--font-text);
+  color: #55655a;
+}
+#calendar #calendar-pane .weekdays span:first-child {
+  color: #b23a32;
+}
+#calendar #calendar-pane .weekdays span:last-child {
+  color: #2f5f9e;
+}
+
+/* Day grid */
+#calendar #calendar-pane #month-days {
+  border-top: 0;
+  gap: 0;
+  padding: 0;
+  grid-auto-rows: minmax(clamp(96px, 12.5svh, 132px), auto);
+}
+#calendar #calendar-pane #month-days > * {
+  min-width: 0;
+  border: 0;
+  border-right: 1px solid var(--cal-line);
+  border-bottom: 1px solid var(--cal-line);
+}
+#calendar #calendar-pane #month-days > :nth-child(7n) {
+  border-right: 0;
+}
+#calendar #calendar-pane #month-days .date-cell {
+  padding: 0;
+  background: #fff;
+  transition: background-color 140ms ease;
+}
+#calendar #calendar-pane #month-days .date-cell:nth-child(7n),
+#calendar #calendar-pane #month-days .date-cell:nth-child(7n + 1) {
+  background: #fbfcfb;
+}
+#calendar #calendar-pane #month-days .calendar-blank {
+  background: repeating-linear-gradient(135deg, #f4f7f5 0 6px, #fafbfa 6px 12px);
+}
+#calendar #calendar-pane #month-days .date-button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 8px 8px 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+#calendar #calendar-pane #month-days .date-cell:hover {
+  background: #f1f7f3;
+}
+#calendar #calendar-pane #month-days .date-button:focus-visible {
+  outline: 2px solid var(--cal-ink);
+  outline-offset: -2px;
+}
+#calendar #calendar-pane #month-days .date-cell.selected {
+  background: #eef6f0;
+  box-shadow: inset 0 0 0 2px var(--cal-ink);
+}
+
+/* Date number */
+#calendar #calendar-pane #month-days .day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font: 700 15px/1 var(--font-mono);
+  color: #22382b;
+}
+#calendar #calendar-pane #month-days .date-cell:nth-child(7n + 1) .day-number {
+  color: #b23a32;
+}
+#calendar #calendar-pane #month-days .date-cell:nth-child(7n) .day-number {
+  color: #2f5f9e;
+}
+#calendar #calendar-pane #month-days .past-day .day-number {
+  color: #a3aea6;
+}
+/* Today: the lab's green with its yellow as a ring */
+#calendar #calendar-pane #month-days [aria-current='date'] > .day-number {
+  background: var(--cal-ink);
+  color: #fff;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--cal-accent);
+}
+#calendar #calendar-pane #month-days .date-cell:has([aria-current='date']) {
+  background: linear-gradient(180deg, #fff8e0 0, #fff 58%);
+}
+
+/* Deadline chips: a colour bar for how close it is, filled for a paper, outlined for an abstract */
+#calendar #calendar-pane #month-days .day-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  min-height: 23px;
+  padding: 3px 7px 3px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background:
+    linear-gradient(var(--chip-fg) 0 0) left / 3px 100% no-repeat,
+    var(--chip-bg);
+  color: var(--chip-fg);
+  overflow: hidden;
+}
+#calendar #calendar-pane #month-days .day-chip b {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 12.5px/1.2 var(--font-text);
+  letter-spacing: -0.01em;
+}
+#calendar #calendar-pane #month-days .day-chip span {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.78;
+  font: 600 10.5px/1.2 var(--font-mono);
+}
+#calendar #calendar-pane #month-days .day-chip.abstract {
+  background:
+    linear-gradient(var(--chip-fg) 0 0) left / 3px 100% no-repeat,
+    #fff;
+  border-color: color-mix(in srgb, var(--chip-fg) 38%, #fff);
+}
+#calendar #calendar-pane #month-days .day-chip.predicted {
+  border: 1px dashed color-mix(in srgb, var(--chip-fg) 55%, #fff);
+  background: color-mix(in srgb, var(--chip-bg) 45%, #fff);
+  padding-left: 7px;
+}
+#calendar #calendar-pane #month-days .past-day .day-chip {
+  opacity: 0.62;
+}
+#calendar #calendar-pane #month-days .day-extra {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2ef;
+  color: #4d5e53;
+  font: 650 11px/1.3 var(--font-mono);
+}
+
+/* The grid eases in when the month changes */
+@keyframes month-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+#calendar #calendar-pane #month-days.month-enter > * {
+  animation: month-enter 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Legend, inside the card */
+#calendar #calendar-pane .calendar-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 0;
+  padding: 14px 26px;
+  background: var(--cal-soft);
+  font-size: 13px;
+  color: #4a5b50;
+}
+#calendar #calendar-pane .calendar-key > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+#calendar #calendar-pane .calendar-key .key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#calendar #calendar-pane .calendar-key .key-kind {
+  width: 22px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#4d6a58 0 0) left / 3px 100% no-repeat,
+    #dfe9e2;
+}
+#calendar #calendar-pane .calendar-key .key-kind.abstract {
+  background:
+    linear-gradient(#4d6a58 0 0) left / 3px 100% no-repeat,
+    #fff;
+  border-color: #a9bcae;
+}
+#calendar #calendar-pane .calendar-key .key-kind.estimate {
+  background: #f4f7f5;
+  border: 1px dashed #7d9485;
+}
+#calendar #calendar-pane .calendar-key .key-band {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--chip-fg);
+}
+#calendar #calendar-pane .calendar-key .key-sep {
+  width: 1px;
+  height: 14px;
+  background: #cfdad3;
+}
+/* "Include estimates" as a switch */
+#calendar #calendar-pane .calendar-key label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--cal-ink);
+  cursor: pointer;
+}
+#calendar #calendar-pane .calendar-key input[type='checkbox'] {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 999px;
+  background: #c9d4cc;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+#calendar #calendar-pane .calendar-key input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0e341b40;
+  transition: transform 160ms ease;
+}
+#calendar #calendar-pane .calendar-key input[type='checkbox']:checked {
+  background: var(--cal-ink);
+}
+#calendar #calendar-pane .calendar-key input[type='checkbox']:checked::after {
+  transform: translateX(16px);
+}
+#calendar #calendar-pane .calendar-key input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--cal-ink);
+  outline-offset: 2px;
+}
+
+/* The chosen day's deadlines, as a card under the calendar */
+#calendar #calendar-pane #day-panel {
+  margin-top: 16px;
+  padding: 18px 26px 10px;
+  border: 1px solid #dbe5de;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px #0e341b0d,
+    0 14px 32px -22px #0e341b33;
+}
+
+/* Tablet */
+@media (max-width: 1099px) {
+  #calendar #calendar-pane #month-days .day-chip span {
+    display: none;
+  }
+}
+
+/* Phone: numbers centred, a dot and a count for each day */
+@media (max-width: 639px) {
+  #calendar #calendar-pane .month-panel.app-frame {
+    border-radius: 18px;
+  }
+  #calendar #calendar-pane .month-bar {
+    padding: 16px 14px 14px;
+  }
+  #calendar #calendar-pane .month-bar h2 {
+    font-size: 28px;
+  }
+  #calendar #calendar-pane .month-controls {
+    width: 100%;
+  }
+  #calendar #calendar-pane .month-controls label {
+    flex: 1;
+    min-width: 0;
+  }
+  #calendar #calendar-pane .month-controls select {
+    width: calc(100% + 2px);
+  }
+  #calendar #calendar-pane .month-controls #this-month {
+    margin-left: 8px;
+    padding: 0 12px;
+  }
+  #calendar #calendar-pane .weekdays span {
+    padding: 8px 0;
+    text-align: center;
+    font-size: 12px;
+  }
+  #calendar #calendar-pane #month-days {
+    grid-auto-rows: minmax(62px, auto);
+  }
+  #calendar #calendar-pane #month-days .date-button {
+    align-items: center;
+    gap: 5px;
+    padding: 7px 2px 8px;
+  }
+  #calendar #calendar-pane #month-days .day-number {
+    align-self: center;
+    min-width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+  #calendar #calendar-pane #month-days .mobile-day-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 650 11px/1 var(--font-mono);
+    color: #44564b;
+  }
+  #calendar #calendar-pane #month-days .mobile-day-count i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--chip-fg);
+  }
+  #calendar #calendar-pane .calendar-key {
+    padding: 10px 14px;
+  }
+  #calendar #calendar-pane .calendar-key .key-sep {
+    display: none;
+  }
+  #calendar #calendar-pane #day-panel {
+    padding: 14px 14px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #calendar #calendar-pane #month-days.month-enter > * {
+    animation: none;
+  }
+  #calendar #calendar-pane * {
+    transition: none !important;
+  }
+}

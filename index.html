@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="./src/style.css" />
     <link rel="stylesheet" href="./src/atlas.css" />
     <link rel="stylesheet" href="./src/dashboard.css" />
+    <link rel="stylesheet" href="./src/calendar.css" />
     <script>
       document.documentElement.classList.add('m-enter')
       setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)
@@ -167,13 +168,19 @@
                   ><span>토</span>
                 </div>
                 <div class="ui-cal__days" id="month-days" role="group" aria-label="날짜별 마감"></div>
-              </div>
-              <div class="calendar-key">
-                <div>
-                  <span class="key-kind paper"></span>논문 <span class="key-kind abstract"></span>초록
-                  <span class="key-kind estimate"></span>예상
+                <div class="calendar-key">
+                  <div>
+                    <span class="key-item"><span class="key-kind paper"></span>논문</span>
+                    <span class="key-item"><span class="key-kind abstract"></span>초록</span>
+                    <span class="key-item"><span class="key-kind estimate"></span>예상</span>
+                    <span class="key-sep" aria-hidden="true"></span>
+                    <span class="key-item"><span class="key-band" data-band="week"></span>7일 이내</span>
+                    <span class="key-item"><span class="key-band" data-band="month"></span>30일 이내</span>
+                    <span class="key-item"><span class="key-band" data-band="two-months"></span>60일 이내</span>
+                    <span class="key-item"><span class="key-band" data-band="later"></span>그 이후</span>
+                  </div>
+                  <label><input id="include-estimates" type="checkbox" checked />예상 포함</label>
                 </div>
-                <label><input id="include-estimates" type="checkbox" checked /> 예상 포함</label>
               </div>
               <div id="day-panel" aria-labelledby="day-title" hidden>
                 <header>

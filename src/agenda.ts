@@ -95,11 +95,13 @@ function paint() {
     byDay.set(day, group)
   }
   if (!days.includes(cursor)) cursor = month === today().slice(0, 7) ? today() : days[0]
-  $('calendar-title').textContent = monthName(month)
+  const [year, monthPart] = monthName(month).split(' ')
+  $('calendar-title').innerHTML =
+    '<span class="title-year">' + year + '</span> <span class="title-month">' + monthPart + '</span>'
   picker.value = month
   $<HTMLButtonElement>('prev-month').disabled = month === available[0]
   $<HTMLButtonElement>('next-month').disabled = month === available.at(-1)
-  $('month-total').textContent = '마감 ' + items.length + '건　한국 시간'
+  $('month-total').innerHTML = '<b>마감 ' + items.length + '건</b> <span>한국 시간</span>'
   const now = Date.now()
   const mobile = window.matchMedia('(max-width: 639px)').matches
   const chipLimit = mobile ? 0 : window.innerWidth < 1100 ? 4 : 5
@@ -174,10 +176,18 @@ function paint() {
 }
 function go(m: string, d?: string) {
   if (!available.includes(m)) return
+  const changed = m !== month
   month = m
   cursor = d ?? (m === today().slice(0, 7) ? today() : m + '-01')
   if (selectedDay && !selectedDay.startsWith(m)) selectedDay = ''
   paint()
+  if (changed) {
+    // Replay the short entrance so a month change reads as a change.
+    const grid = $('month-days')
+    grid.classList.remove('month-enter')
+    void grid.offsetWidth
+    grid.classList.add('month-enter')
+  }
 }
 export function updateAgenda(items: Occurrence[], months: string[], entries: Entry[]) {
   conferences = entries
