@@ -11,12 +11,17 @@
 .mast h1 {
   font-weight: 800;
 }
-/* The lab's mark, traced from its logo file; its two colours are the lab's own. */
-.mast h1 .lab-mark {
-  flex: none;
-  height: 1.05em;
+/* The lab's own logo file sits above the title. */
+.mast .lab-logo {
+  display: block;
+  height: 56px;
   width: auto;
-  aspect-ratio: 439 / 504;
+  margin: 14px auto 12px;
+}
+@media (max-width: 640px) {
+  .mast .lab-logo {
+    height: 42px;
+  }
 }
 .summary-tiles {
   display: grid;

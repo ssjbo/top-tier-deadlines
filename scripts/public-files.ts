@@ -26,6 +26,7 @@ export function copyPublic() {
     'changes.json',
     'theme.css',
     'mark.svg',
+    'lamda.png',
     'fonts',
     'geography',
     'licenses',
