@@ -1,33 +1,28 @@
 {
- "start": "2026-12-07T14:20:52.355Z",
- "round": 1,
+ "start": "2026-12-07T14:52:16.060Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "done",
  "history": [
   {
-   "at": "2026-12-07T14:25:03.518Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 18,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-07T14:25:10.482Z",
-   "mode": "done",
-   "status": "done",
-   "reason": "이 웹사이트의 폰트, 구성, 디자인 등을 모두 참고해서 내 웹사이트 수정해줘",
-   "round": 1
-  },
-  {
-   "at": "2026-12-07T14:25:18.311Z",
+   "at": "2026-12-07T14:56:51.413Z",
    "mode": "hook",
    "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
+   "status": "fail",
+   "fails": 20,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "20 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-07T14:57:06.365Z",
+   "mode": "done",
+   "status": "done",
+   "reason": "30일 이내 마감은 노란색으로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘",
+   "round": 0
   }
  ],
  "max": 3,
@@ -39,15 +34,14 @@
   "category": "컴퓨터과학 학회 투고 마감 추적기",
   "primary": "마감 일정 보기",
   "rounds": 3,
-  "start": "2026-12-07T14:20:52.355Z",
+  "start": "2026-12-07T14:52:16.060Z",
   "by": "gate.mjs --start"
  },
- "manual": true,
- "roundKey": "feeddd5f65551844:48316aae",
- "roundFree": false,
+ "roundKey": "f45e81072e0086ea:48316aae",
+ "roundFree": true,
  "idleFree": false,
- "blockKey": null,
- "fp": "feeddd5f65551844",
+ "blockKey": "f45e81072e0086ea:48316aae",
+ "fp": "f45e81072e0086ea",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -69,26 +63,9 @@
     ]
    },
    {
-    "check": "cta",
-    "where": "section#calendar",
-    "msg": "the hero has no button (the nav's does not count)",
-    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "cta"
-    ],
-    "wheres": [
-     "section#calendar"
-    ]
-   },
-   {
     "check": "off-grid",
     "where": "div.filter-buttons > div.filter-line:nth-of-type(1) > div.filter-options > button:nth-of-type(3) \"T3\"",
-    "msg": "left edge at 242px, 22px off a common edge of its section at 220px (582 elements, like strong); 93 more in this section off the grid too (span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, ...)",
+    "msg": "left edge at 242px, 22px off a common edge of its section at 220px (582 elements, like strong); 94 more in this section off the grid too (span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, ...)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440
@@ -118,9 +95,43 @@
     ]
    },
    {
+    "check": "text-contrast",
+    "where": "div.wrap > div.summary-tiles > button:nth-of-type(3) > strong \"15\"",
+    "msg": "a caption, label or muted line in #f4b833 on #ffffff reads 1.79:1 (needs 3:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.wrap > div.summary-tiles > button:nth-of-type(3) > strong \"15\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "article#row-S170 > div.row-head > span.due-chip.when \"D-12\"",
+    "msg": "a caption, label or muted line in #eca800 on #ffffff reads 2.07:1 (needs 4.5:1); 7 like it, like \"D-9\", \"D-16\", \"D-17\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "article#row-S170 > div.row-head > span.due-chip.when \"D-12\""
+    ]
+   },
+   {
     "check": "hero-screen",
     "where": "section#calendar \"학회 목록으로 이동 Top-tier CS Conferences · 202\"",
-    "msg": "the hero ends at 1620px on a 900px screen, 720px below the fold: it ends at the fold, 1px either way (SR-1)",
+    "msg": "the hero ends at 1630px on a 900px screen, 730px below the fold: it ends at the fold, 1px either way (SR-1)",
     "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
     "widths": [
      1440
@@ -155,7 +166,7 @@
    {
     "check": "section-height",
     "where": "footer#sources \"마감 자료 출처 외부 자료는 매일 한국 시간 0시에 수집을 예약합니다. \"",
-    "msg": "the section starts at 30203px, 397px above the screen grid (34 x 900px): sections start on whole screens (SR-2)",
+    "msg": "the section starts at 30213px, 387px above the screen grid (34 x 900px): sections start on whole screens (SR-2)",
     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
     "widths": [
      1440
@@ -219,7 +230,7 @@
    {
     "check": "one-section",
     "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
-    "msg": "the screen at scroll 29700px (stride 33) shows 329px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "msg": "the screen at scroll 29700px (stride 33) shows 319px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -235,7 +246,7 @@
    {
     "check": "one-section",
     "where": "section#schedule \"학회별 투고 일정 논문·초록 마감과 개최지를 마감이 가까운 순서로 봅니다\"",
-    "msg": "the screen at scroll 900px (stride 1) shows 112px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "msg": "the screen at scroll 900px (stride 1) shows 102px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -411,7 +422,7 @@
    {
     "check": "hero-fold",
     "where": "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\"",
-    "msg": "ends at y 1620, past the fold (900): 1.80 screens tall",
+    "msg": "ends at y 1630, past the fold (900): 1.81 screens tall",
     "fix": "the hero fills the first screen alone, its button inside it",
     "widths": [
      1440,
@@ -470,7 +481,7 @@
    {
     "check": "off-grid",
     "where": "div.row-head > button.row-main > span.tier > i.fill.t4",
-    "msg": "two common left edges of one section 5px apart: 279px (4 elements, like this one) and 284px (4)",
+    "msg": "two common left edges of one section 24px apart: 279px (4 elements, like this one) and 303px (12)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
@@ -481,7 +492,7 @@
    {
     "check": "off-grid",
     "where": "div.row-head > button.row-main > span.tier > i.fill.t3",
-    "msg": "two common left edges of one section 10px apart: 293px (8 elements, like this one) and 303px (12)",
+    "msg": "two common left edges of one section 4px apart: 307px (6 elements, like this one) and 303px (12)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
@@ -492,7 +503,7 @@
    {
     "check": "off-grid",
     "where": "div.row-head > button.row-main > span.tier > i.fill.t1",
-    "msg": "two common left edges of one section 3px apart: 318px (14 elements, like this one) and 315px (26)",
+    "msg": "two common left edges of one section 3px apart: 318px (16 elements, like this one) and 315px (26)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
@@ -503,7 +514,7 @@
    {
     "check": "off-grid",
     "where": "div.row-head > button.row-main > span.tier > i.fill.t2",
-    "msg": "two common left edges of one section 3px apart: 324px (23 elements, like this one) and 321px (45)",
+    "msg": "two common left edges of one section 3px apart: 324px (23 elements, like this one) and 321px (44)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440,
@@ -547,17 +558,7 @@
    {
     "check": "off-grid",
     "where": "article#row-S065 > div.row-head > button.row-main > span.field-name \"데이터베이스\"",
-    "msg": "two common left edges of one section 3px apart: 379px (16 elements, like this one) and 376px (21)",
-    "fix": "move it onto the page margin, or the column edge its section uses",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "off-grid",
-    "where": "article#row-S049 > div.row-head > button.row-main > span.field-name \"고성능·병렬·분산 컴퓨팅\"",
-    "msg": "two common left edges of one section 3px apart: 385px (6 elements, like this one) and 382px (11)",
+    "msg": "two common left edges of one section 3px apart: 379px (16 elements, like this one) and 376px (22)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440
@@ -618,7 +619,7 @@
    {
     "check": "off-grid",
     "where": "article#row-S036 > div.row-facts > span.fact-abstract \"초록 마감 2026년 12월 26일 토 10:00\"",
-    "msg": "two common left edges of one section 8px apart: 446px (19 elements, like this one) and 454px (34)",
+    "msg": "two common left edges of one section 8px apart: 446px (18 elements, like this one) and 454px (33)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440
@@ -628,7 +629,7 @@
    {
     "check": "off-grid",
     "where": "article#row-S065 > div.row-facts > span.fact-abstract \"초록 마감 2026년 12월 4일 금 20:59\"",
-    "msg": "two common left edges of one section 8px apart: 462px (10 elements, like this one) and 454px (34)",
+    "msg": "two common left edges of one section 8px apart: 462px (10 elements, like this one) and 454px (33)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440
@@ -649,16 +650,6 @@
     "check": "off-grid",
     "where": "article#row-S182 > div.row-facts > span.fact-meeting \"개최 정보 미정\"",
     "msg": "two common left edges of one section 7px apart: 490px (9 elements, like this one) and 483px (82)",
-    "fix": "move it onto the page margin, or the column edge its section uses",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "off-grid",
-    "where": "article#row-S116 > div.row-facts > span.fact-meeting \"개최 2027년 10월 25일–29일, 미국 애틀랜타\"",
-    "msg": "two common left edges of one section 8px apart: 673px (3 elements, like this one) and 681px (8)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440
@@ -697,7 +688,7 @@
    },
    {
     "check": "off-grid",
-    "where": "article#row-S154 > div.row-facts > span.fact-meeting \"개최 정보 미정\"",
+    "where": "article#row-S154 > div.row-facts > span.fact-meeting \"개최 2027년 6월 21일–24일, 포르투갈 빌라노바드가이아\"",
     "msg": "two common left edges of one section 8px apart: 737px (22 elements, like this one) and 745px (31)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
@@ -717,7 +708,7 @@
    },
    {
     "check": "off-grid",
-    "where": "article#row-S037 > div.row-facts > span.fact-meeting \"개최 정보 미정\"",
+    "where": "article#row-S037 > div.row-facts > span.fact-meeting \"개최 개최일 미정, 캐나다 에드먼턴\"",
     "msg": "two common left edges of one section 7px apart: 760px (4 elements, like this one) and 753px (5)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
@@ -738,7 +729,7 @@
    {
     "check": "off-grid",
     "where": "select#field \"전체 분야 AI·기계학습 HCI·VR/AR 고성능·병렬·분산 컴퓨팅 그래\"",
-    "msg": "left edge at 720px, 9px off a common edge of its section at 729px (10 elements, none of them near it); 141 more in this section off the grid too (label:nth-of-type(2) at 720px, i.fill.t2 at 341px, span.tier at 341px, span.field-name at 390px, ...)",
+    "msg": "left edge at 720px, 9px off a common edge of its section at 729px (10 elements, none of them near it); 149 more in this section off the grid too (label:nth-of-type(2) at 720px, i.fill.t2 at 341px, span.tier at 341px, span.field-name at 390px, ...)",
     "fix": "move it onto the page margin, or the column edge its section uses",
     "widths": [
      1440
@@ -747,8 +738,8 @@
    },
    {
     "check": "centre-axis",
-    "where": "div#next-face > strong.live-clock \"21:38:55 남음\"",
-    "msg": "centred text 68px right of the middle of its box (788px against 720px)",
+    "where": "div#next-face > div.face-body > strong.live-clock \"21:07:06 남음\"",
+    "msg": "centred text 24px right of the middle of its column (744px against 720px)",
     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
     "widths": [
      1440
@@ -790,7 +781,7 @@
    {
     "check": "copy-length",
     "where": "section#schedule \"학회별 투고 일정\"",
-    "msg": "1 section over 90 words a screen outside the UI mocks (\"학회별 투고 일정\" 204); 194 words a screen across the page (6530 words in 33.6 screens): a tech page says it in about 80 or fewer",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"학회별 투고 일정\" 209); 199 words a screen across the page (6687 words in 33.6 screens): a tech page says it in about 80 or fewer",
     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
@@ -800,7 +791,7 @@
    {
     "check": "action-count",
     "where": "nav.dock > a:nth-of-type(2)",
-    "msg": "the main action \"마감 일정 보기\" is on 5 buttons and links: the nav, the hero and the closing call carry it; elsewhere a section has its own action",
+    "msg": "the main action \"마감 일정 보기\" is on 7 buttons and links: the nav, the hero and the closing call carry it; elsewhere a section has its own action",
     "fix": "the main action in the nav, the hero and the closing call; give the other sections their own action",
     "widths": [
      1440
@@ -819,7 +810,7 @@
    },
    {
     "check": "tap-size",
-    "where": "div#next-face > button.face-link \"ICS\"",
+    "where": "div#next-face > div.face-body > button.face-link \"ICS\"",
     "msg": "a 28x24px tap target: under the 44px a phone needs",
     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
     "widths": [
@@ -880,8 +871,18 @@
    },
    {
     "check": "centre-axis",
-    "where": "div#next-face > strong.live-clock \"21:37:03 남음\"",
-    "msg": "centred text 68px right of the middle of its box (263px against 195px)",
+    "where": "div#next-face > div.face-body > span \"다음 논문 마감\"",
+    "msg": "centred text 21px left of the middle of its column (174px against 195px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "div#next-face > div.face-body > strong.live-clock \"21:05:14 남음\"",
+    "msg": "centred text 44px left of the middle of its column (151px against 195px)",
     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
     "widths": [
      390
@@ -899,19 +900,19 @@
     "from": "consistency"
    },
    {
-    "check": "fade-cut",
-    "where": "div#month-days > div.date-cell.past-day:nth-of-type(3) > button.date-button > span.mobile-day-count \"1건\"",
-    "msg": "5 lines of div.month-panel.app-frame fade out under its edge (\"1건\", \"5건\", \"4건\"): drawn at a fraction of #44564b on #ffffff, half-erased",
-    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "check": "fold-cut",
+    "where": "button#calendar-tab \"달력\"",
+    "msg": "the hero's button \"달력\" is cut by the bottom of the first screen (11px of its 44px below the fold)",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
     "widths": [
-     390
+     320
     ],
     "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 248,
+   "consistency": 247,
    "layout": 3
   }
  },
@@ -936,7 +937,7 @@
   {
    "check": "off-grid",
    "where": "div.filter-buttons > div.filter-line:nth-of-type(1) > div.filter-options > button:nth-of-type(3) \"T3\"",
-   "msg": "left edge at 242px, 22px off a common edge of its section at 220px (582 elements, like strong); 93 more in this section off the grid too (span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, ...)",
+   "msg": "left edge at 242px, 22px off a common edge of its section at 220px (582 elements, like strong); 94 more in this section off the grid too (span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, span.due-chip.when at 96px, ...)",
    "fix": "move it onto the page margin, or the column edge its section uses",
    "widths": [
     1440
@@ -966,9 +967,43 @@
    ]
   },
   {
+   "check": "text-contrast",
+   "where": "div.wrap > div.summary-tiles > button:nth-of-type(3) > strong \"15\"",
+   "msg": "a caption, label or muted line in #f4b833 on #ffffff reads 1.79:1 (needs 3:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.wrap > div.summary-tiles > button:nth-of-type(3) > strong \"15\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "article#row-S170 > div.row-head > span.due-chip.when \"D-12\"",
+   "msg": "a caption, label or muted line in #eca800 on #ffffff reads 2.07:1 (needs 4.5:1); 7 like it, like \"D-9\", \"D-16\", \"D-17\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "article#row-S170 > div.row-head > span.due-chip.when \"D-12\""
+   ]
+  },
+  {
    "check": "hero-screen",
    "where": "section#calendar \"학회 목록으로 이동 Top-tier CS Conferences · 202\"",
-   "msg": "the hero ends at 1620px on a 900px screen, 720px below the fold: it ends at the fold, 1px either way (SR-1)",
+   "msg": "the hero ends at 1630px on a 900px screen, 730px below the fold: it ends at the fold, 1px either way (SR-1)",
    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
    "widths": [
     1440
@@ -1032,7 +1067,7 @@
   {
    "check": "one-section",
    "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
-   "msg": "the screen at scroll 29700px (stride 33) shows 329px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "msg": "the screen at scroll 29700px (stride 33) shows 319px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -1048,7 +1083,7 @@
   {
    "check": "one-section",
    "where": "section#schedule \"학회별 투고 일정 논문·초록 마감과 개최지를 마감이 가까운 순서로 봅니다\"",
-   "msg": "the screen at scroll 900px (stride 1) shows 112px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "msg": "the screen at scroll 900px (stride 1) shows 102px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -1192,7 +1227,7 @@
   {
    "check": "hero-fold",
    "where": "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\"",
-   "msg": "ends at y 1620, past the fold (900): 1.80 screens tall",
+   "msg": "ends at y 1630, past the fold (900): 1.81 screens tall",
    "fix": "the hero fills the first screen alone, its button inside it",
    "widths": [
     1440,
@@ -1208,24 +1243,6 @@
   }
  ],
  "waived": [
-  {
-   "check": "cta",
-   "where": "section#calendar",
-   "msg": "the hero has no button (the nav's does not count)",
-   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "cta"
-   ],
-   "wheres": [
-    "section#calendar"
-   ],
-   "reason": "사용자가 소개 히어로 대신 네 개의 실제 필터 버튼과 달력·위치 탭을 지정했다. 첫 화면 CTA 검사는 실제 버튼을 히어로 버튼으로 인식하지 않는다."
-  },
   {
    "check": "section-height",
    "where": "section#schedule \"학회별 투고 일정 논문·초록 마감과 개최지를 마감이 가까운 순서로 봅니다\"",
@@ -1249,7 +1266,7 @@
   {
    "check": "section-height",
    "where": "footer#sources \"마감 자료 출처 외부 자료는 매일 한국 시간 0시에 수집을 예약합니다. \"",
-   "msg": "the section starts at 30203px, 397px above the screen grid (34 x 900px): sections start on whole screens (SR-2)",
+   "msg": "the section starts at 30213px, 387px above the screen grid (34 x 900px): sections start on whole screens (SR-2)",
    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
    "widths": [
     1440
@@ -1298,7 +1315,8 @@
    "reason": "사용자가 첫 화면에 요약 타일, 달력·위치 탭을 지정했다. hero-text 요소를 요구하는 판정이며 타일과 탭 본문, 목록의 실제 양끝은 1440px에서 80px와 1360px로 일치한다."
   }
  ],
- "warnCount": 47,
- "at": "2026-12-07T14:25:10.483Z",
- "doneReason": "이 웹사이트의 폰트, 구성, 디자인 등을 모두 참고해서 내 웹사이트 수정해줘"
+ "warnCount": 46,
+ "at": "2026-12-07T14:57:06.366Z",
+ "session": "ebb1f107-91bc-4608-82a6-a16c57ace3a0",
+ "doneReason": "30일 이내 마감은 노란색으로 해줘 / 배치는 지금처럼 하돼 좀 정돈을 해줘"
 }
