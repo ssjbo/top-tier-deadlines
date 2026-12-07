@@ -1,57 +1,37 @@
 {
- "start": "2026-12-07T08:17:04.156Z",
- "round": 5,
+ "start": "2026-12-07T13:46:35.899Z",
+ "round": 2,
  "idle": 0,
  "errors": 0,
- "status": "open",
+ "status": "done",
  "history": [
   {
-   "at": "2026-12-07T08:24:15.429Z",
+   "at": "2026-12-07T13:51:19.306Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 10,
+   "fails": 17,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-07T08:29:41.892Z",
+   "at": "2026-12-07T13:56:17.342Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 162,
+   "fails": 12,
    "round": 2,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-07T08:34:49.486Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 8,
-   "round": 3,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-07T08:39:47.782Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 7,
-   "round": 4,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-07T08:44:30.644Z",
-   "mode": "manual",
-   "status": "open",
-   "fails": 7,
-   "round": 5,
-   "reused": false,
-   "stopHookActive": false
+   "at": "2026-12-07T13:57:03.441Z",
+   "mode": "done",
+   "status": "done",
+   "reason": "배치는 지금처럼 하돼 좀 정돈을 해줘",
+   "round": 2
   }
  ],
- "max": 5,
+ "max": 3,
  "marker": {
   "page": "dist/index.html",
   "url": null,
@@ -59,16 +39,16 @@
   "kind": "software",
   "category": "컴퓨터과학 학회 투고 마감 추적기",
   "primary": "마감 일정 보기",
-  "rounds": 5,
-  "start": "2026-12-07T08:17:04.156Z",
+  "rounds": 3,
+  "start": "2026-12-07T13:46:35.899Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "9d0fd3644858e1b4:48316aae",
+ "roundKey": "9117081b3624f2ae:48316aae",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "9d0fd3644858e1b4",
+ "fp": "9117081b3624f2ae",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -78,7 +58,8 @@
     "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency",
     "ids": [
@@ -106,9 +87,25 @@
     ]
    },
    {
+    "check": "hero-screen",
+    "where": "section#calendar \"학회 목록으로 이동 Top-tier CS Conferences · 202\"",
+    "msg": "the hero ends at 1373px on a 900px screen, 473px below the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "section#calendar \"학회 목록으로 이동 Top-tier CS Conferences · 202\""
+    ]
+   },
+   {
     "check": "section-height",
-    "where": "section#schedule \"학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60\"",
-    "msg": "the section is 31126px tall (34.6 screens), 29326px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "where": "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \"",
+    "msg": "the section is 39405px tall (43.8 screens), 37605px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
     "widths": [
      1440,
@@ -120,14 +117,14 @@
      "screen-height"
     ],
     "wheres": [
-     "section#schedule \"학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60\"",
-     "#schedule section.section \"학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 6\""
+     "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \"",
+     "#schedule section.section \"Schedule · 한국 시간학회별 투고 일정 논문 마감까\""
     ]
    },
    {
     "check": "section-height",
-    "where": "footer#sources \"마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. \"",
-    "msg": "the section starts at 32026px, 374px above the screen grid (36 x 900px): sections start on whole screens (SR-2)",
+    "where": "footer#sources \"마감 자료 출처 외부 자료는 매일 한국 시간 0시에 수집을 예약합니다. \"",
+    "msg": "the section starts at 40779px, 279px below the screen grid (45 x 900px): sections start on whole screens (SR-2)",
     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
     "widths": [
      1440
@@ -137,13 +134,13 @@
      "section-height"
     ],
     "wheres": [
-     "footer#sources \"마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. \""
+     "footer#sources \"마감 자료 출처 외부 자료는 매일 한국 시간 0시에 수집을 예약합니다. \""
     ]
    },
    {
     "check": "one-section",
-    "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
-    "msg": "the screen at scroll 31500px (stride 35) shows 374px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "where": "h2#schedule-title \"학회별 투고 일정\"",
+    "msg": "the screen at scroll 900px (stride 1) shows 427px of section 2 and the heading of section 2 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
     "widths": [
      1440
@@ -153,7 +150,56 @@
      "one-section"
     ],
     "wheres": [
-     "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\""
+     "h2#schedule-title \"학회별 투고 일정\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \"",
+    "msg": "the screen at scroll 40500px (stride 45) shows 279px of section 2 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#calendar-pane > div.month-panel.app-frame \"2026년 12월 마감 33건 한국 시간 ‹표시할 달2021년 1월202\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#calendar-pane > div.month-panel.app-frame \"2026년 12월 마감 33건 한국 시간 ‹표시할 달2021년 1월202\"",
+     "div#calendar-pane > div.month-panel.app-frame > div.month-bar \"2026년 12월 마감 33건 한국 시간 ‹표시할 달2021년 1월202\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#month-days \"1CODASPYT41건2USENIX OSDIT1VLDBT1CCGridT4\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds only text: the section's own ground is the band (and 2 more like it: \"논문 초록 예상 7일 이내 30일 이내 60\", \"학회 검색분야전체 분야AI·기계학습HCI·V\") (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#month-days \"1CODASPYT41건2USENIX OSDIT1VLDBT1CCGridT4\""
     ]
    },
    {
@@ -174,7 +220,7 @@
    },
    {
     "check": "container-edges",
-    "where": "section#calendar > div.wrap \"학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:17:4\"",
+    "where": "section#calendar > div.wrap \"학회 목록으로 이동 Top-tier CS Conferences · 202\"",
     "msg": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
     "widths": [
@@ -185,13 +231,13 @@
      "container-edges"
     ],
     "wheres": [
-     "section#calendar > div.wrap \"학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:17:4\""
+     "section#calendar > div.wrap \"학회 목록으로 이동 Top-tier CS Conferences · 202\""
     ]
    },
    {
     "check": "container-edges",
-    "where": "article#row-S058 > div.row-facts > span.fact-abstract \"초록 마감 예상 2027년 4월 14일 수 20:59\"",
-    "msg": "2 text blocks start on a left line at x 523, 443px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"초록 마감 예상 2027년 5월 2일 일 20:59\") (SR-6)",
+    "where": "article#row-S154 > div.row-facts > span.fact-paper \"논문 마감 예상 2027년 1월 14일 목 20:59\"",
+    "msg": "134 text blocks start on a left line at x 233, 153px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"논문 마감 예상 2027년 1월 10일 일 20:59\", \"논문 마감 예상 2027년 1월 18일 월 20:59\", \"논문 마감 예상 2027년 1월 16일 토 20:59\") (SR-6)",
     "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
      1440
@@ -201,13 +247,13 @@
      "container-edges"
     ],
     "wheres": [
-     "article#row-S058 > div.row-facts > span.fact-abstract \"초록 마감 예상 2027년 4월 14일 수 20:59\""
+     "article#row-S154 > div.row-facts > span.fact-paper \"논문 마감 예상 2027년 1월 14일 목 20:59\""
     ]
    },
    {
     "check": "container-edges",
-    "where": "article#row-S017 > p.full-name \"International Symposium on Computer Arch\"",
-    "msg": "315 text blocks start on a left line at x 101, 21px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"ACM Conference on Data and Appli\", \"ACM International Conference on \", \"USENIX Symposium on Operating Sy\") (SR-6)",
+    "where": "h2#calendar-title \"2026년 12월\"",
+    "msg": "the h2 starts 26px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
     "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
      1440
@@ -217,13 +263,29 @@
      "container-edges"
     ],
     "wheres": [
-     "article#row-S017 > p.full-name \"International Symposium on Computer Arch\""
+     "h2#calendar-title \"2026년 12월\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#filters > label:nth-of-type(1) \"학회 검색\"",
+    "msg": "3 text blocks start on a left line at x 101, 21px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"티어\", \"8\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#filters > label:nth-of-type(1) \"학회 검색\""
     ]
    },
    {
     "check": "row-lines",
-    "where": "article#row-S017 > div.row-facts \"논문 마감 2026년 12월 14일 월 20:59초록 마감 2026년 1\"",
-    "msg": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (SR-7)",
+    "where": "div#filters > div.filter-buttons \"티어 T1T2 T3T4 보기 내 학회AI 45종\"",
+    "msg": "a row of 2 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 632px, the container's right line at 1360px (2px either way) (SR-7)",
     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
     "widths": [
      1440
@@ -233,39 +295,40 @@
      "row-lines"
     ],
     "wheres": [
-     "article#row-S017 > div.row-facts \"논문 마감 2026년 12월 14일 월 20:59초록 마감 2026년 1\""
+     "div#filters > div.filter-buttons \"티어 T1T2 T3T4 보기 내 학회AI 45종\""
     ]
    },
    {
-    "check": "row-lines",
-    "where": "article#row-S145 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\"",
-    "msg": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (SR-7)",
-    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "check": "nav",
+    "where": "(the first screen)",
+    "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
     "widths": [
-     1440
+     390
     ],
     "from": "consistency",
     "ids": [
-     "row-lines"
+     "nav"
     ],
     "wheres": [
-     "article#row-S145 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\""
+     "(the first screen)"
     ]
    },
    {
-    "check": "row-lines",
-    "where": "article#row-S113 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\"",
-    "msg": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (and 100 more like it: \"논문 마감 2026년 12월 9일 수 07:\", \"논문 마감 2026년 12월 9일 수 20:\", \"논문 마감 2026년 12월 11일 금 20\") (SR-7)",
-    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "check": "hero-fold",
+    "where": "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\"",
+    "msg": "ends at y 1373, past the fold (900): 1.53 screens tall",
+    "fix": "the hero fills the first screen alone, its button inside it",
     "widths": [
-     1440
+     1440,
+     390
     ],
-    "from": "consistency",
+    "from": "layout",
     "ids": [
-     "row-lines"
+     "hero-fold"
     ],
     "wheres": [
-     "article#row-S113 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\""
+     "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\""
     ]
    }
   ],
@@ -311,9 +374,20 @@
     "from": "consistency"
    },
    {
+    "check": "text-contrast",
+    "where": "div#month-days > div.date-cell.past-day:nth-of-type(3) > button.date-button > span.day-number \"1\"",
+    "msg": "4 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"1\" in #a3aea6 on #ffffff at 2.29:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "copy-length",
     "where": "section#schedule \"학회별 투고 일정\"",
-    "msg": "1 section over 90 words a screen outside the UI mocks (\"학회별 투고 일정\" 187); 183 words a screen across the page (6511 words in 35.6 screens): a tech page says it in about 80 or fewer",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"학회별 투고 일정\" 148); 144 words a screen across the page (6525 words in 45.3 screens): a tech page says it in about 80 or fewer",
     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
@@ -332,8 +406,8 @@
    },
    {
     "check": "tap-size",
-    "where": "div#next-face > button.face-link \"ISCA\"",
-    "msg": "a 30x28px tap target: under the 44px a phone needs",
+    "where": "div#next-face > button.face-link \"ICS\"",
+    "msg": "a 37x28px tap target: under the 44px a phone needs",
     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
     "widths": [
      390,
@@ -343,19 +417,28 @@
    },
    {
     "check": "tap-size",
-    "where": "input#include-estimates",
-    "msg": "a 71x22px tap target: under the 44px a phone needs",
+    "where": "div.results-head > div.result-actions > div.view-switch > button:nth-of-type(1) \"줄로 보기\"",
+    "msg": "a 77x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
     "widths": [
-     390,
-     320
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "body-size",
+    "where": "article#row-S060 > p.full-name \"Conference of the North American Chapter\"",
+    "msg": "5 of 5 paragraphs of running text are set under 16px (15px)",
+    "fix": "set running text at 16px or more",
+    "widths": [
+     390
     ],
     "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 244,
+   "consistency": 280,
    "layout": 3
   }
  },
@@ -366,7 +449,8 @@
    "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
    "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
    "widths": [
-    1440
+    1440,
+    390
    ],
    "from": "consistency",
    "ids": [
@@ -377,9 +461,25 @@
    ]
   },
   {
+   "check": "hero-screen",
+   "where": "section#calendar \"학회 목록으로 이동 Top-tier CS Conferences · 202\"",
+   "msg": "the hero ends at 1373px on a 900px screen, 473px below the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "section#calendar \"학회 목록으로 이동 Top-tier CS Conferences · 202\""
+   ]
+  },
+  {
    "check": "one-section",
-   "where": "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\"",
-   "msg": "the screen at scroll 31500px (stride 35) shows 374px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "where": "h2#schedule-title \"학회별 투고 일정\"",
+   "msg": "the screen at scroll 900px (stride 1) shows 427px of section 2 and the heading of section 2 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
    "widths": [
     1440
@@ -389,13 +489,62 @@
     "one-section"
    ],
    "wheres": [
-    "div.closing__cta.close--word > div.section-head--split > div > h2 \"마감 자료 출처\""
+    "h2#schedule-title \"학회별 투고 일정\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \"",
+   "msg": "the screen at scroll 40500px (stride 45) shows 279px of section 2 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#calendar-pane > div.month-panel.app-frame \"2026년 12월 마감 33건 한국 시간 ‹표시할 달2021년 1월202\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#calendar-pane > div.month-panel.app-frame \"2026년 12월 마감 33건 한국 시간 ‹표시할 달2021년 1월202\"",
+    "div#calendar-pane > div.month-panel.app-frame > div.month-bar \"2026년 12월 마감 33건 한국 시간 ‹표시할 달2021년 1월202\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#month-days \"1CODASPYT41건2USENIX OSDIT1VLDBT1CCGridT4\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds only text: the section's own ground is the band (and 2 more like it: \"논문 초록 예상 7일 이내 30일 이내 60\", \"학회 검색분야전체 분야AI·기계학습HCI·V\") (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#month-days \"1CODASPYT41건2USENIX OSDIT1VLDBT1CCGridT4\""
    ]
   },
   {
    "check": "container-edges",
-   "where": "article#row-S058 > div.row-facts > span.fact-abstract \"초록 마감 예상 2027년 4월 14일 수 20:59\"",
-   "msg": "2 text blocks start on a left line at x 523, 443px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"초록 마감 예상 2027년 5월 2일 일 20:59\") (SR-6)",
+   "where": "article#row-S154 > div.row-facts > span.fact-paper \"논문 마감 예상 2027년 1월 14일 목 20:59\"",
+   "msg": "134 text blocks start on a left line at x 233, 153px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"논문 마감 예상 2027년 1월 10일 일 20:59\", \"논문 마감 예상 2027년 1월 18일 월 20:59\", \"논문 마감 예상 2027년 1월 16일 토 20:59\") (SR-6)",
    "fix": "start the text on the container's left, or on the one split line every split shares",
    "widths": [
     1440
@@ -405,13 +554,13 @@
     "container-edges"
    ],
    "wheres": [
-    "article#row-S058 > div.row-facts > span.fact-abstract \"초록 마감 예상 2027년 4월 14일 수 20:59\""
+    "article#row-S154 > div.row-facts > span.fact-paper \"논문 마감 예상 2027년 1월 14일 목 20:59\""
    ]
   },
   {
    "check": "container-edges",
-   "where": "article#row-S017 > p.full-name \"International Symposium on Computer Arch\"",
-   "msg": "315 text blocks start on a left line at x 101, 21px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"ACM Conference on Data and Appli\", \"ACM International Conference on \", \"USENIX Symposium on Operating Sy\") (SR-6)",
+   "where": "h2#calendar-title \"2026년 12월\"",
+   "msg": "the h2 starts 26px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
    "fix": "start the text on the container's left, or on the one split line every split shares",
    "widths": [
     1440
@@ -421,13 +570,29 @@
     "container-edges"
    ],
    "wheres": [
-    "article#row-S017 > p.full-name \"International Symposium on Computer Arch\""
+    "h2#calendar-title \"2026년 12월\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#filters > label:nth-of-type(1) \"학회 검색\"",
+   "msg": "3 text blocks start on a left line at x 101, 21px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"티어\", \"8\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#filters > label:nth-of-type(1) \"학회 검색\""
    ]
   },
   {
    "check": "row-lines",
-   "where": "article#row-S017 > div.row-facts \"논문 마감 2026년 12월 14일 월 20:59초록 마감 2026년 1\"",
-   "msg": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (SR-7)",
+   "where": "div#filters > div.filter-buttons \"티어 T1T2 T3T4 보기 내 학회AI 45종\"",
+   "msg": "a row of 2 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 632px, the container's right line at 1360px (2px either way) (SR-7)",
    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
    "widths": [
     1440
@@ -437,39 +602,40 @@
     "row-lines"
    ],
    "wheres": [
-    "article#row-S017 > div.row-facts \"논문 마감 2026년 12월 14일 월 20:59초록 마감 2026년 1\""
+    "div#filters > div.filter-buttons \"티어 T1T2 T3T4 보기 내 학회AI 45종\""
    ]
   },
   {
-   "check": "row-lines",
-   "where": "article#row-S145 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\"",
-   "msg": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (SR-7)",
-   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "check": "nav",
+   "where": "(the first screen)",
+   "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
    "widths": [
-    1440
+    390
    ],
    "from": "consistency",
    "ids": [
-    "row-lines"
+    "nav"
    ],
    "wheres": [
-    "article#row-S145 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\""
+    "(the first screen)"
    ]
   },
   {
-   "check": "row-lines",
-   "where": "article#row-S113 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\"",
-   "msg": "a row of 3 items: its first item starts at 101px, the container's left line at 80px; its last item ends at 1238px, the container's right line at 1360px (2px either way) (and 100 more like it: \"논문 마감 2026년 12월 9일 수 07:\", \"논문 마감 2026년 12월 9일 수 20:\", \"논문 마감 2026년 12월 11일 금 20\") (SR-7)",
-   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "check": "hero-fold",
+   "where": "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\"",
+   "msg": "ends at y 1373, past the fold (900): 1.53 screens tall",
+   "fix": "the hero fills the first screen alone, its button inside it",
    "widths": [
-    1440
+    1440,
+    390
    ],
-   "from": "consistency",
+   "from": "layout",
    "ids": [
-    "row-lines"
+    "hero-fold"
    ],
    "wheres": [
-    "article#row-S113 > div.row-facts \"논문 마감 2026년 12월 8일 화 20:59초록 마감 2026년 12\""
+    "#calendar section.section.calendar-section \"학회 목록으로 이동 Top-tier CS Conferenc\""
    ]
   }
  ],
@@ -494,8 +660,8 @@
   },
   {
    "check": "section-height",
-   "where": "section#schedule \"학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60\"",
-   "msg": "the section is 31126px tall (34.6 screens), 29326px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "where": "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \"",
+   "msg": "the section is 39405px tall (43.8 screens), 37605px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
    "widths": [
     1440,
@@ -507,15 +673,15 @@
     "screen-height"
    ],
    "wheres": [
-    "section#schedule \"학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 60일 이내 60\"",
-    "#schedule section.section \"학회별 투고 일정 논문 마감까지 7일 이내 30일 이내 6\""
+    "section#schedule \"Schedule · 한국 시간학회별 투고 일정 논문 마감까지 7일 이내 \"",
+    "#schedule section.section \"Schedule · 한국 시간학회별 투고 일정 논문 마감까\""
    ],
    "reason": "처음에는 194개 학회의 모든 묶음이 펼쳐지는 목록과 카드 보기다. 사용자가 펼치거나 접는 만큼 빈 공간 없이 문서가 이어진다."
   },
   {
    "check": "section-height",
-   "where": "footer#sources \"마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. \"",
-   "msg": "the section starts at 32026px, 374px above the screen grid (36 x 900px): sections start on whole screens (SR-2)",
+   "where": "footer#sources \"마감 자료 출처 외부 자료는 매일 한국 시간 0시에 수집을 예약합니다. \"",
+   "msg": "the section starts at 40779px, 279px below the screen grid (45 x 900px): sections start on whole screens (SR-2)",
    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
    "widths": [
     1440
@@ -525,7 +691,7 @@
     "section-height"
    ],
    "wheres": [
-    "footer#sources \"마감 자료 출처 외부 자료는 매시 17분과 47분에 수집을 예약합니다. \""
+    "footer#sources \"마감 자료 출처 외부 자료는 매일 한국 시간 0시에 수집을 예약합니다. \""
    ],
    "reason": "출처는 194행 끝에 이어져 표시된다. 필터와 실제 행 높이에 따라 푸터 시작 위치가 달라진다."
   },
@@ -548,7 +714,7 @@
   },
   {
    "check": "container-edges",
-   "where": "section#calendar > div.wrap \"학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:17:4\"",
+   "where": "section#calendar > div.wrap \"학회 목록으로 이동 Top-tier CS Conferences · 202\"",
    "msg": "the hero's .wrap holds 5 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
    "widths": [
@@ -559,12 +725,12 @@
     "container-edges"
    ],
    "wheres": [
-    "section#calendar > div.wrap \"학회 목록으로 이동 탑티어 학회 마감 다음 초록 마감ISCA03:17:4\""
+    "section#calendar > div.wrap \"학회 목록으로 이동 Top-tier CS Conferences · 202\""
    ],
    "reason": "사용자가 첫 화면에 요약 타일, 달력·위치 탭을 지정했다. hero-text 요소를 요구하는 판정이며 타일과 탭 본문, 목록의 실제 양끝은 1440px에서 80px와 1360px로 일치한다."
   }
  ],
- "warnCount": 8,
- "at": "2026-12-07T08:44:30.644Z",
- "openTold": true
+ "warnCount": 10,
+ "at": "2026-12-07T13:57:03.442Z",
+ "doneReason": "배치는 지금처럼 하돼 좀 정돈을 해줘"
 }

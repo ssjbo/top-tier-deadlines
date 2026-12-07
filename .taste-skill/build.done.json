@@ -5,7 +5,7 @@
  "kind": "software",
  "category": "컴퓨터과학 학회 투고 마감 추적기",
  "primary": "마감 일정 보기",
- "rounds": 5,
- "start": "2026-12-07T08:17:04.156Z",
+ "rounds": 3,
+ "start": "2026-12-07T13:46:35.899Z",
  "by": "gate.mjs --start"
 }
