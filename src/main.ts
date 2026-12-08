@@ -16,6 +16,7 @@ import {
 } from "./health";
 import { logPageSize, updateLog, updateLogLines } from "./update-log";
 import { bulletinMarkup, bulletins } from "./bulletin";
+import { aiKey } from "./ai-key";
 import {
   currentZone,
   deadlineDay,
@@ -587,6 +588,9 @@ async function sync() {
           .sort()
           .map((f) => "<option>" + html(f) + "</option>")
           .join("");
+      const key = aiKey(data.conferences);
+      $("ai-key-count").textContent = key.count;
+      $("ai-key-list").innerHTML = key.list;
       refreshSchedule();
       paintBulletin();
       tick();
