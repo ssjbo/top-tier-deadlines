@@ -55,28 +55,36 @@ export function updateCountries(groups: Map<string, HostEdition[]>) {
   const dots: string[] = []
   points.clear()
   for (const [code, rows] of groups) {
-    const seen = new Set<string>(),
-      coords: [number, number][] = []
-    for (const { r } of rows)
+    // One dot per city, carrying the conferences held there for the hover bubble.
+    const spots = new Map<string, { xy: [number, number]; city: string; abbrs: Set<string> }>()
+    for (const { c, r } of rows)
       for (const h of r?.hosts ?? []) {
         if (h.code !== code || h.lon == null || h.lat == null) continue
         const key = h.lon + ',' + h.lat
-        if (seen.has(key)) continue
-        seen.add(key)
-        const xy = projection([h.lon, h.lat])
-        if (!xy) continue
-        coords.push(xy)
-        dots.push(
-          '<g data-code="' +
-            code +
-            '" transform="translate(' +
-            xy.join(' ') +
-            ')"><circle r="7" class="hit-dot"/><circle r="2.9" class="city-dot"/><title>' +
-            html(h.city) +
-            '</title></g>',
-        )
+        let spot = spots.get(key)
+        if (!spot) {
+          const xy = projection([h.lon, h.lat])
+          if (!xy) continue
+          spots.set(key, (spot = { xy, city: h.city ?? '', abbrs: new Set() }))
+        }
+        spot.abbrs.add(c.abbr)
       }
-    points.set(code, coords)
+    for (const { xy, city, abbrs } of spots.values())
+      dots.push(
+        '<g data-code="' +
+          code +
+          '" data-city="' +
+          html(city) +
+          '" data-held="' +
+          html([...abbrs].sort((a, b) => a.localeCompare(b)).join('|')) +
+          '" transform="translate(' +
+          xy.join(' ') +
+          ')"><circle r="7" class="hit-dot"/><circle r="2.9" class="city-dot"/></g>',
+      )
+    points.set(
+      code,
+      [...spots.values()].map((s) => s.xy),
+    )
   }
   $('map-points').innerHTML = dots.join('')
 }

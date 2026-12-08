@@ -1429,6 +1429,49 @@ body {
 #map-section #map-name[hidden] {
   display: none;
 }
+/* Bubble over a city dot: the city and the conferences held there. */
+#point-tip {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  gap: 1px;
+  width: max-content;
+  max-width: min(260px, calc(100% - 16px));
+  padding: 7px 11px 8px;
+  border-radius: 9px;
+  background: #16301f;
+  color: #fff;
+  box-shadow: 0 8px 20px -8px #0e341b80;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#point-tip[hidden] {
+  display: none;
+}
+#point-tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--arrow, 0px));
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #16301f;
+  border-bottom-width: 0;
+}
+#point-tip.below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-top-width: 0;
+  border-bottom: 6px solid #16301f;
+}
+#point-tip span {
+  color: #b9cfc1;
+  font: 550 12px/1.3 var(--font-text);
+}
+#point-tip strong {
+  font: 700 13.5px/1.4 var(--font-text);
+}
 #map-name .hover-head {
   display: flex;
   align-items: center;

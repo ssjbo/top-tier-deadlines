@@ -42,7 +42,8 @@ async function showFlag(img: HTMLImageElement, code: string) {
   }
 }
 const frame = $('map-frame'),
-  label = $('map-name')
+  label = $('map-name'),
+  bubble = $('point-tip')
 function conferencePanelRows(rows: HostEdition[]) {
   const meetings = new Map<string, HostEdition[]>()
   for (const e of rows) {
@@ -163,13 +164,44 @@ $('map-reset').onclick = () => {
 const svg = document.querySelector<SVGSVGElement>('#world-map')!
 const under = (t: EventTarget | null) =>
   (t as Element | null)?.closest<SVGElement>('[data-code]')?.dataset.code ?? ''
+let spot: SVGElement | null = null
+// A small bubble over a city dot names the conferences held in that city.
+function point(dot: SVGElement | null) {
+  if (dot === spot) return
+  spot = dot
+  bubble.hidden = !dot
+  if (!dot) return
+  const held = (dot.dataset.held ?? '').split('|').filter(Boolean),
+    shown = held.slice(0, 8)
+  bubble.innerHTML =
+    (dot.dataset.city ? '<span>' + html(dot.dataset.city) + '</span>' : '') +
+    '<strong>' +
+    shown.map(html).join(' · ') +
+    (held.length > shown.length ? ' 외 ' + (held.length - shown.length) + '개' : '') +
+    '</strong>'
+  const box = frame.getBoundingClientRect(),
+    at = dot.querySelector('.city-dot')!.getBoundingClientRect(),
+    half = bubble.offsetWidth / 2,
+    x = Math.max(half + 8, Math.min(box.width - half - 8, at.left + at.width / 2 - box.left)),
+    above = at.top - box.top - bubble.offsetHeight - 10
+  bubble.classList.toggle('below', above < 6)
+  bubble.style.left = x + 'px'
+  bubble.style.top = (above < 6 ? at.bottom - box.top + 10 : above) + 'px'
+  bubble.style.setProperty('--arrow', at.left + at.width / 2 - box.left - x + 'px')
+}
 svg.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'mouse' && !e.buttons) {
     const code = under(e.target)
     if (code !== active) hover(code)
-  }
+    point((e.target as Element).closest<SVGElement>('[data-held]'))
+  } else point(null)
 })
-svg.addEventListener('pointerleave', () => hover(''))
+svg.addEventListener('pointerleave', () => {
+  hover('')
+  point(null)
+})
+svg.addEventListener('wheel', () => point(null), { passive: true })
+svg.addEventListener('pointerdown', () => point(null))
 svg.addEventListener('click', (e) => {
   if (mapDrawing?.dragged()) return
   const code = under(e.target)
