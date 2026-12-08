@@ -21,7 +21,8 @@ jobs:
         run: |
           set -eu
           expected='164757385+ssjbo@users.noreply.github.com'
-          bad=$(git log --format='%h %ae %ce' | awk -v e="$expected" '$2 != e || $3 != e')
+          # An edit made on github.com is authored by ssjbo and committed by GitHub itself.
+          bad=$(git log --format='%h %ae %ce' | awk -v e="$expected" '$2 != e || ($3 != e && $3 != "noreply@github.com")')
           trailers=$(git log --format='%h%n%b' | grep -iE '^co-authored-by:.*(anthropic\.com|claude|\[bot\])' || true)
           if [ -n "$bad" ] || [ -n "$trailers" ]; then
             echo "Commits not authored by ssjbo:"; echo "$bad"
