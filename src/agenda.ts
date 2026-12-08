@@ -2,7 +2,7 @@ import { fieldTag } from './fields'
 import { updateWorld } from './world'
 import type { Entry } from './model'
 import { $, html, tier } from './helpers'
-import { type Occurrence, currentZone, deadlineDay, kindName, zoneDate, zoned, DAY } from './time'
+import { type Occurrence, currentZone, deadlineDay, kindName, zoneDate, zoneLabel, zoned, DAY } from './time'
 import { addMonths, dayName, daysInMonth, monthName, monthRange } from './month'
 import { homeLink, openAttrs } from './conference-row'
 import { dueChip } from './paper-deadline'
@@ -19,6 +19,7 @@ let available: string[] = [],
 const picker = $<HTMLSelectElement>('month-picker'),
   estimated = $<HTMLInputElement>('include-estimates'),
   dayPanel = $('day-panel')
+const chipTime: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }
 const label = (o: Occurrence) => kindName(o.kind) + ' ' + (o.estimated ? '예상' : '확정')
 const byTime = (a: Occurrence, b: Occurrence) =>
   a.t - b.t || a.c.abbr.localeCompare(b.c.abbr) || a.kind.localeCompare(b.kind)
@@ -120,7 +121,8 @@ function paint() {
           .slice(0, chipLimit)
           .map((o) => {
             const d = deadlineDay(o.stamp, now),
-              name = o.c.abbr + ' T' + o.c.tier
+              name = o.c.abbr + ' T' + o.c.tier,
+              hour = zoned(o.stamp, chipTime, false)
             return (
               '<span class="day-chip ' +
               o.kind +
@@ -128,10 +130,12 @@ function paint() {
               '" data-band="' +
               d.band +
               '" title="' +
-              html(name + ' ' + label(o) + ' / ' + d.text) +
+              html(name + ' ' + label(o) + ' / ' + hour + ' ' + zoneLabel(o.stamp) + ' / ' + d.text) +
               '"><b>' +
               html(o.c.abbr) +
-              '</b><span>T' +
+              '</b><i class="chip-time">' +
+              hour +
+              '</i><span>T' +
               o.c.tier +
               '</span></span>'
             )

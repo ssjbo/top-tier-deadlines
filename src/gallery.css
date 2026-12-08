@@ -1225,3 +1225,39 @@ footer.closing .update-log a.log-run {
     display: none;
   }
 }
+
+/* ---------- Calendar chip: the closing time sits beside the name; the tier keeps the right edge ---------- */
+/* The chip is one line tall and wraps: a time that does not fit beside its name drops to a hidden second line,
+   so a long name is never cut short for it. */
+#calendar #calendar-pane #month-days .day-chip {
+  position: relative;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  height: 23px;
+  padding-right: 28px;
+}
+#calendar #calendar-pane #month-days .day-chip b {
+  max-width: 100%;
+}
+#calendar #calendar-pane #month-days .day-chip .chip-time {
+  flex: none;
+  color: inherit;
+  opacity: 0.78;
+  font: 500 11px/15px var(--t-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+#calendar #calendar-pane #month-days .day-chip span {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+}
+@media (max-width: 1099px) {
+  #calendar #calendar-pane #month-days .day-chip {
+    padding-right: 7px;
+  }
+}
