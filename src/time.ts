@@ -105,17 +105,12 @@ export function displayedOccurrence(items: Occurrence[], now: number, announced 
     (announced ? undefined : items.findLast((o) => !o.estimated))
   )
 }
-export function twoMonthsFrom(now: number, offset = zoneOffset()) {
-  const d = new Date(now + offset),
-    y = d.getUTCFullYear(),
-    m = d.getUTCMonth() + 2
-  return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) - offset
-}
+// The list is grouped by the same day bands as the D-day chips, so a heading and the chips under it agree.
 export const groupNames = [
-  '이번 주',
-  '이번 달',
-  '두 달 안',
-  '두 달 이후',
+  '7일 이내',
+  '30일 이내',
+  '60일 이내',
+  '60일 초과',
   '작년 기준 예상',
   '마감 지남',
   '일정 미정',
@@ -125,10 +120,7 @@ export function group(o: Occurrence | undefined, now: number) {
   if (o.t < now) return 5
   if (o.estimated) return 4
   const { band } = deadlineDay(o.stamp, now)
-  if (band === 'week') return 0
-  if (band === 'month') return 1
-  if (o.t < twoMonthsFrom(now, zoneOffset(o.stamp))) return 2
-  return 3
+  return band === 'week' ? 0 : band === 'month' ? 1 : band === 'two-months' ? 2 : 3
 }
 export function calendar(c: Entry, items: Occurrence[], now = new Date()) {
   const esc = (x: string) =>

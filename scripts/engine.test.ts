@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { classify, detect, mergeRounds, nextYear, timestamp } from './engine'
 import { chesSchedule, chesSource } from './ches'
 import { netsoftSchedule } from './netsoft'
-import { twoMonthsFrom, calendar, DAY, events, remaining } from '../src/time'
+import { group, groupNames, calendar, DAY, events, remaining } from '../src/time'
 import type { Conference, Round } from '../src/model'
 const c: Conference = {
   id: 'S001',
@@ -143,10 +143,18 @@ describe('화면 표기', () => {
     [0, '마감 지남'],
   ])('경계값 %s', (d, s) => expect(remaining(Number(d))).toBe(s))
   it('초 단위 시계', () => expect(remaining(61000, true)).toBe('00:01:01'))
-  it('두 달 안 목록의 한국 날짜 경계를 계산한다', () =>
-    expect(new Date(twoMonthsFrom(Date.parse('2026-12-31T12:00:00Z'))).toISOString()).toBe(
-      '2027-02-27T15:00:00.000Z',
-    ))
+  it('목록 묶음이 D-day 구간과 같은 경계를 쓴다', () => {
+    const o = events(classify(c, [round('2026-12-01')], '2026-01-01'))[0]
+    const name = (days: number) => groupNames[group(o, o.t - days * DAY)]
+    expect([7, 8, 30, 31, 60, 61].map(name)).toEqual([
+      '7일 이내',
+      '30일 이내',
+      '30일 이내',
+      '60일 이내',
+      '60일 이내',
+      '60일 초과',
+    ])
+  })
   it('캘린더의 UTC와 라운드 식별자', () => {
     const e = classify(c, [round('2026-12-01')], '2026-01-01')
     expect(calendar(e, events(e))).toContain('DTSTART:20261202T115900Z\r\n')

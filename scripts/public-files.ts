@@ -27,6 +27,7 @@ export function copyPublic() {
     'theme.css',
     'mark.svg',
     'lamda.png',
+    'skku.svg',
     'fonts',
     'geography',
     'licenses',

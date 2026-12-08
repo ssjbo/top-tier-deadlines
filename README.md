@@ -184,6 +184,7 @@ npm run preview      # 👀 빌드 결과 미리 보기
 - 📚 **일정 자료**: 위 표의 각 저장소 라이선스를 따른다. 사용한 자료의 라이선스 사본은 `public/licenses`에 있다.
 - 🔤 **글꼴**: 한글은 Pretendard Variable을 사용하는 글리프만 남겨 자체 호스팅한다. Pretendard의 예약 이름을 존중해 수정본의 내부 패밀리명은 Deadline Sans로 등록했다. JetBrains Mono도 같은 방식으로 포함한다. 두 글꼴의 OFL 사본은 `public/licenses`에 있다.
 - 🗺️ **지도**: 메르카토르 투영을 쓰고 국경과 도시 좌표를 자체 호스팅한다. 국경은 [world-atlas](https://github.com/topojson/world-atlas)의 1:50m 자료(싱가포르·홍콩·마카오 포함), 도시 좌표는 [GeoNames](https://www.geonames.org/export/), 국기는 [flag-icons](https://github.com/lipis/flag-icons)(MIT)를 쓴다.
+- 🏫 **학교 엠블럼**: 맨 위의 성균관대학교 엠블럼은 학교가 UI 안내 페이지에서 배포하는 공식 원본을 그대로 쓴 것이다. 엠블럼의 권리는 성균관대학교에 있으며 이 저장소의 라이선스가 적용되지 않는다.
 - 🎨 **화면 런타임**: `public/assets`의 tasteskill 런타임 파일은 원본 그대로 제공하고, Vite 빌드는 실제 사용하는 파일만 복사한다.
 
 <div align="center">
