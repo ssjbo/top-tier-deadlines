@@ -338,9 +338,11 @@ function refreshSchedule() {
 function paintLog() {
   const pages = Math.max(1, Math.ceil(logLines.length / logPageSize));
   logPage = Math.min(Math.max(logPage, 0), pages - 1);
-  const log = logLines
-    .slice(logPage * logPageSize, (logPage + 1) * logPageSize)
-    .join("");
+  const log =
+    logLines
+      .slice(logPage * logPageSize, (logPage + 1) * logPageSize)
+      .join("") ||
+    '<tr><td colspan="4" class="log-none">기록된 마감 변경이 없습니다.</td></tr>';
   if (log !== previousLog) {
     $("update-log").innerHTML = log;
     previousLog = log;
@@ -405,7 +407,7 @@ function paintHealth() {
     "</time>";
   $("browser-checked").textContent = "브라우저 확인　" + zoned(lastSync);
   logLines = updateLogLines(
-    updateLog(collectionRuns(), changes, snapshot.collectedAt),
+    updateLog(collectionRuns(), changes),
     snapshot.conferences,
   );
   paintLog();

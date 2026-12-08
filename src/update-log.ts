@@ -16,8 +16,9 @@ export interface LogRow {
 const MINUTE = 60000
 // How many table lines one page of the log holds.
 export const logPageSize = 5
-// Lines up collection runs with the deadline changes they recorded, newest first; the table pages through them.
-export function updateLog(runs: Run[], changes: Change[], snapshotAt: string): LogRow[] {
+// The deadline changes, newest first, each group under the collection run that recorded it.
+// Runs that changed nothing are left out; the table pages through the rest.
+export function updateLog(runs: Run[], changes: Change[]): LogRow[] {
   const groups = new Map<string, Change[]>()
   for (const ch of changes) groups.set(ch.at, [...(groups.get(ch.at) ?? []), ch])
   const rows: LogRow[] = []
@@ -30,12 +31,10 @@ export function updateLog(runs: Run[], changes: Change[], snapshotAt: string): L
         groups.delete(at)
       }
     }
-    rows.push({ time: run.end, changes: found, url: run.url })
+    if (found.length) rows.push({ time: run.end, changes: found, url: run.url })
   }
   // A change recorded outside any listed run, such as one collected before the run list begins.
   for (const [at, list] of groups) rows.push({ time: at, changes: list })
-  if (rows.every((r) => Date.parse(r.time) < Date.parse(snapshotAt) - MINUTE))
-    rows.push({ time: snapshotAt, changes: [] })
   return rows.sort((a, b) => Date.parse(b.time) - Date.parse(a.time))
 }
 export function changeKind(ch: Change) {
@@ -52,7 +51,7 @@ const short: Intl.DateTimeFormatOptions = {
   minute: '2-digit',
   hourCycle: 'h23',
 }
-// One table line per change, or one for a run that changed nothing.
+// One table line per change.
 export function updateLogLines(rows: LogRow[], conferences: Entry[]) {
   const cell = (label: string, body: string, extra = '') =>
     '<td data-label="' + label + '"' + extra + '><span class="log-cell">' + body + '</span></td>'
@@ -62,17 +61,8 @@ export function updateLogLines(rows: LogRow[], conferences: Entry[]) {
       ? '<a class="log-run" title="GitHub 실행 기록 (새 탭)" target="_blank" rel="noopener noreferrer" href="' + html(row.url) + '">' + time + '</a>'
       : time
   }
-  return rows.flatMap((row) => {
-      if (!row.changes.length)
-        return [
-          '<tr>' +
-            cell('수집 시각', when(row)) +
-            cell('변경', '<span class="log-kind" data-kind="none">변경 없음</span>') +
-            cell('학회', '—', ' class="log-empty"') +
-            cell('마감 시각', '—', ' class="log-empty"') +
-            '</tr>',
-        ]
-      return row.changes.map((ch) => {
+  return rows.flatMap((row) =>
+      row.changes.map((ch) => {
         const c = conferences.find((x) => x.id === ch.id)
         const kind = changeKind(ch)
         const stamp = (s: Change['after']) => (s ? zoned(s, short) : '')
@@ -100,6 +90,6 @@ export function updateLogLines(rows: LogRow[], conferences: Entry[]) {
           ) +
           '</tr>'
         )
-      })
-    })
+      }),
+  )
 }

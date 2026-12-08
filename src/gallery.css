@@ -1331,7 +1331,7 @@ footer.closing .update-log small {
   font-size: 13px;
   color: var(--g-muted);
 }
-footer.closing .update-log .log-empty,
+footer.closing .update-log .log-none,
 footer.closing .update-log s {
   color: var(--g-muted);
 }
@@ -1347,9 +1347,6 @@ footer.closing .update-log .log-kind::before {
   height: 8px;
   border-radius: 50%;
   background: var(--g-line-strong);
-}
-footer.closing .update-log .log-kind[data-kind="none"] {
-  color: var(--g-muted);
 }
 footer.closing .update-log .log-kind[data-kind="added"]::before {
   background: #1d6a3a;
@@ -1415,9 +1412,11 @@ footer.closing .update-log a.log-run {
     line-height: 1.7;
     color: var(--g-muted);
   }
-  footer.closing .update-log td.log-empty,
-  footer.closing .update-log td.log-empty::before {
-    display: none;
+  footer.closing .update-log td.log-none {
+    display: block;
+  }
+  footer.closing .update-log td.log-none::before {
+    content: none;
   }
 }
 

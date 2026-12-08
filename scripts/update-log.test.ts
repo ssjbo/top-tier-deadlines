@@ -32,25 +32,24 @@ describe('수집 기록', () => {
     run('2026-12-07T09:00:20Z'),
   ]
   it('수집 실행에 그때 기록된 변경을 붙이고 최신순으로 늘어놓는다', () => {
-    const rows = updateLog(runs, changes, '2026-12-07T09:02:00Z')
+    const rows = updateLog(runs, changes)
     expect(rows.map((r) => [r.time.slice(0, 16), r.changes.map((c) => c.id)])).toEqual([
-      ['2026-12-08T03:02', []],
-      ['2026-12-07T21:02', []],
-      ['2026-12-07T15:02', []],
       ['2026-12-07T09:02', ['S002', 'S003']],
       ['2026-12-07T03:50', ['S001']],
     ])
-    expect(rows[3].url).toBe('https://example.org/run')
-    expect(rows[4].url).toBeUndefined()
+    expect(rows[0].url).toBe('https://example.org/run')
+    expect(rows[1].url).toBeUndefined()
   })
-  it('실행 기록을 못 받으면 변경 이력과 마지막 저장 시각만으로 만든다', () => {
-    const rows = updateLog([], changes, '2026-12-08T05:19:00Z')
+  it('변경 없이 끝난 수집은 싣지 않는다', () => {
+    expect(updateLog(runs, [])).toEqual([])
+    expect(updateLog(runs, changes).every((r) => r.changes.length)).toBe(true)
+  })
+  it('실행 기록을 못 받으면 변경 이력만으로 만든다', () => {
+    const rows = updateLog([], changes)
     expect(rows.map((r) => [r.time.slice(0, 16), r.changes.length])).toEqual([
-      ['2026-12-08T05:19', 0],
       ['2026-12-07T09:01', 2],
       ['2026-12-07T03:50', 1],
     ])
-    expect(updateLog([], changes, '2026-12-07T09:01:30Z')).toHaveLength(2)
   })
   it('공지는 최신순이고, 같은 때 기록된 것은 철회를 뒤에 둔다', () => {
     const withdrawnFirst = [changes[2], changes[1], changes[0]]
