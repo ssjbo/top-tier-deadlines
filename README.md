@@ -5,7 +5,7 @@
   <img src="docs/readme/lamda.png" width="320" alt="LAMDA Lab" />
 </picture>
 
-# Top-Tier 학회 일정
+# LAMDA LaB을 위한 Top-Tier 학회 일정
 
 **컴퓨터과학 탑티어 학회 194곳의 투고 마감 · D-day · 개최지를 한국 시간으로**
 
