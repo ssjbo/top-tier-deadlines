@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-08T05:19:20.911Z",
+  "collectedAt": "2026-12-08T15:00:19.601Z",
   "conferences": [
     {
       "id": "S001",
@@ -14353,8 +14353,55 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "",
+          "paper": {
+            "utc": "2027-12-08T11:59:59.000Z",
+            "local": "2027-12-07 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-12-02T11:59:59.000Z",
+            "local": "2027-12-01 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/ics.yml",
+          "url": "https://klab-ai3.github.io/ics2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        },
+        {
+          "year": 2027,
+          "slot": 2,
+          "label": "Cycle 2",
+          "paper": {
+            "utc": "2027-02-10T11:59:59.000Z",
+            "local": "2027-02-09 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-02-03T11:59:59.000Z",
+            "local": "2027-02-02 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/ics.yml",
+          "url": "https://klab-ai3.github.io/ics2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S114",
@@ -17720,8 +17767,32 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "",
+          "paper": {
+            "utc": "2027-12-08T11:59:59.000Z",
+            "local": "2027-12-07 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-12-01T11:59:59.000Z",
+            "local": "2027-11-30 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/codaspy.yml",
+          "url": "https://www.codaspy.org/2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S146",
