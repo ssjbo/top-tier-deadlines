@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Change } from '../src/model'
+import { bulletins } from '../src/bulletin'
 import { changeKind, updateLog } from '../src/update-log'
 
 const stamp = (utc: string) => ({ utc, local: utc.slice(0, 19).replace('T', ' '), zone: 'UTC' })
@@ -32,13 +33,15 @@ describe('수집 기록', () => {
   ]
   it('수집 실행에 그때 기록된 변경을 붙이고 최신순으로 늘어놓는다', () => {
     const rows = updateLog(runs, changes, '2026-12-07T09:02:00Z')
-    expect(rows.map((r) => [r.time.slice(0, 16), r.runs, r.changes.map((c) => c.id)])).toEqual([
-      ['2026-12-08T03:02', 3, []],
-      ['2026-12-07T09:02', 1, ['S002', 'S003']],
-      ['2026-12-07T03:50', 1, ['S001']],
+    expect(rows.map((r) => [r.time.slice(0, 16), r.changes.map((c) => c.id)])).toEqual([
+      ['2026-12-08T03:02', []],
+      ['2026-12-07T21:02', []],
+      ['2026-12-07T15:02', []],
+      ['2026-12-07T09:02', ['S002', 'S003']],
+      ['2026-12-07T03:50', ['S001']],
     ])
-    expect(rows[1].url).toBe('https://example.org/run')
-    expect(rows[2].url).toBeUndefined()
+    expect(rows[3].url).toBe('https://example.org/run')
+    expect(rows[4].url).toBeUndefined()
   })
   it('실행 기록을 못 받으면 변경 이력과 마지막 저장 시각만으로 만든다', () => {
     const rows = updateLog([], changes, '2026-12-08T05:19:00Z')
@@ -49,8 +52,9 @@ describe('수집 기록', () => {
     ])
     expect(updateLog([], changes, '2026-12-07T09:01:30Z')).toHaveLength(2)
   })
-  it('줄 수를 넘으면 오래된 기록부터 뺀다', () => {
-    expect(updateLog(runs, changes, '2026-12-07T09:02:00Z', 2).map((r) => r.changes.length)).toEqual([0, 2])
+  it('공지는 최신순이고, 같은 때 기록된 것은 철회를 뒤에 둔다', () => {
+    const withdrawnFirst = [changes[2], changes[1], changes[0]]
+    expect(bulletins(withdrawnFirst).map((c) => c.id)).toEqual(['S002', 'S003', 'S001'])
   })
   it('추가, 연장, 조정, 철회를 구분한다', () => {
     expect(changeKind(changes[1]).text).toBe('추가')

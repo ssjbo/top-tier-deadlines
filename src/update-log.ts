@@ -10,15 +10,14 @@ export interface Run {
 }
 export interface LogRow {
   time: string
-  // How many collections in a row this line stands for; more than one only when none of them changed a deadline.
-  runs: number
   changes: Change[]
   url?: string
 }
 const MINUTE = 60000
-// Lines up collection runs with the deadline changes they recorded, newest first.
-// Runs that changed nothing fold into one line, so a quiet week does not push the changes off the table.
-export function updateLog(runs: Run[], changes: Change[], snapshotAt: string, limit = 8): LogRow[] {
+// How many table lines one page of the log holds.
+export const logPageSize = 5
+// Lines up collection runs with the deadline changes they recorded, newest first; the table pages through them.
+export function updateLog(runs: Run[], changes: Change[], snapshotAt: string): LogRow[] {
   const groups = new Map<string, Change[]>()
   for (const ch of changes) groups.set(ch.at, [...(groups.get(ch.at) ?? []), ch])
   const rows: LogRow[] = []
@@ -31,20 +30,13 @@ export function updateLog(runs: Run[], changes: Change[], snapshotAt: string, li
         groups.delete(at)
       }
     }
-    rows.push({ time: run.end, runs: 1, changes: found, url: run.url })
+    rows.push({ time: run.end, changes: found, url: run.url })
   }
   // A change recorded outside any listed run, such as one collected before the run list begins.
-  for (const [at, list] of groups) rows.push({ time: at, runs: 1, changes: list })
+  for (const [at, list] of groups) rows.push({ time: at, changes: list })
   if (rows.every((r) => Date.parse(r.time) < Date.parse(snapshotAt) - MINUTE))
-    rows.push({ time: snapshotAt, runs: 1, changes: [] })
-  rows.sort((a, b) => Date.parse(b.time) - Date.parse(a.time))
-  const folded: LogRow[] = []
-  for (const row of rows) {
-    const last = folded.at(-1)
-    if (last && !last.changes.length && !row.changes.length) last.runs++
-    else folded.push({ ...row })
-  }
-  return folded.slice(0, limit)
+    rows.push({ time: snapshotAt, changes: [] })
+  return rows.sort((a, b) => Date.parse(b.time) - Date.parse(a.time))
 }
 export function changeKind(ch: Change) {
   if (!ch.before) return { key: 'added', text: '추가' } as const
@@ -60,19 +52,17 @@ const short: Intl.DateTimeFormatOptions = {
   minute: '2-digit',
   hourCycle: 'h23',
 }
-export function updateLogMarkup(rows: LogRow[], conferences: Entry[]) {
+// One table line per change, or one for a run that changed nothing.
+export function updateLogLines(rows: LogRow[], conferences: Entry[]) {
   const cell = (label: string, body: string, extra = '') =>
     '<td data-label="' + label + '"' + extra + '><span class="log-cell">' + body + '</span></td>'
   const when = (row: LogRow) => {
     const time = '<time datetime="' + html(row.time) + '">' + zoned(row.time) + '</time>'
-    return (
-      (row.url
-        ? '<a class="log-run" title="GitHub 실행 기록 (새 탭)" target="_blank" rel="noopener noreferrer" href="' + html(row.url) + '">' + time + '</a>'
-        : time) + (row.runs > 1 ? '<small>외 ' + (row.runs - 1) + '회</small>' : '')
-    )
+    return row.url
+      ? '<a class="log-run" title="GitHub 실행 기록 (새 탭)" target="_blank" rel="noopener noreferrer" href="' + html(row.url) + '">' + time + '</a>'
+      : time
   }
-  return rows
-    .flatMap((row) => {
+  return rows.flatMap((row) => {
       if (!row.changes.length)
         return [
           '<tr>' +
@@ -112,5 +102,4 @@ export function updateLogMarkup(rows: LogRow[], conferences: Entry[]) {
         )
       })
     })
-    .join('')
 }

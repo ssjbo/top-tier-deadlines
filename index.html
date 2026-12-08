@@ -58,6 +58,7 @@
               </select>
               <span class="zone-now">현재 <time id="zone-now"></time></span>
             </div>
+            <div class="bulletin" id="bulletin" role="region" aria-label="마감 변경 공지" hidden></div>
           </header>
           <div class="summary-tiles" role="group" aria-label="학회 집계로 필터">
             <button type="button" data-scope="all" aria-pressed="false">
@@ -346,10 +347,15 @@
             <a class="btn btn--primary" href="#schedule">마감 일정 보기</a>
           </div>
           <div class="update-log">
-            <table>
-              <caption>
-                최근 수집 기록
-              </caption>
+            <div class="log-head">
+              <h3 id="log-title">최근 수집 기록</h3>
+              <div class="log-pager" id="log-pager" role="group" aria-label="수집 기록 페이지" hidden>
+                <button type="button" data-log-page="-1" aria-label="더 최근 기록">‹</button>
+                <span id="log-page" aria-live="polite">1 / 1</span>
+                <button type="button" data-log-page="1" aria-label="더 오래된 기록">›</button>
+              </div>
+            </div>
+            <table aria-labelledby="log-title">
               <thead>
                 <tr>
                   <th scope="col">수집 시각</th>

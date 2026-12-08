@@ -14,7 +14,8 @@ import {
   collectionRuns,
   type Collection,
 } from "./health";
-import { updateLog, updateLogMarkup } from "./update-log";
+import { logPageSize, updateLog, updateLogLines } from "./update-log";
+import { bulletinMarkup, bulletins } from "./bulletin";
 import {
   currentZone,
   deadlineDay,
@@ -58,7 +59,14 @@ try {
 } catch {}
 const rowsContainer = $("rows");
 let previousList = "",
-  previousLog = "";
+  previousLog = "",
+  previousBulletin = "";
+// The collection log shows one page of lines at a time; the masthead bulletin one recent change at a time.
+let logLines: string[] = [],
+  logPage = 0,
+  logHeight = 0,
+  bulletinAt = 0,
+  bulletinCount = 0;
 const stamps = new Map<string, Occurrence[]>();
 let months: string[] = [],
   lastSync = 0,
@@ -327,6 +335,63 @@ function refreshSchedule() {
     restore = document.querySelector("#next-face .face-link");
   restore?.focus({ preventScroll: true });
 }
+function paintLog() {
+  const pages = Math.max(1, Math.ceil(logLines.length / logPageSize));
+  logPage = Math.min(Math.max(logPage, 0), pages - 1);
+  const log = logLines
+    .slice(logPage * logPageSize, (logPage + 1) * logPageSize)
+    .join("");
+  if (log !== previousLog) {
+    $("update-log").innerHTML = log;
+    previousLog = log;
+  }
+  // A short last page keeps the height of a full one, so the footer under the table stays put while paging.
+  const box = $("update-log").closest<HTMLElement>(".update-log")!;
+  const full = logLines.length - logPage * logPageSize >= logPageSize;
+  box.style.minHeight = "";
+  if (full) logHeight = box.offsetHeight;
+  else if (pages > 1 && logHeight) box.style.minHeight = logHeight + "px";
+  $("log-pager").hidden = pages < 2;
+  $("log-page").textContent = logPage + 1 + " / " + pages;
+  for (const btn of document.querySelectorAll<HTMLButtonElement>(
+    "[data-log-page]",
+  ))
+    btn.disabled =
+      btn.dataset.logPage === "-1" ? logPage === 0 : logPage === pages - 1;
+}
+addEventListener("resize", () => {
+  logHeight = 0;
+  paintLog();
+});
+function stepLog(by: number) {
+  logPage += by;
+  paintLog();
+  // A button that just reached its end is disabled and drops the focus, so the other arrow takes it.
+  if (document.activeElement === document.body)
+    document
+      .querySelector<HTMLElement>("[data-log-page]:not(:disabled)")
+      ?.focus({ preventScroll: true });
+}
+function paintBulletin() {
+  if (!snapshot) return;
+  const list = bulletins(changes.filter((ch) => recent(ch, Date.now())));
+  bulletinCount = list.length;
+  bulletinAt = Math.min(bulletinAt, Math.max(0, list.length - 1));
+  const markup = bulletinMarkup(list, bulletinAt, snapshot.conferences);
+  if (markup !== previousBulletin) {
+    $("bulletin").innerHTML = markup;
+    $("bulletin").hidden = false;
+    previousBulletin = markup;
+  }
+}
+function stepBulletin(by: number) {
+  if (bulletinCount < 2) return;
+  bulletinAt = (bulletinAt + by + bulletinCount) % bulletinCount;
+  paintBulletin();
+  document
+    .querySelector<HTMLElement>('#bulletin [data-bulletin="' + by + '"]')
+    ?.focus({ preventScroll: true });
+}
 function paintHealth() {
   if (!snapshot || !lastSync) return;
   const checkedAt = lastRun?.time ?? snapshot.collectedAt;
@@ -339,14 +404,12 @@ function paintHealth() {
     zoned(checkedAt) +
     "</time>";
   $("browser-checked").textContent = "브라우저 확인　" + zoned(lastSync);
-  const log = updateLogMarkup(
+  logLines = updateLogLines(
     updateLog(collectionRuns(), changes, snapshot.collectedAt),
     snapshot.conferences,
   );
-  if (log !== previousLog) {
-    $("update-log").innerHTML = log;
-    previousLog = log;
-  }
+  paintLog();
+  paintBulletin();
   const hours = collectionDelay(lastRun?.time ?? snapshot.collectedAt);
   const delay = $("collection-delay");
   const status =
@@ -406,6 +469,8 @@ document.addEventListener("click", (e) => {
   }
   const { star, open, tier: n } = btn.dataset;
   if (btn.dataset.step) return stepNext(Number(btn.dataset.step));
+  if (btn.dataset.logPage) return stepLog(Number(btn.dataset.logPage));
+  if (btn.dataset.bulletin) return stepBulletin(Number(btn.dataset.bulletin));
   if (btn.dataset.ics && snapshot) {
     const head = btn
       .closest("article")
@@ -508,6 +573,7 @@ async function sync() {
           .map((f) => "<option>" + html(f) + "</option>")
           .join("");
       refreshSchedule();
+      paintBulletin();
       tick();
       if (old && fresh.length) {
         const ch = fresh.at(-1)!,

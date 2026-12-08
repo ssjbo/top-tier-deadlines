@@ -1093,23 +1093,214 @@ html {
   }
 }
 
+/* ---------- Bulletin: the deadlines that appeared or moved in the last two weeks, one at a time ---------- */
+#calendar .mast .bulletin {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  max-width: 100%;
+  margin-top: -12px;
+  padding: 6px 8px 6px 18px;
+  background: var(--g-soft);
+  border-radius: 28px;
+  color: var(--g-ink);
+  font: 400 14px/1.45 var(--t-sans);
+  text-align: left;
+}
+#calendar .mast .bulletin:not(:has(.bulletin-steps)) {
+  padding-right: 20px;
+}
+#calendar .mast .bulletin .bulletin-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#calendar .mast .bulletin .bulletin-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+  min-height: 32px;
+  margin: 0;
+  align-content: center;
+}
+#calendar .mast .bulletin .bulletin-quiet {
+  color: var(--g-muted);
+}
+#calendar .mast .bulletin .bulletin-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#calendar .mast .bulletin .bulletin-kind::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f4b833;
+}
+#calendar .mast .bulletin .bulletin-kind[data-kind="added"]::before {
+  background: #1d6a3a;
+}
+#calendar .mast .bulletin .bulletin-kind[data-kind="withdrawn"]::before {
+  background: #b8372b;
+}
+#calendar .mast .bulletin .bulletin-open {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--g-ink);
+  font: 600 14px/1.45 var(--t-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--g-line-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-color 0.2s;
+}
+#calendar .mast .bulletin .bulletin-open:hover {
+  text-decoration-color: currentColor;
+}
+#calendar .mast .bulletin .bulletin-date {
+  font-variant-numeric: tabular-nums;
+}
+#calendar .mast .bulletin .bulletin-date > *,
+#calendar .mast .bulletin .bulletin-at {
+  white-space: nowrap;
+}
+#calendar .mast .bulletin s,
+#calendar .mast .bulletin .bulletin-at,
+#calendar .mast .bulletin .bulletin-steps small {
+  color: var(--g-muted);
+}
+#calendar .mast .bulletin .bulletin-at,
+#calendar .mast .bulletin .bulletin-steps small {
+  font-size: 13px;
+}
+#calendar .mast .bulletin .bulletin-steps {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#calendar .mast .bulletin .bulletin-step,
+footer.closing .log-pager button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 3px;
+  background: #fff;
+  border: 1px solid var(--g-line-strong);
+  border-radius: 50%;
+  color: var(--g-ink);
+  font: 400 19px/1 var(--t-sans);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+#calendar .mast .bulletin .bulletin-step:hover,
+footer.closing .log-pager button:hover:not(:disabled) {
+  background: var(--g-ink);
+  border-color: var(--g-ink);
+  color: #fff;
+}
+#calendar .mast .bulletin .bulletin-step:active,
+footer.closing .log-pager button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+@media (max-width: 639px) {
+  #calendar .mast .bulletin {
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: -8px;
+    padding: 12px 12px 12px 16px;
+    border-radius: 20px;
+  }
+  #calendar .mast .bulletin .bulletin-text {
+    flex: 1 1 0;
+  }
+  #calendar .mast .bulletin .bulletin-steps {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+  #calendar .mast .bulletin .bulletin-icon {
+    align-self: flex-start;
+    margin-top: 5px;
+  }
+  #calendar .mast .bulletin .bulletin-step,
+  footer.closing .log-pager button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ---------- Footer height: it grows with the collection log, so the closing word never lands on the facts under it ---------- */
+footer.closing {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100svh;
+}
+footer.closing > .wrap {
+  flex: 1 0 auto;
+  height: auto;
+  grid-template-rows: minmax(max-content, 1fr) auto;
+}
+
 /* ---------- Collection log: when the data was last read and which deadlines moved ---------- */
 footer.closing .update-log {
   margin: clamp(32px, 4vw, 56px) 0 0;
   text-align: left;
 }
+footer.closing .log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+footer.closing .log-head h3 {
+  margin: 0;
+  font: 600 17px/1.3 var(--t-sans);
+  letter-spacing: -0.02em;
+  color: var(--g-ink);
+}
+footer.closing .log-pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 13px/1 var(--t-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--g-muted);
+}
+footer.closing .log-pager span {
+  min-width: 44px;
+  text-align: center;
+}
+footer.closing .log-pager button:disabled {
+  border-color: var(--g-line);
+  color: var(--g-line-strong);
+  cursor: default;
+}
 footer.closing .update-log table {
   width: 100%;
   border-collapse: collapse;
   font: 400 15px/1.45 var(--t-sans);
-  color: var(--g-ink);
-}
-footer.closing .update-log caption {
-  padding: 0 0 14px;
-  caption-side: top;
-  text-align: left;
-  font: 600 17px/1.3 var(--t-sans);
-  letter-spacing: -0.02em;
   color: var(--g-ink);
 }
 footer.closing .update-log th {
