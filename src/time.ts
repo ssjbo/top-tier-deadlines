@@ -111,7 +111,7 @@ export const groupNames = [
   '30일 이내',
   '60일 이내',
   '60일 초과',
-  '작년 기준 예상',
+  '지난 회차 기준 예상',
   '마감 지남',
   '일정 미정',
 ]
@@ -144,7 +144,7 @@ export function calendar(c: Entry, items: Occurrence[], now = new Date()) {
       'DTSTAMP:' + utc(now.toISOString()),
       'DTSTART:' + utc(e.stamp.utc),
       'DURATION:PT1M',
-      'SUMMARY:' + esc(c.abbr + ' ' + kindName(e.kind) + ' 마감' + (e.estimated ? ' (작년 기준 예상)' : '')),
+      'SUMMARY:' + esc(c.abbr + ' ' + kindName(e.kind) + ' 마감' + (e.estimated ? ' (지난 회차 기준 예상)' : '')),
       'DESCRIPTION:' + esc(e.stamp.local + ' ' + e.stamp.zone),
       'URL:' + e.r.url,
       'END:VEVENT',

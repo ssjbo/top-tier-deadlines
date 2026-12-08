@@ -74,7 +74,7 @@ describe('라운드와 변경', () => {
     expect(changes[1].after).toEqual(b.rounds[0].paper)
     expect(detect([b], [b], at)).toEqual([])
   })
-  it('확정, 작년 기준 예상, 지남, 미정을 구분한다', () => {
+  it('확정, 지난 회차 기준 예상, 지남, 미정을 구분한다', () => {
     const r = round('2026-05-01')
     expect(classify(c, [r], '2026-01-01').status).toBe('확정')
     const est = classify(c, [r], '2026-12-01')
@@ -130,6 +130,15 @@ describe('라운드와 변경', () => {
     expect(e.estimates.map((r) => [r.year, r.slot])).toEqual([[2028, 1]])
     const unannounced = classify(c, [dropped, latest], '2027-03-01')
     expect(unannounced.estimates.some((r) => r.year === 2027 && r.slot === 4)).toBe(true)
+  })
+  it('격년 학회는 두 해 뒤로 예상하고, 주기가 일정하지 않은 학회는 예상하지 않는다', () => {
+    const r = round('2026-03-05')
+    const biennial = classify({ ...c, every: 2 }, [r], '2026-12-01')
+    expect(biennial.status).toBe('예상')
+    expect(biennial.estimates.map((e) => [e.year, e.paper?.local])).toEqual([[r.year + 2, '2028-03-05 23:59:00']])
+    const irregular = classify({ ...c, every: 0 }, [r], '2026-12-01')
+    expect(irregular.estimates).toEqual([])
+    expect(irregular.status).toBe('지남')
   })
   it('윤년은 원래 지역 달력의 2월 말로 맞춘다', () =>
     expect(nextYear(timestamp('2024-02-29'))?.local).toBe('2025-02-28 23:59:00'))

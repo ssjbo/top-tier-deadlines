@@ -11,34 +11,31 @@
 .mast h1 {
   font-weight: 800;
 }
-/* The university's signature and the lab's own logo sit above the title at the same height. */
+/* The university's signature and the lab's own logo sit above the title with their drawn marks equally tall. */
 .mast-logos {
+  --ink: 56px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 8px 24px;
-  margin: 14px 0 12px;
-}
-.mast .lab-logo {
-  display: block;
-  height: 56px;
-  width: auto;
+  margin: 12px 0 10px;
 }
 .mast .school-logo {
   display: block;
-  height: 56px;
+  height: var(--ink);
+  width: auto;
+}
+/* The lab's image keeps 7px of empty margin above and below 141px of artwork, so its box is taller by that share. */
+.mast .lab-logo {
+  display: block;
+  height: calc(var(--ink) * 155 / 141);
   width: auto;
 }
 @media (max-width: 640px) {
   .mast-logos {
-    gap: 6px 16px;
-  }
-  .mast .lab-logo {
-    height: 42px;
-  }
-  .mast .school-logo {
-    height: 42px;
+    --ink: 40px;
+    gap: 6px 14px;
   }
 }
 .summary-tiles {

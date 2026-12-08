@@ -15,10 +15,10 @@ export function timestamp(input?: string | null, zone?: string): Stamp | null {
   if (!dt.isValid) throw Error('Invalid date or timezone: ' + input + ' ' + original)
   return { utc: dt.toUTC().toISO()!, local, zone: original, ...(assumed && { assumed: true }) }
 }
-export function nextYear(s: Stamp | null): Stamp | null {
+export function nextYear(s: Stamp | null, years = 1): Stamp | null {
   if (!s) return null
   const local = DateTime.fromISO(s.utc, { zone: zones[s.zone] ?? s.zone.replace(/^GMT/, 'UTC') })
-    .plus({ years: 1 })
+    .plus({ years })
     .toFormat('yyyy-MM-dd HH:mm:ss')
   return { ...timestamp(local, s.zone)!, ...(s.assumed && { assumed: true }) }
 }
@@ -59,17 +59,19 @@ export function classify(c: Conference, all: Round[], now: string, cancelled = n
   const rounds = all.filter((r) => r.year >= latest - 1 || roundTime(r) >= now)
   const future = rounds.filter((r) => roundTime(r) >= now)
   const estimates: Round[] = []
-  if (!future.length) {
-    // The most recent observed deadline of each round is shifted only once.
+  // A biennial conference is forecast two years on; one without a fixed cycle is not forecast at all.
+  const step = c.every ?? 1
+  if (!future.length && step > 0) {
+    // The most recent observed deadline of each round is shifted only once, by one cycle.
     const bySlot = new Map(rounds.map((r) => [r.slot, r]))
     for (const r of bySlot.values()) {
-      const year = r.year + 1
+      const year = r.year + step
       if (year < latest || cancelled.has(year + '/' + r.slot)) continue
       const est = {
         ...r,
         year,
-        abstract: nextYear(r.abstract),
-        paper: nextYear(r.paper),
+        abstract: nextYear(r.abstract, step),
+        paper: nextYear(r.paper, step),
         notification: undefined,
         cameraReady: undefined,
         event: '',

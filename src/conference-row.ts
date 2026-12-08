@@ -65,7 +65,7 @@ export function conferenceRow(
       : []
   })
   const meeting = meetingText(r)
-  const status = g < 4 ? '확정' : g === 4 ? '작년 기준 예상' : g === 5 ? '지남' : '미정'
+  const status = g < 4 ? '확정' : g === 4 ? '지난 회차 기준 예상' : g === 5 ? '지남' : '미정'
   return (
     '<article class="conf-row" data-band="' +
     deadlineDay(r?.paper, now).band +

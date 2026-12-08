@@ -181,6 +181,7 @@
     - 영상 생성
   url: https://iccv.thecvf.com/Conferences/2027
   aliases: []
+  every: 2
 - id: S014
   abbr: ICML
   name: International Conference on Machine Learning
@@ -624,6 +625,7 @@
     - 비디오 이해
   url: https://eccv.ecva.net/
   aliases: []
+  every: 2
 - id: S045
   abbr: EMNLP
   name: Empirical Methods in Natural Language Processing
@@ -849,6 +851,7 @@
     - 다국어 처리
   url: https://2027.naacl.org/
   aliases: []
+  every: 0
 - id: S061
   abbr: NDSS
   name: Network and Distributed System Security Symposium
@@ -1177,6 +1180,7 @@
     - 3D 인식
   url: https://accv2026.org/
   aliases: []
+  every: 2
 - id: S084
   abbr: ACSAC
   name: ACM Annual Computer Security Applications Conference
@@ -1319,6 +1323,7 @@
     - 다국어 모델
   url: https://2027.coling-iccl.org/
   aliases: []
+  every: 0
 - id: S094
   abbr: DATE
   name: Design Automation and Test in Europe Conference
@@ -1375,6 +1380,7 @@
     - 자연어 생성
   url: https://2027.eacl.org/
   aliases: []
+  every: 0
 - id: S098
   abbr: ECOOP
   name: European Conference on Object Oriented Programming
@@ -2430,6 +2436,7 @@
     - 평가 데이터
   url: https://www.elra.info/elra-events/lrec/
   aliases: []
+  every: 2
 - id: S173
   abbr: MICCAI
   name: International Conference on Medical Image Computing and Computer Assisted Interventions

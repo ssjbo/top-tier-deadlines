@@ -9,6 +9,8 @@ export interface Conference {
   keywords: string[]
   url: string
   aliases: string[]
+  // Years between editions when the conference is not yearly; 0 when it follows no fixed cycle, so nothing is forecast.
+  every?: number
 }
 export interface Stamp {
   utc: string

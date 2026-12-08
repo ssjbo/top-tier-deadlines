@@ -98,7 +98,7 @@ export function conferenceCard(
       .map((k) => '<span class="keyword">' + html(k) + '</span>')
       .join('') +
     '</div><p class="card-status">' +
-    (g < 4 ? '확정' : g === 4 ? '작년 기준 예상' : g === 5 ? '마감 지남' : '일정 미정') +
+    (g < 4 ? '확정' : g === 4 ? '지난 회차 기준 예상' : g === 5 ? '마감 지남' : '일정 미정') +
     (c.ai45 ? ' <span class="ai-flag">AI 45종</span>' : '') +
     (changed ? ' <span class="changed">변경됨</span>' : '') +
     '</p>' +

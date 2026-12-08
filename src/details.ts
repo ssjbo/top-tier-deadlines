@@ -83,7 +83,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
           '년 ' +
           r.slot +
           '차' +
-          (expected ? ' <em>작년 기준 예상</em>' : '') +
+          (expected ? ' <em>지난 회차 기준 예상</em>' : '') +
           '</h4>' +
           (r.label ? '<p class="round-label">' + html(r.label) + '</p>' : '') +
           '<dl><dt>초록 마감</dt><dd>' +
@@ -140,6 +140,13 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
     dueChip(displayed?.paper, now, expected) +
     fieldTag(c.field) +
     (c.ai45 ? '<span class="detail-badge">AI 45종</span>' : '') +
+    (c.every === 0
+      ? '<span class="detail-badge" title="개최 주기가 일정하지 않아 다음 일정을 예상하지 않습니다">비정기 개최</span>'
+      : (c.every ?? 1) > 1
+        ? '<span class="detail-badge" title="매년 열리지 않는 학회입니다">' +
+          (c.every === 2 ? '격년 개최' : c.every + '년마다 개최') +
+          '</span>'
+        : '') +
     '</p></header>' +
     section(
       '개최 정보',
@@ -171,7 +178,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
             '"></p><p class="detail-note">' +
             { kst: '한국 시간', utc: '협정 세계시', aoe: '학회 발표 시각' }[currentZone()] +
             ' 기준' +
-            (upcoming[0].estimated ? ' (작년 기준 예상)' : '') +
+            (upcoming[0].estimated ? ' (지난 회차 기준 예상)' : '') +
             '</p>'
         : '<p>' + (past.length ? '확인된 다음 마감이 없습니다.' : '등록된 마감 자료가 없습니다.') + '</p>',
       'clock',
