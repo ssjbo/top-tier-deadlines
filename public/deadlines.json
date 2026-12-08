@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-07T14:47:07.485Z",
+  "collectedAt": "2026-12-08T05:19:20.911Z",
   "conferences": [
     {
       "id": "S001",
@@ -233,6 +233,12 @@
           "url": "https://2027.aclweb.org/",
           "event": "August 20-22, 2027",
           "place": "Kyoto, Japan",
+          "notification": {
+            "utc": "2027-05-08T11:59:59.000Z",
+            "local": "2027-05-07 23:59:59",
+            "zone": "UTC-12",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/acl.yml"
+          },
           "eventStart": "2027-08-20",
           "eventEnd": "2027-08-22",
           "placeKo": "일본 교토",
@@ -4372,6 +4378,12 @@
           "url": "https://www.usenix.org/conference/osdi27",
           "event": "July 7-9, 2027",
           "place": "Baltimore, MD, USA",
+          "notification": {
+            "utc": "2027-03-17T11:59:59.000Z",
+            "local": "2027-03-17 11:59:59",
+            "zone": "UTC",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/osdi.yml"
+          },
           "eventStart": "2027-07-07",
           "eventEnd": "2027-07-09",
           "placeKo": "미국 볼티모어",
@@ -15685,7 +15697,7 @@
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/mlsys.yml",
           "url": "https://mlsys.org/",
-          "event": "June 21-25, 2027",
+          "event": "June 22-24, 2027",
           "place": "Bellevue, Washington, USA",
           "notification": {
             "utc": "2027-02-28T21:00:00.000Z",
@@ -15693,8 +15705,8 @@
             "zone": "UTC",
             "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/mlsys.yml"
           },
-          "eventStart": "2027-06-21",
-          "eventEnd": "2027-06-25",
+          "eventStart": "2027-06-22",
+          "eventEnd": "2027-06-24",
           "placeKo": "미국 벨뷰",
           "hosts": [
             {
@@ -18000,8 +18012,8 @@
           "event": "May 27-30, 2027",
           "place": "Shenyang, China",
           "notification": {
-            "utc": "2027-01-26T11:59:59.000Z",
-            "local": "2027-01-25 23:59:59",
+            "utc": "2027-02-05T11:59:59.000Z",
+            "local": "2027-02-04 23:59:59",
             "zone": "AoE",
             "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/dasfaa.yml"
           },
