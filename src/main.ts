@@ -8,7 +8,13 @@ import {
 import { conferenceCard } from "./conference-card";
 import { cardDates, downloadIcs, milestoneCalendar } from "./card-dates";
 import type { Entry, Snapshot, Change } from "./model";
-import { latestCollection, collectionDelay, type Collection } from "./health";
+import {
+  latestCollection,
+  collectionDelay,
+  collectionRuns,
+  type Collection,
+} from "./health";
+import { updateLog, updateLogMarkup } from "./update-log";
 import {
   currentZone,
   deadlineDay,
@@ -51,7 +57,8 @@ try {
   );
 } catch {}
 const rowsContainer = $("rows");
-let previousList = "";
+let previousList = "",
+  previousLog = "";
 const stamps = new Map<string, Occurrence[]>();
 let months: string[] = [],
   lastSync = 0,
@@ -332,6 +339,14 @@ function paintHealth() {
     zoned(checkedAt) +
     "</time>";
   $("browser-checked").textContent = "브라우저 확인　" + zoned(lastSync);
+  const log = updateLogMarkup(
+    updateLog(collectionRuns(), changes, snapshot.collectedAt),
+    snapshot.conferences,
+  );
+  if (log !== previousLog) {
+    $("update-log").innerHTML = log;
+    previousLog = log;
+  }
   const hours = collectionDelay(lastRun?.time ?? snapshot.collectedAt);
   const delay = $("collection-delay");
   const status =

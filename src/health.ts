@@ -1,6 +1,15 @@
 const base = 'https://api.github.com/repos/ssjbo/top-tier-deadlines/actions'
 const storageKey = 'latest-successful-collection-v1'
 
+import type { Run } from './update-log'
+// The successful runs on the newest page of the run list, kept for the collection log.
+let listed: Run[] = []
+export const collectionRuns = () => listed
+export const successfulRuns = (runs: any[]): Run[] =>
+  runs
+    .filter((r) => r.conclusion === 'success' && r.updated_at)
+    .map((r) => ({ start: r.run_started_at ?? r.created_at, end: r.updated_at, url: r.html_url }))
+
 export interface Collection {
   time: string
   runId: number
@@ -38,7 +47,11 @@ export async function latestCollection(): Promise<{ record: Collection | null; v
     if (valid(item)) previous = item
   } catch {}
   try {
-    let newest = await findSuccessfulCollection(request, previous)
+    let newest = await findSuccessfulCollection(async (path) => {
+      const data = await request(path)
+      if (path.includes('/runs?') && path.endsWith('&page=1')) listed = successfulRuns(data.workflow_runs)
+      return data
+    }, previous)
     if (newest && previous && Date.parse(previous.time) > Date.parse(newest.time)) newest = previous
     if (newest) {
       try {

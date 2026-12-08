@@ -1088,3 +1088,140 @@ html {
     flex-basis: 100%;
   }
 }
+
+/* ---------- Collection log: when the data was last read and which deadlines moved ---------- */
+footer.closing .update-log {
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  text-align: left;
+}
+footer.closing .update-log table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 15px/1.45 var(--t-sans);
+  color: var(--g-ink);
+}
+footer.closing .update-log caption {
+  padding: 0 0 14px;
+  caption-side: top;
+  text-align: left;
+  font: 600 17px/1.3 var(--t-sans);
+  letter-spacing: -0.02em;
+  color: var(--g-ink);
+}
+footer.closing .update-log th {
+  padding: 12px 16px 12px 0;
+  border-top: 1px solid var(--g-ink);
+  border-bottom: 1px solid var(--g-line);
+  text-align: left;
+  font: 400 13px/1.3 var(--t-sans);
+  color: var(--g-muted);
+}
+footer.closing .update-log td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--g-line);
+  vertical-align: baseline;
+}
+footer.closing .update-log th:first-child,
+footer.closing .update-log td:first-child {
+  width: 30%;
+}
+footer.closing .update-log th:nth-child(2) {
+  width: 14%;
+}
+footer.closing .update-log th:nth-child(3) {
+  width: 22%;
+}
+footer.closing .update-log small {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--g-muted);
+}
+footer.closing .update-log .log-empty,
+footer.closing .update-log s {
+  color: var(--g-muted);
+}
+footer.closing .update-log .log-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+footer.closing .update-log .log-kind::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--g-line-strong);
+}
+footer.closing .update-log .log-kind[data-kind="none"] {
+  color: var(--g-muted);
+}
+footer.closing .update-log .log-kind[data-kind="added"]::before {
+  background: #1d6a3a;
+}
+footer.closing .update-log .log-kind[data-kind="extended"]::before,
+footer.closing .update-log .log-kind[data-kind="moved"]::before {
+  background: #f4b833;
+}
+footer.closing .update-log .log-kind[data-kind="withdrawn"]::before {
+  background: #b8372b;
+}
+footer.closing .update-log .log-open {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--g-ink);
+  font: 600 15px/1.45 var(--t-sans);
+  letter-spacing: -0.01em;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-color 0.2s;
+}
+footer.closing .update-log .log-open:hover,
+footer.closing .update-log a.log-run:hover {
+  text-decoration-color: currentColor;
+}
+footer.closing .update-log a.log-run {
+  color: inherit;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+@media (max-width: 719px) {
+  footer.closing .update-log thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  footer.closing .update-log tbody tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--g-line);
+  }
+  footer.closing .update-log tbody tr:first-child {
+    border-top: 1px solid var(--g-ink);
+  }
+  footer.closing .update-log td,
+  footer.closing .update-log td:first-child {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+    width: auto;
+    padding: 3px 0;
+    border: 0;
+  }
+  footer.closing .update-log td::before {
+    content: attr(data-label);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--g-muted);
+  }
+  footer.closing .update-log td.log-empty,
+  footer.closing .update-log td.log-empty::before {
+    display: none;
+  }
+}
