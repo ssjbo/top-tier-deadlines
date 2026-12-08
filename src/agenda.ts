@@ -15,6 +15,8 @@ let month = today().slice(0, 7),
   selectedDay = ''
 let available: string[] = [],
   filtered: Occurrence[] = [],
+  // The month grid's own set: every filter but the list's search box.
+  onCalendar: Occurrence[] = [],
   byDay = new Map<string, Occurrence[]>()
 const picker = $<HTMLSelectElement>('month-picker'),
   estimated = $<HTMLInputElement>('include-estimates'),
@@ -85,7 +87,7 @@ function paint() {
   const focusedDay = (document.activeElement as HTMLElement | null)?.dataset.day
   const days = daysInMonth(month),
     weekday = new Date(days[0] + 'T00:00:00Z').getUTCDay()
-  const items = filtered
+  const items = onCalendar
     .filter((o) => zoneDate(o.stamp).slice(0, 7) === month && (estimated.checked || !o.estimated))
     .sort(byTime)
   byDay = new Map()
@@ -197,9 +199,10 @@ function go(m: string, d?: string) {
     grid.classList.add('month-enter')
   }
 }
-export function updateAgenda(items: Occurrence[], months: string[], entries: Entry[]) {
+export function updateAgenda(items: Occurrence[], months: string[], entries: Entry[], calendar = items) {
   conferences = entries
   filtered = items
+  onCalendar = calendar
   if (available.join() !== months.join()) {
     available = months
     picker.innerHTML = months.map((m) => '<option value="' + m + '">' + monthName(m) + '</option>').join('')

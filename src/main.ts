@@ -216,19 +216,23 @@ function render() {
   ) as Scope;
   const query = (params.get("q") ?? "").trim().toLowerCase(),
     tiers = params.get("tier") ?? "";
-  const entries = snapshot.conferences.filter(
+  // The search box narrows the list, the map and the next-deadline strip; the calendar keeps every other filter but not the search.
+  const unsearched = snapshot.conferences.filter(
     (c) =>
       tileMatches(displayed.get(c.id), scope, now) &&
       (!tiers || tiers.includes(String(c.tier))) &&
       (!field.value || field.value === c.field) &&
       (!params.has("ai") || c.ai45) &&
-      (!params.has("stars") || stars.has(c.id)) &&
-      (!query ||
+      (!params.has("stars") || stars.has(c.id)),
+  );
+  const entries = query
+    ? unsearched.filter((c) =>
         [c.abbr, c.name, c.summary, c.field, ...c.keywords, ...c.aliases]
           .join(" ")
           .toLowerCase()
-          .includes(query)),
-  );
+          .includes(query),
+      )
+    : unsearched;
   const rows: { c: Entry; o: Occurrence | undefined; g: number }[] = [],
     all: Occurrence[] = [];
   for (const c of entries) {
@@ -239,7 +243,16 @@ function render() {
   all.sort((a, b) => a.t - b.t);
   const upcoming = all.filter((o) => o.t >= now);
   paintNext(upcoming, now);
-  updateAgenda(all, months, entries);
+  updateAgenda(
+    all,
+    months,
+    entries,
+    query
+      ? unsearched
+          .flatMap((c) => stamps.get(c.id)!)
+          .sort((a, b) => a.t - b.t)
+      : all,
+  );
   const missing = params.get("missing");
   if (missing) {
     const ids = byHost(
