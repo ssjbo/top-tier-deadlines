@@ -1,0 +1,543 @@
+{
+ "S001": {
+  "src": "https://aaai.org/wp-content/uploads/2022/12/cropped-white-logo-192x192.png",
+  "ratio": 1,
+  "dark": true
+ },
+ "S002": {
+  "src": "https://2027.aclweb.org/assets/images/apple-touch-icon-152x152.png",
+  "ratio": 1
+ },
+ "S003": {
+  "src": "https://www.asplos-conference.org/wp-content/uploads/2019/12/cropped-256px-Association_for_Computing_Machinery_ACM_logo.svg_-2-192x192.png",
+  "ratio": 1
+ },
+ "S004": {
+  "src": "https://conferences.i-cav.org/2027/favicon.ico",
+  "ratio": 1
+ },
+ "S005": {
+  "src": "https://www.sigsac.org/ccs/CCS2027/img/favicon.png",
+  "ratio": 1
+ },
+ "S006": {
+  "src": "https://chi2027.acm.org/wp-content/uploads/2026/04/cropped-favicon-512x512-2-192x192.png",
+  "ratio": 1
+ },
+ "S008": {
+  "src": "https://cvpr.thecvf.com/static/core/img/cvpr-navbar-logo.svg",
+  "ratio": 2.05,
+  "dark": true
+ },
+ "S010": {
+  "src": "https://ieee-focs.org/fox-large.gif",
+  "ratio": 1
+ },
+ "S013": {
+  "src": "https://iccv.thecvf.com/static/core/img/iccv-navbar-logo.svg",
+  "ratio": 2
+ },
+ "S014": {
+  "src": "https://icml.cc/static/core/img/icml-navbar-logo.svg",
+  "ratio": 1.01
+ },
+ "S017": {
+  "src": "https://iscaconf.org/isca2027/images/isca2027favicon.ico",
+  "ratio": 1
+ },
+ "S018": {
+  "src": "https://kdd2026.kdd.org/wp-content/uploads/2025/08/KDD26-Logo4-black.png",
+  "ratio": 3.48
+ },
+ "S019": {
+  "src": "https://microarch.org/micro59/images/micro-red.png",
+  "ratio": 1.21
+ },
+ "S025": {
+  "src": "https://2026.rtss.org/assets/icons/apple-touch-icon.png",
+  "ratio": 1
+ },
+ "S026": {
+  "src": "https://sp2027.ieee-security.org/images/favicon.png",
+  "ratio": 1.1
+ },
+ "S027": {
+  "src": "https://conferences.sigcomm.org/sigcomm/2027/img/icons/favicon.ico",
+  "ratio": 1.01
+ },
+ "S028": {
+  "src": "https://asia.siggraph.org/2026/wp-content/uploads/2025/11/cropped-5_Logo_Standard_Symbol-192x192.png",
+  "ratio": 1
+ },
+ "S029": {
+  "src": "https://sigir2026.org/favicon.ico",
+  "ratio": 1
+ },
+ "S030": {
+  "src": "https://2027.sigmod.org/favicon.png?v3",
+  "ratio": 1
+ },
+ "S033": {
+  "src": "https://www.usenix.org/themes/motherboard/favicon.ico",
+  "ratio": 1
+ },
+ "S034": {
+  "src": "https://www.usenix.org/themes/motherboard/favicon.ico",
+  "ratio": 1
+ },
+ "S035": {
+  "src": "https://ieeevis.org/year/2026/assets/vis2026_icon.svg",
+  "ratio": 1
+ },
+ "S036": {
+  "src": "https://vldb.org/2027/assets/img/favicon.webp",
+  "ratio": 1
+ },
+ "S037": {
+  "src": "https://www2027.thewebconf.org/wp-content/uploads/2026/08/favicon.png",
+  "ratio": 0.94
+ },
+ "S039": {
+  "src": "https://cikm2026.diag.uniroma1.it/wp-content/uploads/2026/02/cropped-CIMK26-192x192.png",
+  "ratio": 1
+ },
+ "S042": {
+  "src": "https://cscw.acm.org/2027/images/logo2.png",
+  "ratio": 2.16
+ },
+ "S043": {
+  "src": "https://confcats-siteplex.s3.amazonaws.com/dac/glide-cache/containers/favicons/dac27-logo-lr_icon-63.png/8116de6bb2fa8515ec4826285ffb6f5d/dac27-logo-lr_icon-63.png",
+  "ratio": 1
+ },
+ "S044": {
+  "src": "https://eccv.ecva.net/static/core/img/eccv-navbar-logo.svg",
+  "ratio": 2.29
+ },
+ "S045": {
+  "src": "https://2026.emnlp.org/assets/images/apple-touch-icon-152x152.png",
+  "ratio": 1
+ },
+ "S046": {
+  "src": "https://2027.eurosys.org/img/logoeuro27.png",
+  "ratio": 10
+ },
+ "S047": {
+  "src": "https://hpdc.sci.utah.edu/favicon.ico",
+  "ratio": 1
+ },
+ "S048": {
+  "src": "https://confcats-siteplex.s3.amazonaws.com/iccad/glide-cache/containers/favicons/iccad26-logo-hr-favicon.png/fbaa0a82bf7a58cd2e0430e20e7eff29/iccad26-logo-hr-favicon.png",
+  "ratio": 1
+ },
+ "S049": {
+  "src": "https://i0.wp.com/icdcs2026.icdcs.org/wp-content/uploads/2025/12/cropped-logo_seoul.png?fit=192%2C192",
+  "ratio": 1
+ },
+ "S050": {
+  "src": "https://icde2027.github.io/img/icde2027_logo.png",
+  "ratio": 1.45
+ },
+ "S053": {
+  "src": "https://2027.ijcai.org/wp-content/uploads/2026/09/favicon-300x300.png",
+  "ratio": 1
+ },
+ "S058": {
+  "src": "https://www.sigmobile.org/mobihoc/2026/apple-touch-icon.png",
+  "ratio": 1
+ },
+ "S059": {
+  "src": "https://www.sigmobile.org/mobisys/2027/favicon.ico",
+  "ratio": 1
+ },
+ "S060": {
+  "src": "https://2027.naacl.org/assets/images/apple-touch-icon-152x152.png",
+  "ratio": 1
+ },
+ "S061": {
+  "src": "https://www.ndss-symposium.org/wp-content/uploads/cropped-NDSS_512x512-192x192.png",
+  "ratio": 1
+ },
+ "S062": {
+  "src": "https://pact2026.github.io/images/favicon-32x32.png",
+  "ratio": 1
+ },
+ "S065": {
+  "src": "https://2027.sigmod.org/favicon.png?v3",
+  "ratio": 1
+ },
+ "S068": {
+  "src": "https://sc27.supercomputing.org/wp-content/uploads/2026/11/cropped-favicon@2x-192x192.png",
+  "ratio": 1
+ },
+ "S070": {
+  "src": "https://www.sigmetrics.org/sigmetrics2027/images/acm_logo.svg",
+  "ratio": 1
+ },
+ "S071": {
+  "src": "https://cgweek27.computational-geometry.org/favicon.ico",
+  "ratio": 1
+ },
+ "S073": {
+  "src": "https://spaa.acm.org/wp-content/uploads/2021/05/cropped-cropped-SPAA2020-192x192.jpg",
+  "ratio": 1
+ },
+ "S074": {
+  "src": "https://www.auai.org/uai2026/img/uai2026_logo.png",
+  "ratio": 5.71,
+  "dark": true
+ },
+ "S075": {
+  "src": "https://sigchi.org/icons/icon-512x512.png?v=3005f74566db5ac2b624a422a6e7887c",
+  "ratio": 1
+ },
+ "S076": {
+  "src": "https://uist.acm.org/2027/assets/uist27-branding/favicon.svg",
+  "ratio": 1
+ },
+ "S077": {
+  "src": "https://www.usenix.org/themes/motherboard/favicon.ico",
+  "ratio": 1
+ },
+ "S078": {
+  "src": "https://www.usenix.org/themes/motherboard/favicon.ico",
+  "ratio": 1
+ },
+ "S079": {
+  "src": "https://www.usenix.org/themes/motherboard/favicon.ico",
+  "ratio": 1
+ },
+ "S080": {
+  "src": "https://ieeevr.org/2027/assets/images/favicon/apple-touch-icon.png",
+  "ratio": 1
+ },
+ "S082": {
+  "src": "https://d36jn9qou1tztq.cloudfront.net/static_war/render/id7/images/crest-dynamic.svg.481631441674",
+  "ratio": 0.71
+ },
+ "S083": {
+  "src": "https://accv2026.org/wp-content/uploads/2025/11/cropped-ACCV_X-Circle_Osaka-2026-192x192.png",
+  "ratio": 1
+ },
+ "S084": {
+  "src": "https://www.acsac.org/images/acsac-192.png",
+  "ratio": 1
+ },
+ "S085": {
+  "src": "https://virtual.aistats.org/static/core/img/aistats-navbar-logo.svg",
+  "ratio": 1.86
+ },
+ "S086": {
+  "src": "https://asiaccs2027.cityu.edu.mo/wp-content/uploads/2023/12/cropped-ACM-Logo-2-1-192x192.png",
+  "ratio": 1
+ },
+ "S088": {
+  "src": "https://esweek.org/wp-content/uploads/2020/03/esweek-logo.png",
+  "ratio": 1
+ },
+ "S090": {
+  "src": "https://computationalcomplexity.org/Archive/2027/include/favicon.ico",
+  "ratio": 1
+ },
+ "S092": {
+  "src": "https://esweek.org/wp-content/uploads/2020/03/esweek-logo.png",
+  "ratio": 1
+ },
+ "S093": {
+  "src": "https://2027.coling-iccl.org/assets/favicon/favicon.svg",
+  "ratio": 1
+ },
+ "S096": {
+  "src": "https://dsn2027-berlin.github.io/assets/logo.png",
+  "ratio": 1.27
+ },
+ "S097": {
+  "src": "https://2027.eacl.org/assets/images/apple-touch-icon.png?v=2",
+  "ratio": 1
+ },
+ "S099": {
+  "src": "https://edbticdt2027.github.io/images/logos/favicon.png",
+  "ratio": 0.75
+ },
+ "S100": {
+  "src": "https://eg2027.isti.cnr.it/wp-content/uploads/2026/07/cropped-EuroGraphics2027-favicon-192x192.png",
+  "ratio": 1
+ },
+ "S101": {
+  "src": "https://esweek.org/wp-content/uploads/2020/03/esweek-logo.png",
+  "ratio": 1
+ },
+ "S103": {
+  "src": "https://etaps.org/favicon.ico",
+  "ratio": 1
+ },
+ "S105": {
+  "src": "https://eurosp2027.ieee-security.org/images/favicon.png",
+  "ratio": 1.1
+ },
+ "S106": {
+  "src": "https://eurovis27.github.io/web/favicon.ico",
+  "ratio": 1
+ },
+ "S108": {
+  "src": "https://eatcs.org/templates/siteground-j15-14/favicon.ico",
+  "ratio": 1
+ },
+ "S109": {
+  "src": "https://iclr.cc/static/core/img/iclr-navbar-logo.svg",
+  "ratio": 1.19
+ },
+ "S110": {
+  "src": "https://icnp26.cs.ucr.edu/assets/img/icnp_logo.png",
+  "ratio": 0.95
+ },
+ "S111": {
+  "src": "https://icpp2026.github.io/assets/logo.ico",
+  "ratio": 1
+ },
+ "S112": {
+  "src": "https://2027.ieee-icra.org/wp-content/uploads/sites/4/2024/04/cropped-favicon-192x192.png",
+  "ratio": 1
+ },
+ "S113": {
+  "src": "https://klab-ai3.github.io/ics2027/assets/images/logo.jpg",
+  "ratio": 1.78
+ },
+ "S115": {
+  "src": "https://services.conferences.computer.org/2026/wp-content/uploads/sites/4/2024/10/cropped-logo-icws-new-192x192.png",
+  "ratio": 1
+ },
+ "S117": {
+  "src": "https://interspeech2027.org/assets/images/favicon.svg",
+  "ratio": 1
+ },
+ "S118": {
+  "src": "https://www.ipdps.org/ipdps2027/images/ipdps2027-logo-300.jpg",
+  "ratio": 3.2
+ },
+ "S119": {
+  "src": "https://www.ieeeismar.net/assets/2026/img/favicon.png",
+  "ratio": 1
+ },
+ "S120": {
+  "src": "https://www.iscb.org/templates/iscb/images/iscb-favicon.svg",
+  "ratio": 1
+ },
+ "S121": {
+  "src": "https://iswc2026.semanticweb.org/logo.png",
+  "ratio": 1.31
+ },
+ "S122": {
+  "src": "https://iui.acm.org/2027/wp-content/uploads/2026/02/cropped-iui-2027-logo-192x192.png",
+  "ratio": 1
+ },
+ "S125": {
+  "src": "https://middleware-conf.github.io/2026/img/favicon.ico",
+  "ratio": 1
+ },
+ "S126": {
+  "src": "https://mlsys.org/static/core/img/mlsys-navbar-logo.svg",
+  "ratio": 1,
+  "dark": true
+ },
+ "S128": {
+  "src": "https://pacificgraphics2027.github.io/favicon.svg",
+  "ratio": 1
+ },
+ "S129": {
+  "src": "https://raid2026.org/images/favicon.webp",
+  "ratio": 1
+ },
+ "S130": {
+  "src": "https://recomb.org/img/favicons/favicon.ico",
+  "ratio": 1
+ },
+ "S131": {
+  "src": "https://recsys.acm.org/wp-content/uploads/2026/06/27_RecSys_Stdrd_No_Text.png",
+  "ratio": 1.67
+ },
+ "S132": {
+  "src": "https://roboticsconference.org/public/rss2027-favicon.png",
+  "ratio": 1
+ },
+ "S135": {
+  "src": "https://etaps.org/favicon.ico",
+  "ratio": 1
+ },
+ "S139": {
+  "src": "https://bigdataieee.org/BigData2026/logo2.png",
+  "ratio": 1.43
+ },
+ "S140": {
+  "src": "https://bmvc2026.bmva.org/assets/favicon/apple-touch-icon.png",
+  "ratio": 1.27
+ },
+ "S141": {
+  "src": "https://hpcclab.org/wp-content/uploads/2016/06/logo-HPCC.jpg",
+  "ratio": 1.31
+ },
+ "S143": {
+  "src": "https://services.conferences.computer.org/2026/wp-content/uploads/sites/4/2024/10/cropped-logo-icws-new-192x192.png",
+  "ratio": 1
+ },
+ "S145": {
+  "src": "https://www.codaspy.org/2027/img/apple-icon.png",
+  "ratio": 1
+ },
+ "S146": {
+  "src": "https://cog2027.u-aizu.ac.jp/favicon.svg?v=20261124",
+  "ratio": 1
+ },
+ "S148": {
+  "src": "https://dasfaa2027.github.io/_upload/tpl/02/82/642/template642/images/brand/dasfaa-2027-logo.png",
+  "ratio": 1
+ },
+ "S149": {
+  "src": "https://dis.acm.org/2027/wp-content/uploads/2026/05/DIS2027Logo-Model-03-e1780322976402.png",
+  "ratio": 2.11
+ },
+ "S150": {
+  "src": "https://ecai2027.org/assets/img/logos/ecai-2027-logo-light.svg",
+  "ratio": 1
+ },
+ "S151": {
+  "src": "https://www.ecrts.org/wp-content/uploads/2026/03/cropped-ecrts_logo_larger-192x192.png",
+  "ratio": 1
+ },
+ "S152": {
+  "src": "https://conferences.eg.org/wp-content/uploads/2020/06/cropped-eglogo-32x32.jpg",
+  "ratio": 1
+ },
+ "S153": {
+  "src": "https://2026.euro-par.org/fileadmin/2026/logos/Euro-Par-2026-logo_sp.svg",
+  "ratio": 3.81
+ },
+ "S155": {
+  "src": "https://etaps.org/favicon.ico",
+  "ratio": 1
+ },
+ "S156": {
+  "src": "https://www.isfpga.org/wp-content/uploads/2021/01/cropped-1200px-Association_for_Computing_Machinery_ACM_logo.svg_-192x192.png",
+  "ratio": 1
+ },
+ "S157": {
+  "src": "https://hipc.org/wp-content/uploads/2026/02/cropped-Logo-Options-192x192.png",
+  "ratio": 1
+ },
+ "S158": {
+  "src": "https://www.highperformancegraphics.org/favicon.ico",
+  "ratio": 1
+ },
+ "S159": {
+  "src": "https://i3dsymposium.org/favicon.ico",
+  "ratio": 1
+ },
+ "S160": {
+  "src": "https://2028.ieeeicassp.org/wp-content/uploads/sites/12/2019/08/cropped-ieee_apple_favicon_57x57-192x192.png",
+  "ratio": 1
+ },
+ "S161": {
+  "src": "https://www.iccd-conf.com/2026/images_ICCD_logo.png",
+  "ratio": 1.82
+ },
+ "S162": {
+  "src": "https://2027.ieeeicip.org/wp-content/uploads/sites/8/2019/08/cropped-cropped-ieee_apple_favicon_57x57-192x192.png",
+  "ratio": 1
+ },
+ "S163": {
+  "src": "https://www.icmr2027.org/media/icmr27-logo.svg",
+  "ratio": 1
+ },
+ "S165": {
+  "src": "https://www.icwsm.org/2027/assets/img/logo.png",
+  "ratio": 1.01
+ },
+ "S166": {
+  "src": "https://iiswc.org/iiswc2026/assets/images/logo-transparent.png",
+  "ratio": 1.74
+ },
+ "S167": {
+  "src": "https://d10qmes3r0zm40.cloudfront.net/iros2027/images/iros2027_logo_v2.png?v=1796291387610",
+  "ratio": 1.04
+ },
+ "S168": {
+  "src": "https://isaac2025.csie.ncku.edu.tw/wp-content/uploads/2025/04/cropped-ISAAC2025-2400-x-1800-%E5%83%8F%E7%B4%A0-512-x-512-%E5%83%8F%E7%B4%A0-2-1-300x300.png",
+  "ratio": 1
+ },
+ "S170": {
+  "src": "https://ispass.org/favicon.svg",
+  "ratio": 1
+ },
+ "S171": {
+  "src": "https://cyprusconferences.org/issre2026/wp-content/uploads/2025/11/ISSRE-logo-2026.png",
+  "ratio": 1.9
+ },
+ "S172": {
+  "src": "https://www.elra.info/wp-content/uploads/2024/06/cropped-favicon-02-192x192.png",
+  "ratio": 1
+ },
+ "S173": {
+  "src": "https://miccai.org/wp-content/uploads/2026/07/MICCAI-Logo-Icon-256x200.png",
+  "ratio": 1.27
+ },
+ "S175": {
+  "src": "https://www.msstconference.org/assets/img/favicon.png",
+  "ratio": 1
+ },
+ "S176": {
+  "src": "https://www.comsoc.org/themes/custom/betterment/images/favicons/android-icon-192x192.png",
+  "ratio": 1
+ },
+ "S178": {
+  "src": "https://pacificvis2027.github.io/icon.png",
+  "ratio": 1
+ },
+ "S179": {
+  "src": "https://www.pakdd2027.org/assets/img/favicon.svg",
+  "ratio": 1
+ },
+ "S180": {
+  "src": "https://performance2026.github.io/icons/performance-192x192.png",
+  "ratio": 1
+ },
+ "S181": {
+  "src": "https://ecmlpkdd.org/favicon.ico",
+  "ratio": 1
+ },
+ "S184": {
+  "src": "https://ifipsec.org/apple-touch-icon.png",
+  "ratio": 1
+ },
+ "S186": {
+  "src": "https://sgp26.org/android-chrome-512x512.png",
+  "ratio": 1
+ },
+ "S187": {
+  "src": "https://www.usenix.org/themes/motherboard/favicon.ico",
+  "ratio": 1
+ },
+ "S188": {
+  "src": "https://srds-conference.org/wp-content/uploads/2026/11/cropped-cropped-SRDS-5.png",
+  "ratio": 1.51
+ },
+ "S189": {
+  "src": "https://www.stacs-conf.org/favicon.ico",
+  "ratio": 1
+ },
+ "S190": {
+  "src": "https://www.systor.org/2026/wp-content/uploads/sites/10/2025/05/cropped-cropped-systor_favicon-1-192x192.png",
+  "ratio": 1
+ },
+ "S192": {
+  "src": "https://vrst.acm.org/images/logo.png",
+  "ratio": 2.42
+ },
+ "S193": {
+  "src": "https://wacv.thecvf.com/static/core/img/wacv-navbar-logo.svg",
+  "ratio": 2.67,
+  "dark": true
+ },
+ "S194": {
+  "src": "https://wowmom2027.dii.unipi.it/assets/img/favicon.png",
+  "ratio": 1
+ }
+}

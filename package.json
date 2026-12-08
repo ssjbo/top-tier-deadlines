@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "collect": "tsx scripts/collect.ts",
     "validate": "tsx scripts/validate.ts",
+    "logos": "tsx scripts/logos.ts",
     "test": "vitest run scripts",
     "test:browser": "tsx scripts/browser-check.ts"
   },

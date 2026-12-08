@@ -6,6 +6,46 @@ import { homeLink } from './conference-row'
 import { dueChip } from './paper-deadline'
 import { meetingText } from './meeting'
 import { $, html, link, sourceName, tier } from './helpers'
+import { fieldColors } from './fields'
+import marks from './logos.json'
+type Mark = { src: string; ratio: number; dark?: boolean }
+const icons = {
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  topic:
+    '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11l9 9-7 7-9-9z"/><circle cx="8.3" cy="8.3" r="1.2" fill="currentColor" stroke="none"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  history: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/><path d="M12 8v4.2l2.8 1.8"/>',
+  source:
+    '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+}
+const icon = (name: keyof typeof icons) =>
+  '<svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  icons[name] +
+  '</svg>'
+// The conference's own mark, loaded from its own site; the abbreviation stands in when there is none or it fails to load.
+function markTile(c: Entry) {
+  const m = (marks as Record<string, Mark>)[c.id]
+  const letters = c.abbr.replace(/[^A-Za-z0-9&]/g, '').slice(0, 5)
+  return (
+    '<div class="detail-mark' +
+    (m ? ' has-logo' + (m.ratio > 1.4 ? ' wide' : '') + (m.dark ? ' dark' : '') : '') +
+    '" data-field-color="' +
+    (fieldColors.get(c.field) ?? 'slate') +
+    '" data-letters="' +
+    letters.length +
+    '" aria-hidden="true"><span>' +
+    html(letters) +
+    '</span>' +
+    (m
+      ? '<img src="' +
+        html(m.src) +
+        '" alt="" width="' +
+        Math.round(48 * Math.min(m.ratio, 3.6)) +
+        '" height="48" decoding="async" referrerpolicy="no-referrer">'
+      : '') +
+    '</div>'
+  )
+}
 const dialog = () => $<HTMLDialogElement>('detail')
 type Selection = { year: number; slot: number; estimated: boolean }
 let selected: Selection | undefined
@@ -29,7 +69,8 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
   const now = Date.now(),
     all = events(c),
     upcoming = all.filter((o) => o.t >= now)
-  const section = (title: string, body: string) => '<section><h3>' + title + '</h3>' + body + '</section>'
+  const section = (title: string, body: string, sign: keyof typeof icons) =>
+    '<section><h3>' + icon(sign) + title + '</h3>' + body + '</section>'
   const printRounds = (rows: Entry['rounds'], expected = false) =>
     rows
       .map((r) => {
@@ -54,7 +95,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
           '차' +
           (expected ? ' <em>작년 기준 예상</em>' : '') +
           '</h4>' +
-          (r.label ? '<p>' + html(r.label) + '</p>' : '') +
+          (r.label ? '<p class="round-label">' + html(r.label) + '</p>' : '') +
           '<dl><dt>초록 마감</dt><dd>' +
           stamp(r.abstract) +
           (r.abstract ? dueChip(r.abstract, now, expected, '', 'abstract') : '') +
@@ -76,13 +117,12 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
             )
             .join('') +
           '</dl>' +
-          '<p>' +
+          '<p class="round-meeting">' +
           html(meetingText(r)) +
-          '</p>' +
+          '</p><p class="detail-links">' +
           homeLink(c, r, expected) +
-          '　' +
           link(r.source, sourceName(r.source)) +
-          '</article>'
+          '</p></article>'
         )
       })
       .join('')
@@ -99,24 +139,31 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
       ? c.rounds.find((r) => r.year === displayed.year - 1 && r.slot === displayed.slot)
       : undefined
   $('detail-content').innerHTML =
+    '<header class="detail-head">' +
+    markTile(c) +
     '<p class="t-label">' +
     fieldTag(c.field) +
     '</p><h2 id="detail-title">' +
     html(c.abbr) +
-    '</h2><p>' +
+    '</h2><p class="detail-name">' +
     html(c.name) +
-    '</p>' +
+    '</p><p class="detail-meta">' +
     tier(c.tier) +
     dueChip(displayed?.paper, now, expected) +
-    (c.ai45 ? '　AI 45종' : '') +
+    (c.ai45 ? '<span class="detail-badge">AI 45종</span>' : '') +
+    '</p></header>' +
     section(
       '개최 정보',
-      '<p>' +
+      '<p class="detail-fact">' +
         html(meetingText(displayed)) +
-        '</p>' +
+        '</p><p class="detail-links">' +
         homeLink(c, displayed, expected) +
-        (displayed?.meetingSource ? '　' + link(displayed.meetingSource, '개최 자료') : '') +
-        (previous ? '<p>지난 회차 (' + previous.year + '년)　' + html(meetingText(previous)) + '</p>' : ''),
+        (displayed?.meetingSource ? link(displayed.meetingSource, '개최 자료') : '') +
+        '</p>' +
+        (previous
+          ? '<p class="detail-note">지난 회차 (' + previous.year + '년)　' + html(meetingText(previous)) + '</p>'
+          : ''),
+      'pin',
     ) +
     section(
       '연구 주제',
@@ -125,18 +172,20 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
         '</p><div class="keywords">' +
         c.keywords.map((k) => '<span>' + html(k) + '</span>').join('') +
         '</div>',
+      'topic',
     ) +
     section(
       '투고 일정',
       upcoming.length
         ? '<p class="detail-clock" data-clock="' +
             upcoming[0].t +
-            '"></p><p>' +
+            '"></p><p class="detail-note">' +
             { kst: '한국 시간', utc: '협정 세계시', aoe: '학회 발표 시각' }[currentZone()] +
             ' 기준' +
             (upcoming[0].estimated ? ' (작년 기준 예상)' : '') +
             '</p>'
         : '<p>' + (past.length ? '확인된 다음 마감이 없습니다.' : '등록된 마감 자료가 없습니다.') + '</p>',
+      'clock',
     ) +
     printRounds(future) +
     printRounds(c.estimates, true) +
@@ -158,18 +207,27 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
                 '</small></p>',
             )
             .join('')
-        : '<p>기록된 변경이 없습니다.</p>',
+        : '<p class="detail-note">기록된 변경이 없습니다.</p>',
+      'history',
     ) +
     section(
       '자료 출처',
-      link(c.url, '학회 공식 사이트') +
-        '<p>마지막 성공 수집　' +
+      '<p class="detail-links">' +
+        link(c.url, '학회 공식 사이트') +
+        '</p><dl class="detail-facts"><dt>마지막 성공 수집</dt><dd>' +
         (lastCheck ? zoned(lastCheck) : '확인할 수 없음') +
-        '<br>자료 스냅샷　' +
+        '</dd><dt>자료 스냅샷</dt><dd>' +
         zoned(at) +
-        '</p>',
+        '</dd></dl>',
+      'source',
     ) +
     (upcoming.length ? '<button class="btn btn--secondary" id="ics">캘린더 내려받기 (.ics)</button>' : '')
+  const logo = document.querySelector<HTMLImageElement>('#detail-content .detail-mark img')
+  // A mark that cannot be fetched gives way to the abbreviation tile.
+  logo?.addEventListener('error', () => {
+    logo.parentElement?.classList.remove('has-logo', 'wide', 'dark')
+    logo.remove()
+  })
   $('ics')?.addEventListener('click', () => {
     const blob = new Blob([calendar(c, upcoming)], { type: 'text/calendar;charset=utf-8' }),
       url = URL.createObjectURL(blob)
@@ -182,7 +240,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
   if (opening) {
     dialog().showModal()
     $('detail-close').focus()
-    dialog().scrollTop = 0
+    $('detail-content').scrollTop = 0
   }
 }
 export function refreshDetails(cs: Entry[], changes: Change[], at: string, lastCheck = at) {
@@ -192,7 +250,11 @@ export function refreshDetails(cs: Entry[], changes: Change[], at: string, lastC
 export function setupDialog() {
   $('detail-close').onclick = () => dialog().close()
   dialog().onclick = (e) => {
-    if (e.target === dialog() && e.clientX < dialog().getBoundingClientRect().left) dialog().close()
+    // A click on the dimmed page around the window closes it.
+    const box = dialog().getBoundingClientRect()
+    const outside =
+      e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom
+    if (e.target === dialog() && outside) dialog().close()
   }
   dialog().onclose = () => {
     const id = active
