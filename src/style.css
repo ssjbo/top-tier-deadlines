@@ -287,49 +287,42 @@ select:focus-visible {
 .detail-head > p {
   margin: 0;
 }
+.detail-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
 .detail-mark {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 6px;
-  border-radius: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
   overflow: hidden;
-  font: 800 22px/1 var(--font-text);
-  letter-spacing: -0.02em;
-}
-.detail-mark[data-letters='4'] {
-  font-size: 18px;
-}
-.detail-mark[data-letters='5'] {
-  font-size: 15px;
-}
-.detail-mark.has-logo {
   background: white;
   box-shadow: inset 0 0 0 1px #e2e2e2;
 }
-.detail-mark.has-logo.dark {
+.detail-mark.dark {
   background: #1c1c1c;
   box-shadow: none;
 }
-.detail-mark.has-logo span {
-  display: none;
-}
 .detail-mark.wide {
   width: auto;
-  max-width: 232px;
-  padding-inline: 16px;
+  max-width: 188px;
+  padding-inline: 12px;
 }
 .detail-mark img {
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
 }
 .detail-mark.wide img {
   width: auto;
-  max-width: 200px;
-  height: 44px;
+  max-width: 164px;
+  height: 36px;
 }
 #detail h2 {
   margin: 0;

@@ -6,7 +6,6 @@ import { homeLink } from './conference-row'
 import { dueChip } from './paper-deadline'
 import { meetingText } from './meeting'
 import { $, html, link, sourceName, tier } from './helpers'
-import { fieldColors } from './fields'
 import marks from './logos.json'
 type Mark = { src: string; ratio: number; dark?: boolean }
 const icons = {
@@ -22,28 +21,19 @@ const icon = (name: keyof typeof icons) =>
   '<svg class="detail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   icons[name] +
   '</svg>'
-// The conference's own mark, loaded from its own site; the abbreviation stands in when there is none or it fails to load.
+// The conference's own mark, loaded from its own site. A conference without one gets no tile at all.
 function markTile(c: Entry) {
   const m = (marks as Record<string, Mark>)[c.id]
-  const letters = c.abbr.replace(/[^A-Za-z0-9&]/g, '').slice(0, 5)
+  if (!m) return ''
   return (
-    '<div class="detail-mark' +
-    (m ? ' has-logo' + (m.ratio > 1.4 ? ' wide' : '') + (m.dark ? ' dark' : '') : '') +
-    '" data-field-color="' +
-    (fieldColors.get(c.field) ?? 'slate') +
-    '" data-letters="' +
-    letters.length +
-    '" aria-hidden="true"><span>' +
-    html(letters) +
-    '</span>' +
-    (m
-      ? '<img src="' +
-        html(m.src) +
-        '" alt="" width="' +
-        Math.round(48 * Math.min(m.ratio, 3.6)) +
-        '" height="48" decoding="async" referrerpolicy="no-referrer">'
-      : '') +
-    '</div>'
+    '<span class="detail-mark' +
+    (m.ratio > 1.4 ? ' wide' : '') +
+    (m.dark ? ' dark' : '') +
+    '" aria-hidden="true"><img src="' +
+    html(m.src) +
+    '" alt="" width="' +
+    Math.round(40 * Math.min(m.ratio, 3.6)) +
+    '" height="40" decoding="async" referrerpolicy="no-referrer"></span>'
   )
 }
 const dialog = () => $<HTMLDialogElement>('detail')
@@ -139,17 +129,16 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
       ? c.rounds.find((r) => r.year === displayed.year - 1 && r.slot === displayed.slot)
       : undefined
   $('detail-content').innerHTML =
-    '<header class="detail-head">' +
+    '<header class="detail-head"><div class="detail-title">' +
     markTile(c) +
-    '<p class="t-label">' +
-    fieldTag(c.field) +
-    '</p><h2 id="detail-title">' +
+    '<h2 id="detail-title">' +
     html(c.abbr) +
-    '</h2><p class="detail-name">' +
+    '</h2></div><p class="detail-name">' +
     html(c.name) +
     '</p><p class="detail-meta">' +
     tier(c.tier) +
     dueChip(displayed?.paper, now, expected) +
+    fieldTag(c.field) +
     (c.ai45 ? '<span class="detail-badge">AI 45종</span>' : '') +
     '</p></header>' +
     section(
@@ -223,11 +212,8 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
     ) +
     (upcoming.length ? '<button class="btn btn--secondary" id="ics">캘린더 내려받기 (.ics)</button>' : '')
   const logo = document.querySelector<HTMLImageElement>('#detail-content .detail-mark img')
-  // A mark that cannot be fetched gives way to the abbreviation tile.
-  logo?.addEventListener('error', () => {
-    logo.parentElement?.classList.remove('has-logo', 'wide', 'dark')
-    logo.remove()
-  })
+  // A mark that cannot be fetched leaves no empty tile behind.
+  logo?.addEventListener('error', () => logo.parentElement?.remove())
   $('ics')?.addEventListener('click', () => {
     const blob = new Blob([calendar(c, upcoming)], { type: 'text/calendar;charset=utf-8' }),
       url = URL.createObjectURL(blob)
