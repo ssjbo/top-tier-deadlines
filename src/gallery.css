@@ -1040,6 +1040,10 @@ html {
 #schedule #rows .conf-row .row-head .when[data-band="month"] {
   color: #eca800;
 }
+/* Sixty-day green matches the count of conferences open for submission. */
+#schedule #rows .conf-row .row-head .when[data-band="two-months"] {
+  color: #1d6a3a;
+}
 
 /* ---------- Reference zone: one choice for every date on the page, with that zone's current time ---------- */
 #calendar .mast .zone-bar {
