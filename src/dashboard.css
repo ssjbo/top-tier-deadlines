@@ -11,7 +11,7 @@
 .mast h1 {
   font-weight: 800;
 }
-/* The lab's own logo file sits above the title, with the university's signature beside it at the same height. */
+/* The university's signature and the lab's own logo sit above the title at the same height. */
 .mast-logos {
   display: flex;
   flex-wrap: wrap;
