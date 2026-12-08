@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { classify, timestamp } from './engine'
 import { parseEventDates, placeLabel } from './venues'
-import { addMonths, daysInMonth, koreaDate, monthRange } from '../src/month'
-import { DAY, deadlineDay, events } from '../src/time'
+import { addMonths, daysInMonth, monthRange } from '../src/month'
+import { DAY, deadlineDay, events, setZone, zoneDate, zoned } from '../src/time'
 import { homepage, meetingText } from '../src/meeting'
 import type { Conference, Round } from '../src/model'
 
@@ -34,9 +34,9 @@ const round: Round = {
 }
 describe('한국 시간 기준 월별 달력', () => {
   it('연말 AoE 마감을 새해 한국 날짜에 배치한다', () => {
-    expect(koreaDate(round.paper!.utc)).toBe('2027-01-01')
-    expect(koreaDate('2026-12-31T14:59:59Z')).toBe('2026-12-31')
-    expect(koreaDate('2026-12-31T15:00:00Z')).toBe('2027-01-01')
+    expect(zoneDate(round.paper!.utc)).toBe('2027-01-01')
+    expect(zoneDate('2026-12-31T14:59:59Z')).toBe('2026-12-31')
+    expect(zoneDate('2026-12-31T15:00:00Z')).toBe('2027-01-01')
   })
   it('현재 달과 모든 투고 마감 사이의 달을 이동할 수 있다', () => {
     const items = events(classify(conference, [round], '2026-06-01'))
@@ -44,6 +44,54 @@ describe('한국 시간 기준 월별 달력', () => {
     expect(monthRange([], '2027-02')).toEqual(['2027-02'])
     expect(addMonths('2027-01', -1)).toBe('2026-12')
     expect(daysInMonth('2028-02').at(-1)).toBe('2028-02-29')
+  })
+})
+describe('달력에 싣는 연도', () => {
+  const old = { ...round, year: 2024, paper: timestamp('2024-03-10 23:59:00', 'AoE'), abstract: null }
+  const entry = (rounds: Round[]) => events({ ...conference, rounds, estimates: [], status: '확정' })
+  const items = entry([old, round])
+  it('올해 1월보다 앞선 달은 싣지 않는다', () => {
+    const months = monthRange(items, '2026-12')
+    expect(months[0]).toBe('2026-01')
+    expect(months.at(-1)).toBe('2027-01')
+  })
+  it('해가 바뀌면 지난해를 빼고, 새 마감이 생긴 해까지 자동으로 늘어난다', () => {
+    const later = { ...round, year: 2028, paper: timestamp('2028-02-01 23:59:00', 'AoE'), abstract: null }
+    const months = monthRange(entry([old, round, later]), '2027-03')
+    expect(months[0]).toBe('2027-01')
+    expect(months.at(-1)).toBe('2028-02')
+  })
+})
+describe('기준 시각대', () => {
+  afterEach(() => setZone('kst'))
+  const paper = round.paper!
+  it('같은 마감을 한국 표준시, 협정 세계시, 학회 발표 시각으로 읽는다', () => {
+    expect(zoned(paper)).toBe('2027년 1월 1일 (금) 20:59')
+    setZone('utc')
+    expect(zoned(paper)).toBe('2027년 1월 1일 (금) 11:59 UTC')
+    expect(zoneDate(paper)).toBe('2027-01-01')
+    setZone('aoe')
+    expect(zoned(paper)).toBe('2026년 12월 31일 (목) 23:59 AoE')
+    expect(zoneDate(paper)).toBe('2026-12-31')
+    expect(zoned(round.abstract!)).toBe('2026년 12월 1일 (화) 12:00 UTC')
+  })
+  it('발표 시각대가 없는 시각은 학회 기준에서 AoE로 읽는다', () => {
+    setZone('aoe')
+    expect(zoned('2026-12-08T00:00:00Z')).toBe('2026년 12월 7일 (월) 12:00 AoE')
+    expect(zoneDate('2026-12-08T00:00:00Z')).toBe('2026-12-07')
+  })
+  it('D-day는 고른 시각대의 날짜로 센다', () => {
+    const now = Date.parse('2026-12-31T16:00:00Z')
+    expect(deadlineDay(paper, now).text).toBe('오늘')
+    setZone('utc')
+    expect(deadlineDay(paper, now).text).toBe('D-1')
+    setZone('aoe')
+    expect(deadlineDay(paper, now).text).toBe('오늘')
+    expect(deadlineDay('2026-12-31', Date.parse('2027-01-01T11:59:59Z')).text).toBe('오늘')
+  })
+  it('알 수 없는 값은 한국 표준시로 되돌린다', () => {
+    expect(setZone('mars')).toBe('kst')
+    expect(setZone(null)).toBe('kst')
   })
 })
 describe('회차별 개최 정보', () => {

@@ -1,10 +1,9 @@
-import { koreaDate } from './month'
 import { cardDates } from './card-dates'
 import { fieldTag } from './fields'
 import { html, tier } from './helpers'
 import { homepage } from './meeting'
 import { openAttrs } from './conference-row'
-import { deadlineDay, type Occurrence } from './time'
+import { deadlineDay, zoneDate, type Occurrence } from './time'
 import type { Entry } from './model'
 const paths = {
   home: 'M14 4h6v6m0-6L10 14M10 5H5v14h14v-5',
@@ -31,8 +30,8 @@ export function conferenceCard(
   const name = html(c.abbr) + (r ? ' ' + r.year : '')
   const dateRows = dates
     .map((d) => {
-      const due = deadlineDay(d.start, now)
-      const today = koreaDate(now)
+      const due = deadlineDay(d.stamp ?? d.start, now)
+      const today = zoneDate(now)
       let text = due.text
       if (d.kind === 'meeting' && d.start <= today)
         text = (d.end ?? d.start) >= today ? '개최 중' : '개최 지남'
@@ -65,7 +64,7 @@ export function conferenceCard(
     '<article class="conf-row conf-card" id="row-' +
     c.id +
     '" data-band="' +
-    deadlineDay(r?.paper?.utc, now).band +
+    deadlineDay(r?.paper, now).band +
     '"><header><button class="row-main" ' +
     attrs +
     '>' +

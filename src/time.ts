@@ -1,17 +1,42 @@
 import type { Entry, Round, Stamp } from './model'
 export const DAY = 86400000
-const KST_OFFSET = 9 * 3600000
-const koreaDayNumber = (instant: number) => Math.floor((instant + KST_OFFSET) / DAY)
-export const nextKoreaMidnight = (now: number) => (koreaDayNumber(now) + 1) * DAY - KST_OFFSET
+const HOUR = 3600000
+// The reference zone every date, D-day and calendar cell is read in. 'aoe' shows each deadline in the
+// zone its source published and reads everything else as Anywhere on Earth (UTC-12).
+export const zoneNames = {
+  kst: '한국 표준시 (KST, UTC+9)',
+  utc: '협정 세계시 (UTC)',
+  aoe: '학회 기준 (AoE / 원본)',
+}
+export type Zone = keyof typeof zoneNames
+let zone: Zone = 'kst'
+export const currentZone = () => zone
+export function setZone(next: string | null | undefined) {
+  zone = next && Object.hasOwn(zoneNames, next) ? (next as Zone) : 'kst'
+  return zone
+}
+export type Moment = Stamp | number | string
+const isStamp = (m: unknown): m is Stamp => typeof m === 'object' && m !== null
+const stampOffset = (s: Stamp) => Date.parse(s.local.replace(' ', 'T') + 'Z') - Date.parse(s.utc)
+export const zoneOffset = (s?: Moment | null) =>
+  zone === 'kst' ? 9 * HOUR : zone === 'utc' ? 0 : isStamp(s) ? stampOffset(s) : -12 * HOUR
+export const zoneLabel = (s?: Moment | null) =>
+  zone === 'kst' ? 'KST' : zone === 'utc' ? 'UTC' : isStamp(s) ? s.zone : 'AoE'
+const instantOf = (m: Moment) => (isStamp(m) ? Date.parse(m.utc) : typeof m === 'number' ? m : Date.parse(m))
+const dayNumber = (instant: number, offset: number) => Math.floor((instant + offset) / DAY)
+export const zoneDate = (m: Moment) => new Date(instantOf(m) + zoneOffset(m)).toISOString().slice(0, 10)
+export const nextMidnight = (now: number) => (dayNumber(now, zoneOffset()) + 1) * DAY - zoneOffset()
 
-export function deadlineDay(target: number | string | undefined, now: number) {
-  // A date without a published time stays current for its entire Korean calendar day.
-  let instant = target
-  if (typeof target === 'string')
-    instant = Date.parse(target.length === 10 ? target + 'T23:59:59.999+09:00' : target)
+export function deadlineDay(target: Moment | null | undefined, now: number) {
+  // A date without a published time stays current for its entire calendar day in the reference zone.
+  const offset = zoneOffset(target)
+  let instant: number | undefined
+  if (typeof target === 'string' && target.length === 10)
+    instant = Date.parse(target + 'T23:59:59.999Z') - offset
+  else if (target != null) instant = instantOf(target)
   if (typeof instant !== 'number' || !Number.isFinite(instant))
     return { band: 'inactive', text: '미정' } as const
-  const days = koreaDayNumber(instant) - koreaDayNumber(now)
+  const days = dayNumber(instant, offset) - dayNumber(now, offset)
   if (instant < now) return { band: 'inactive', text: days === 0 ? '마감됨' : 'D+' + Math.abs(days) } as const
   const band = days <= 7 ? 'week' : days <= 30 ? 'month' : days <= 60 ? 'two-months' : 'later'
   return { band, text: days === 0 ? '오늘' : 'D-' + days } as const
@@ -38,8 +63,9 @@ export function remaining(ms: number, clock = false, now = Date.now()) {
   return h + '시간 ' + m + '분'
 }
 const formatters = new Map<string, Intl.DateTimeFormat>()
-export const kst = (
-  time: string | number,
+// A time in the reference zone. Outside Korean time it carries its zone, since zones can differ per deadline.
+export const zoned = (
+  time: Moment,
   options: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'long',
@@ -49,14 +75,15 @@ export const kst = (
     minute: '2-digit',
     hourCycle: 'h23',
   },
+  tagged = zone !== 'kst',
 ) => {
   const key = JSON.stringify(options)
   let formatter = formatters.get(key)
   if (!formatter) {
-    formatter = new Intl.DateTimeFormat('ko-KR', { ...options, timeZone: 'Asia/Seoul' })
+    formatter = new Intl.DateTimeFormat('ko-KR', { ...options, timeZone: 'UTC' })
     formatters.set(key, formatter)
   }
-  return formatter.format(new Date(time))
+  return formatter.format(new Date(instantOf(time) + zoneOffset(time))) + (tagged ? ' ' + zoneLabel(time) : '')
 }
 export function events(c: Entry): Occurrence[] {
   return [false, true]
@@ -78,11 +105,11 @@ export function displayedOccurrence(items: Occurrence[], now: number, announced 
     (announced ? undefined : items.findLast((o) => !o.estimated))
   )
 }
-export function twoMonthsFrom(now: number) {
-  const d = new Date(now + 9 * 3600000),
+export function twoMonthsFrom(now: number, offset = zoneOffset()) {
+  const d = new Date(now + offset),
     y = d.getUTCFullYear(),
     m = d.getUTCMonth() + 2
-  return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) - 9 * 3600000
+  return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) - offset
 }
 export const groupNames = [
   '이번 주',
@@ -97,10 +124,10 @@ export function group(o: Occurrence | undefined, now: number) {
   if (!o) return 6
   if (o.t < now) return 5
   if (o.estimated) return 4
-  const { band } = deadlineDay(o.t, now)
+  const { band } = deadlineDay(o.stamp, now)
   if (band === 'week') return 0
   if (band === 'month') return 1
-  if (o.t < twoMonthsFrom(now)) return 2
+  if (o.t < twoMonthsFrom(now, zoneOffset(o.stamp))) return 2
   return 3
 }
 export function calendar(c: Entry, items: Occurrence[], now = new Date()) {

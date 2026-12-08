@@ -2,14 +2,14 @@ import { fieldTag } from './fields'
 import { updateWorld } from './world'
 import type { Entry } from './model'
 import { $, html, tier } from './helpers'
-import { type Occurrence, deadlineDay, kindName, kst, DAY } from './time'
-import { addMonths, dayName, daysInMonth, koreaDate, monthName, monthRange } from './month'
+import { type Occurrence, currentZone, deadlineDay, kindName, zoneDate, zoned, DAY } from './time'
+import { addMonths, dayName, daysInMonth, monthName, monthRange } from './month'
 import { homeLink, openAttrs } from './conference-row'
 import { dueChip } from './paper-deadline'
 import { meetingText } from './meeting'
 
 let conferences: Entry[] = []
-const today = () => koreaDate(Date.now())
+const today = () => zoneDate(Date.now())
 let month = today().slice(0, 7),
   cursor = today(),
   selectedDay = ''
@@ -23,7 +23,7 @@ const label = (o: Occurrence) => kindName(o.kind) + ' ' + (o.estimated ? '예상
 const byTime = (a: Occurrence, b: Occurrence) =>
   a.t - b.t || a.c.abbr.localeCompare(b.c.abbr) || a.kind.localeCompare(b.kind)
 function listItem(o: Occurrence) {
-  const date = kst(o.t, {
+  const date = zoned(o.stamp, {
     day: 'numeric',
     weekday: 'short',
     hour: '2-digit',
@@ -43,7 +43,7 @@ function listItem(o: Occurrence) {
     '">' +
     label(o) +
     '</span>' +
-    dueChip(o.t, Date.now(), o.estimated, '', o.kind) +
+    dueChip(o.stamp, Date.now(), o.estimated, '', o.kind) +
     '</div><div class="agenda-item-title"><button ' +
     openAttrs(o.c, o.r, o.estimated) +
     '>' +
@@ -85,11 +85,11 @@ function paint() {
   const days = daysInMonth(month),
     weekday = new Date(days[0] + 'T00:00:00Z').getUTCDay()
   const items = filtered
-    .filter((o) => koreaDate(o.t).slice(0, 7) === month && (estimated.checked || !o.estimated))
+    .filter((o) => zoneDate(o.stamp).slice(0, 7) === month && (estimated.checked || !o.estimated))
     .sort(byTime)
   byDay = new Map()
   for (const o of items) {
-    const day = koreaDate(o.t)
+    const day = zoneDate(o.stamp)
     const group = byDay.get(day) ?? []
     group.push(o)
     byDay.set(day, group)
@@ -101,7 +101,11 @@ function paint() {
   picker.value = month
   $<HTMLButtonElement>('prev-month').disabled = month === available[0]
   $<HTMLButtonElement>('next-month').disabled = month === available.at(-1)
-  $('month-total').innerHTML = '<b>마감 ' + items.length + '건</b> <span>한국 시간</span>'
+  $('month-total').innerHTML = '<b>마감 ' +
+    items.length +
+    '건</b> <span>' +
+    { kst: '한국 시간', utc: '협정 세계시', aoe: '학회 발표 날짜' }[currentZone()] +
+    '</span>'
   const now = Date.now()
   const mobile = window.matchMedia('(max-width: 639px)').matches
   const chipLimit = mobile ? 0 : window.innerWidth < 1100 ? 4 : 5
@@ -115,7 +119,7 @@ function paint() {
         const chips = values
           .slice(0, chipLimit)
           .map((o) => {
-            const d = deadlineDay(o.t, now),
+            const d = deadlineDay(o.stamp, now),
               name = o.c.abbr + ' T' + o.c.tier
             return (
               '<span class="day-chip ' +
@@ -156,7 +160,7 @@ function paint() {
           chips +
           (values.length
             ? '<span class="mobile-day-count"><i data-band="' +
-              deadlineDay(values.at(-1)!.t, now).band +
+              deadlineDay(values.at(-1)!.stamp, now).band +
               '"></i>' +
               values.length +
               '건</span>'

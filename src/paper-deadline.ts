@@ -1,7 +1,7 @@
-import { deadlineDay, kindName } from './time'
+import { deadlineDay, kindName, type Moment } from './time'
 
 export function dueChip(
-  target: string | number | undefined,
+  target: Moment | null | undefined,
   now: number,
   predicted = false,
   extra = '',

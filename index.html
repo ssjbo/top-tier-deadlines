@@ -46,9 +46,18 @@
               <img class="lab-logo" src="/lamda.png" width="480" height="155" alt="LAMDA Lab" />
               <p class="eyebrow">Top-tier CS Conferences · 2026–2027</p>
               <h1 id="agenda-title">Top-Tier 학회 일정</h1>
-              <p class="mast-sub">컴퓨터과학 탑티어 학회 194곳의 투고 마감, D-day, 개최지를 한국 시간으로 봅니다.</p>
+              <p class="mast-sub">컴퓨터과학 탑티어 학회 194곳의 투고 마감, D-day, 개최지를 한곳에서 봅니다.</p>
             </div>
             <div id="next-face" class="next-strip" aria-live="off">다음 마감을 불러오는 중입니다.</div>
+            <div class="zone-bar">
+              <label for="zone">기준 시각대</label>
+              <select id="zone">
+                <option value="kst">한국 표준시 (KST, UTC+9)</option>
+                <option value="utc">협정 세계시 (UTC)</option>
+                <option value="aoe">학회 기준 (AoE / 원본)</option>
+              </select>
+              <span class="zone-now">현재 <time id="zone-now"></time></span>
+            </div>
           </header>
           <div class="summary-tiles" role="group" aria-label="학회 집계로 필터">
             <button type="button" data-scope="all" aria-pressed="false">

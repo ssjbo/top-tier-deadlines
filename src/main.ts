@@ -1,3 +1,4 @@
+import { chooseZone } from "./zone-choice";
 import {
   setupPresentation,
   tileMatches,
@@ -9,14 +10,15 @@ import { cardDates, downloadIcs, milestoneCalendar } from "./card-dates";
 import type { Entry, Snapshot, Change } from "./model";
 import { latestCollection, collectionDelay, type Collection } from "./health";
 import {
+  currentZone,
   deadlineDay,
   displayedOccurrence,
-  nextKoreaMidnight,
+  nextMidnight,
   events,
   group,
   groupNames,
   kindName,
-  kst,
+  zoned,
   remaining,
   type Occurrence,
 } from "./time";
@@ -34,7 +36,8 @@ import {
 } from "./details";
 const input = $<HTMLInputElement>("q"),
   field = $<HTMLSelectElement>("field"),
-  sort = $<HTMLSelectElement>("sort");
+  sort = $<HTMLSelectElement>("sort"),
+  zoneSelect = $<HTMLSelectElement>("zone");
 const params = new URLSearchParams(location.search);
 let snapshot: Snapshot | null = null,
   changes: Change[] = [],
@@ -79,7 +82,7 @@ function toggle(key: string) {
 }
 function reset() {
   for (const k of [...params.keys()])
-    if (!["tab", "view"].includes(k)) params.delete(k);
+    if (!["tab", "view", "tz"].includes(k)) params.delete(k);
   setFilter("q", "");
 }
 let noteTimer = 0;
@@ -104,7 +107,7 @@ function controls() {
   for (const k of ["ai", "stars"])
     $(k).setAttribute("aria-pressed", String(params.get(k) === "1"));
   $("clear").hidden = ![...params.keys()].some(
-    (k) => !["tab", "view"].includes(k),
+    (k) => !["tab", "view", "tz"].includes(k),
   );
   presentation.sync();
 }
@@ -116,7 +119,7 @@ const occurrenceKey = (o: Occurrence) =>
 function paintNext(all: Occurrence[], now = Date.now()) {
   const confirmed = all.filter((o) => !o.estimated);
   const week = confirmed.filter(
-    (o) => o.kind === "paper" && deadlineDay(o.t, now).band === "week",
+    (o) => o.kind === "paper" && deadlineDay(o.stamp, now).band === "week",
   );
   const first = confirmed[0] ?? all[0];
   nextItems = week.length ? week : first ? [first] : [];
@@ -152,7 +155,7 @@ function paintNext(all: Occurrence[], now = Date.now()) {
       '<time datetime="' +
       shown.stamp.utc +
       '">' +
-      kst(shown.t) +
+      zoned(shown.stamp) +
       "</time>" +
       (nextItems.length > 1
         ? '<small class="face-count">7일 이내 ' +
@@ -291,7 +294,7 @@ function render() {
     previousList = listMarkup;
   }
   nextDeadlineChange = Math.min(
-    nextKoreaMidnight(now),
+    nextMidnight(now),
     ...upcoming.map((o) => o.t + 1),
   );
   nextRender = Math.min(nextDeadlineChange, now + 60000);
@@ -326,9 +329,9 @@ function paintHealth() {
     '　<time datetime="' +
     html(checkedAt) +
     '">' +
-    kst(checkedAt) +
+    zoned(checkedAt) +
     "</time>";
-  $("browser-checked").textContent = "브라우저 확인　" + kst(lastSync);
+  $("browser-checked").textContent = "브라우저 확인　" + zoned(lastSync);
   const hours = collectionDelay(lastRun?.time ?? snapshot.collectedAt);
   const delay = $("collection-delay");
   const status =
@@ -349,7 +352,32 @@ function tick() {
   for (const el of document.querySelectorAll<HTMLElement>("[data-clock]"))
     el.textContent =
       remaining(Number(el.dataset.clock) - Date.now(), true) + " 남음";
+  const clock = zoned(Date.now(), nowFormat, true);
+  if ($("zone-now").textContent !== clock) $("zone-now").textContent = clock;
 }
+const nowFormat: Intl.DateTimeFormatOptions = {
+  month: "long",
+  day: "numeric",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+};
+// Changing the reference zone moves dates between days and months, so the calendar's range is rebuilt too.
+zoneSelect.value = currentZone();
+zoneSelect.onchange = () => {
+  const zone = chooseZone(zoneSelect.value);
+  months = monthRange([...stamps.values()].flat());
+  setFilter("tz", zone === "kst" ? "" : zone);
+  paintHealth();
+  if (snapshot)
+    refreshDetails(
+      snapshot.conferences,
+      changes,
+      snapshot.collectedAt,
+      lastCollection,
+    );
+};
 document.addEventListener("click", (e) => {
   const btn = (e.target as Element).closest<HTMLButtonElement>("button");
   if (!btn) {

@@ -3,7 +3,7 @@ import { $, html, tier } from './helpers'
 import { homeLink, openAttrs } from './conference-row'
 import { byHost, hostEditions, type HostEdition } from './host-groups'
 import { dueChip } from './paper-deadline'
-import { kst, type Occurrence } from './time'
+import { zoned, type Occurrence } from './time'
 import type { Entry } from './model'
 import { meetingText } from './meeting'
 const names = new Intl.DisplayNames('ko', { type: 'region' })
@@ -64,8 +64,8 @@ function conferencePanelRows(rows: HostEdition[]) {
             '<p>' +
             (editions.length > 1 ? r!.year + '년 ' + r!.slot + '차 ' : '') +
             '논문 마감 ' +
-            (due ? kst(due.utc) + ' ' : '') +
-            dueChip(due?.utc, now) +
+            (due ? zoned(due) + ' ' : '') +
+            dueChip(due, now) +
             '</p>'
           )
         })

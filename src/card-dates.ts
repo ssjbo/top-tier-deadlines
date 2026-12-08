@@ -1,10 +1,11 @@
-import type { Entry, Round } from './model'
-import { kst, serializeCalendar, DAY } from './time'
+import type { Entry, Round, Stamp } from './model'
+import { zoned, serializeCalendar, DAY } from './time'
 import { meetingDates } from './meeting'
 export interface CardDate {
   kind: string
   title: string
   start: string
+  stamp?: Stamp
   end?: string
   dateOnly?: boolean
   label: string
@@ -24,7 +25,7 @@ export function cardDates(r: Round | undefined, estimated: boolean): CardDate[] 
       const start = s.local.slice(0, 10)
       list.push({ kind: key, title, start, dateOnly: true, label: publishedDay(start) })
     } else
-      list.push({ kind: key, title: (estimated ? '예상 ' : '') + title, start: s.utc, label: kst(s.utc) })
+      list.push({ kind: key, title: (estimated ? '예상 ' : '') + title, start: s.utc, stamp: s, label: zoned(s) })
   }
   if (r.eventStart)
     list.push({

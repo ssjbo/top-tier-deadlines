@@ -1,7 +1,7 @@
 import { publishedDay } from './card-dates'
 import { fieldTag } from './fields'
 import type { Entry, Change } from './model'
-import { DAY, calendar, events, kst, kindName } from './time'
+import { DAY, calendar, currentZone, events, zoned, kindName } from './time'
 import { homeLink } from './conference-row'
 import { dueChip } from './paper-deadline'
 import { meetingText } from './meeting'
@@ -14,7 +14,7 @@ let active = '',
 export function changeText(c: Entry, ch: Change) {
   const val = (s: Change['after']) =>
     s
-      ? kst(s.utc, { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      ? zoned(s, { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
       : ''
   const head = c.abbr + ' ' + kindName(ch.kind) + ' 마감'
   if (!ch.before) return head + '이 ' + val(ch.after) + '에 추가됐습니다.'
@@ -38,7 +38,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
             ? '<time datetime="' +
               html(v.utc) +
               '">' +
-              kst(v.utc) +
+              zoned(v) +
               '</time><small>' +
               html(v.local) +
               ' ' +
@@ -57,10 +57,10 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
           (r.label ? '<p>' + html(r.label) + '</p>' : '') +
           '<dl><dt>초록 마감</dt><dd>' +
           stamp(r.abstract) +
-          (r.abstract ? dueChip(r.abstract.utc, now, expected, '', 'abstract') : '') +
+          (r.abstract ? dueChip(r.abstract, now, expected, '', 'abstract') : '') +
           '</dd><dt>논문 마감</dt><dd>' +
           stamp(r.paper) +
-          dueChip(r.paper?.utc, now, expected) +
+          dueChip(r.paper, now, expected) +
           '</dd>' +
           (['notification', 'cameraReady'] as const)
             .map((key) =>
@@ -107,7 +107,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
     html(c.name) +
     '</p>' +
     tier(c.tier) +
-    dueChip(displayed?.paper?.utc, now, expected) +
+    dueChip(displayed?.paper, now, expected) +
     (c.ai45 ? '　AI 45종' : '') +
     section(
       '개최 정보',
@@ -131,7 +131,9 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
       upcoming.length
         ? '<p class="detail-clock" data-clock="' +
             upcoming[0].t +
-            '"></p><p>한국 시간 기준' +
+            '"></p><p>' +
+            { kst: '한국 시간', utc: '협정 세계시', aoe: '학회 발표 시각' }[currentZone()] +
+            ' 기준' +
             (upcoming[0].estimated ? ' (작년 기준 예상)' : '') +
             '</p>'
         : '<p>' + (past.length ? '확인된 다음 마감이 없습니다.' : '등록된 마감 자료가 없습니다.') + '</p>',
@@ -150,7 +152,7 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
                 '<p>' +
                 html(changeText(c, ch)) +
                 '<small>' +
-                kst(ch.at) +
+                zoned(ch.at) +
                 '　' +
                 link(ch.source, '근거 자료') +
                 '</small></p>',
@@ -162,9 +164,9 @@ export function showDetails(c: Entry, history: Change[], at: string, lastCheck =
       '자료 출처',
       link(c.url, '학회 공식 사이트') +
         '<p>마지막 성공 수집　' +
-        (lastCheck ? kst(lastCheck) : '확인할 수 없음') +
+        (lastCheck ? zoned(lastCheck) : '확인할 수 없음') +
         '<br>자료 스냅샷　' +
-        kst(at) +
+        zoned(at) +
         '</p>',
     ) +
     (upcoming.length ? '<button class="btn btn--secondary" id="ics">캘린더 내려받기 (.ics)</button>' : '')

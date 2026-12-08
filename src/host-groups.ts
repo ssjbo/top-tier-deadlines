@@ -1,6 +1,5 @@
 import type { Entry, Round } from './model'
-import { displayedOccurrence, type Occurrence } from './time'
-import { koreaDate } from './month'
+import { displayedOccurrence, zoneDate, type Occurrence } from './time'
 export type HostEdition = { c: Entry; r?: Round; estimated: boolean }
 export function hostEditions(entries: Entry[], occurrences: Occurrence[], month: string) {
   const byConference = new Map<string, Occurrence[]>()
@@ -16,7 +15,7 @@ export function hostEditions(entries: Entry[], occurrences: Occurrence[], month:
     if (month) {
       const seen = new Set<Round>()
       for (const o of items)
-        if (koreaDate(o.t).startsWith(month) && !seen.has(o.r)) {
+        if (zoneDate(o.stamp).startsWith(month) && !seen.has(o.r)) {
           seen.add(o.r)
           editions.push({ c, r: o.r, estimated: o.estimated })
         }

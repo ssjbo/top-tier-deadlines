@@ -13,7 +13,7 @@ export function tileMatches(
 ) {
   if (scope === "all") return true;
   if (scope === "open") return !!o && !o.estimated && o.t >= now;
-  const { band } = deadlineDay(o?.r.paper?.utc, now);
+  const { band } = deadlineDay(o?.r.paper, now);
   return band === "week" || (scope === "month" && band === "month");
 }
 export function setupPresentation(
