@@ -217,7 +217,7 @@ function render() {
   ) as Scope;
   const query = (params.get("q") ?? "").trim().toLowerCase(),
     tiers = params.get("tier") ?? "";
-  // The search box narrows the list, the map and the next-deadline strip; the calendar keeps every other filter but not the search.
+  // The search box narrows the list and the next-deadline strip; the calendar keeps every other filter but not the search, and the map always shows every conference.
   const unsearched = snapshot.conferences.filter(
     (c) =>
       tileMatches(displayed.get(c.id), scope, now) &&
@@ -242,12 +242,15 @@ function render() {
     rows.push({ c, o: chosen, g: group(chosen, now) });
   }
   all.sort((a, b) => a.t - b.t);
+  const everything = snapshot.conferences
+    .flatMap((c) => stamps.get(c.id)!)
+    .sort((a, b) => a.t - b.t);
   const upcoming = all.filter((o) => o.t >= now);
   paintNext(upcoming, now);
   updateAgenda(
-    all,
+    everything,
     months,
-    entries,
+    snapshot.conferences,
     query
       ? unsearched
           .flatMap((c) => stamps.get(c.id)!)

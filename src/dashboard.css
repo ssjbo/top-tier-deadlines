@@ -11,16 +11,34 @@
 .mast h1 {
   font-weight: 800;
 }
-/* The lab's own logo file sits above the title. */
+/* The lab's own logo file sits above the title, with the university's mark, loaded from its own site, beside it. */
+.mast-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  margin: 14px 0 12px;
+}
 .mast .lab-logo {
   display: block;
   height: 56px;
   width: auto;
-  margin: 14px auto 12px;
+}
+.mast .school-logo {
+  display: block;
+  height: 44px;
+  width: auto;
 }
 @media (max-width: 640px) {
+  .mast-logos {
+    gap: 6px 16px;
+  }
   .mast .lab-logo {
     height: 42px;
+  }
+  .mast .school-logo {
+    height: 34px;
   }
 }
 .summary-tiles {

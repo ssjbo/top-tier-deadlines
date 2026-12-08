@@ -297,32 +297,27 @@ select:focus-visible {
   display: grid;
   flex: none;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: white;
-  box-shadow: inset 0 0 0 1px #e2e2e2;
-}
-.detail-mark.dark {
-  background: #1c1c1c;
-  box-shadow: none;
+  width: 52px;
+  height: 52px;
 }
 .detail-mark.wide {
   width: auto;
-  max-width: 188px;
-  padding-inline: 12px;
+  max-width: 180px;
+}
+/* Marks drawn in white for a dark page bar are shown in black here. */
+.detail-mark.dark img {
+  filter: brightness(0);
 }
 .detail-mark img {
   display: block;
-  width: 38px;
-  height: 38px;
+  width: 52px;
+  height: 52px;
   object-fit: contain;
 }
 .detail-mark.wide img {
   width: auto;
-  max-width: 164px;
-  height: 36px;
+  max-width: 180px;
+  height: 44px;
 }
 #detail h2 {
   margin: 0;
