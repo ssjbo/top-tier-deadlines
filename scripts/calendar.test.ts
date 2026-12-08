@@ -65,19 +65,21 @@ describe('달력에 싣는 연도', () => {
 describe('기준 시각대', () => {
   afterEach(() => setZone('kst'))
   const paper = round.paper!
+  // Node versions differ on whether the Korean weekday is wrapped in brackets.
+  const shown = (...args: Parameters<typeof zoned>) => zoned(...args).replace(/[()]/g, '')
   it('같은 마감을 한국 표준시, 협정 세계시, 학회 발표 시각으로 읽는다', () => {
-    expect(zoned(paper)).toBe('2027년 1월 1일 (금) 20:59')
+    expect(shown(paper)).toBe('2027년 1월 1일 금 20:59')
     setZone('utc')
-    expect(zoned(paper)).toBe('2027년 1월 1일 (금) 11:59 UTC')
+    expect(shown(paper)).toBe('2027년 1월 1일 금 11:59 UTC')
     expect(zoneDate(paper)).toBe('2027-01-01')
     setZone('aoe')
-    expect(zoned(paper)).toBe('2026년 12월 31일 (목) 23:59 AoE')
+    expect(shown(paper)).toBe('2026년 12월 31일 목 23:59 AoE')
     expect(zoneDate(paper)).toBe('2026-12-31')
-    expect(zoned(round.abstract!)).toBe('2026년 12월 1일 (화) 12:00 UTC')
+    expect(shown(round.abstract!)).toBe('2026년 12월 1일 화 12:00 UTC')
   })
   it('발표 시각대가 없는 시각은 학회 기준에서 AoE로 읽는다', () => {
     setZone('aoe')
-    expect(zoned('2026-12-08T00:00:00Z')).toBe('2026년 12월 7일 (월) 12:00 AoE')
+    expect(shown('2026-12-08T00:00:00Z')).toBe('2026년 12월 7일 월 12:00 AoE')
     expect(zoneDate('2026-12-08T00:00:00Z')).toBe('2026-12-07')
   })
   it('D-day는 고른 시각대의 날짜로 센다', () => {
