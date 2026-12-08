@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-08T15:00:19.601Z",
+  "collectedAt": "2026-12-08T18:25:33.499Z",
   "conferences": [
     {
       "id": "S001",
@@ -1434,6 +1434,7 @@
       ],
       "url": "https://iccv.thecvf.com/Conferences/2027",
       "aliases": [],
+      "every": 2,
       "rounds": [
         {
           "year": 2025,
@@ -1472,31 +1473,40 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "지남",
-      "announced": {
-        "year": 2027,
-        "slot": 1,
-        "label": "",
-        "paper": null,
-        "abstract": null,
-        "url": "https://iccv.thecvf.com/Conferences/2027",
-        "event": "October 2-8, 2027",
-        "place": "Hong Kong, China",
-        "eventStart": "2027-10-02",
-        "eventEnd": "2027-10-08",
-        "placeKo": "중국 홍콩",
-        "hosts": [
-          {
-            "code": "HK",
-            "city": "홍콩",
-            "lon": 114.1747,
-            "lat": 22.2783
-          }
-        ],
-        "meetingSource": "https://iccv.thecvf.com/Conferences/2027",
-        "source": "https://iccv.thecvf.com/Conferences/2027"
-      }
+      "estimates": [
+        {
+          "year": 2027,
+          "slot": 1,
+          "label": "",
+          "paper": {
+            "utc": "2027-03-08T09:59:59.000Z",
+            "local": "2027-03-08 09:59:59",
+            "zone": "UTC+0"
+          },
+          "abstract": {
+            "utc": "2027-03-04T09:59:59.000Z",
+            "local": "2027-03-04 09:59:59",
+            "zone": "UTC+0"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/iccv.yml",
+          "url": "https://iccv.thecvf.com/Conferences/2027",
+          "event": "October 2-8, 2027",
+          "place": "Hong Kong, China",
+          "eventStart": "2027-10-02",
+          "eventEnd": "2027-10-08",
+          "placeKo": "중국 홍콩",
+          "hosts": [
+            {
+              "code": "HK",
+              "city": "홍콩",
+              "lon": 114.1747,
+              "lat": 22.2783
+            }
+          ],
+          "meetingSource": "https://iccv.thecvf.com/Conferences/2027"
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S014",
@@ -6056,6 +6066,7 @@
       ],
       "url": "https://eccv.ecva.net/",
       "aliases": [],
+      "every": 2,
       "rounds": [
         {
           "year": 2026,
@@ -6168,17 +6179,17 @@
       ],
       "estimates": [
         {
-          "year": 2027,
+          "year": 2028,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-03-05T22:00:00.000Z",
-            "local": "2027-03-05 14:00:00",
+            "utc": "2028-03-05T22:00:00.000Z",
+            "local": "2028-03-05 14:00:00",
             "zone": "UTC-8"
           },
           "abstract": {
-            "utc": "2027-02-26T22:00:00.000Z",
-            "local": "2027-02-26 14:00:00",
+            "utc": "2028-02-26T22:00:00.000Z",
+            "local": "2028-02-26 14:00:00",
             "zone": "UTC-8"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/eccv.yml",
@@ -6191,12 +6202,12 @@
           "hosts": []
         },
         {
-          "year": 2027,
+          "year": 2028,
           "slot": 2,
           "label": "Workshop Proposal Submission",
           "paper": {
-            "utc": "2027-02-28T11:59:59.000Z",
-            "local": "2027-02-27 23:59:59",
+            "utc": "2028-02-28T11:59:59.000Z",
+            "local": "2028-02-27 23:59:59",
             "zone": "AoE"
           },
           "abstract": null,
@@ -6210,12 +6221,12 @@
           "hosts": []
         },
         {
-          "year": 2027,
+          "year": 2028,
           "slot": 3,
           "label": "Paper Submission",
           "paper": {
-            "utc": "2027-03-05T22:00:00.000Z",
-            "local": "2027-03-05 22:00:00",
+            "utc": "2028-03-05T22:00:00.000Z",
+            "local": "2028-03-05 22:00:00",
             "zone": "UTC"
           },
           "abstract": null,
@@ -6229,12 +6240,12 @@
           "hosts": []
         },
         {
-          "year": 2027,
+          "year": 2028,
           "slot": 4,
           "label": "AI Art Submission",
           "paper": {
-            "utc": "2027-06-15T11:59:59.000Z",
-            "local": "2027-06-14 23:59:59",
+            "utc": "2028-06-15T11:59:59.000Z",
+            "local": "2028-06-14 23:59:59",
             "zone": "AoE"
           },
           "abstract": null,
@@ -7934,6 +7945,7 @@
       ],
       "url": "https://2027.naacl.org/",
       "aliases": [],
+      "every": 0,
       "rounds": [
         {
           "year": 2027,
@@ -10906,6 +10918,7 @@
       ],
       "url": "https://accv2026.org/",
       "aliases": [],
+      "every": 2,
       "rounds": [
         {
           "year": 2026,
@@ -10946,17 +10959,17 @@
       ],
       "estimates": [
         {
-          "year": 2027,
+          "year": 2028,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-07-05T23:59:59.000Z",
-            "local": "2027-07-05 23:59:59",
+            "utc": "2028-07-05T23:59:59.000Z",
+            "local": "2028-07-05 23:59:59",
             "zone": "UTC+0"
           },
           "abstract": {
-            "utc": "2027-07-03T23:59:59.000Z",
-            "local": "2027-07-03 23:59:59",
+            "utc": "2028-07-03T23:59:59.000Z",
+            "local": "2028-07-03 23:59:59",
             "zone": "UTC+0"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/accv.yml",
@@ -11913,6 +11926,7 @@
       ],
       "url": "https://2027.coling-iccl.org/",
       "aliases": [],
+      "every": 0,
       "rounds": [
         {
           "year": 2027,
@@ -12289,6 +12303,7 @@
       ],
       "url": "https://2027.eacl.org/",
       "aliases": [],
+      "every": 0,
       "rounds": [
         {
           "year": 2026,
@@ -12401,47 +12416,8 @@
           ]
         }
       ],
-      "estimates": [
-        {
-          "year": 2028,
-          "slot": 1,
-          "label": "ARR Submission",
-          "paper": {
-            "utc": "2027-08-04T11:59:59.000Z",
-            "local": "2027-08-03 23:59:59",
-            "zone": "UTC-12"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/eacl.yml",
-          "url": "https://2027.eacl.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
-        },
-        {
-          "year": 2028,
-          "slot": 2,
-          "label": "EACL commitment after ARR meta-reviews; reviewed papers only",
-          "paper": {
-            "utc": "2027-10-12T11:59:59.000Z",
-            "local": "2027-10-11 23:59:59",
-            "zone": "UTC-12"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/eacl.yml",
-          "url": "https://2027.eacl.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
-        }
-      ],
-      "status": "예상"
+      "estimates": [],
+      "status": "지남"
     },
     {
       "id": "S098",
@@ -20101,6 +20077,7 @@
       ],
       "url": "https://www.elra.info/elra-events/lrec/",
       "aliases": [],
+      "every": 2,
       "rounds": [
         {
           "year": 2026,
@@ -20141,8 +20118,28 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "지남"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "Paper Submission",
+          "paper": {
+            "utc": "2027-10-25T11:59:59.000Z",
+            "local": "2027-10-24 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": null,
+          "source": "https://github.com/huggingface/ai-deadlines/blob/main/src/data/conferences/lrec.yml",
+          "url": "https://www.elra.info/elra-events/lrec/",
+          "event": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "place": "",
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S173",
