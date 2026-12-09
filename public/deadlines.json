@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-09T03:00:20.506Z",
+  "collectedAt": "2026-12-09T15:00:18.724Z",
   "conferences": [
     {
       "id": "S001",
@@ -17233,8 +17233,32 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "",
+          "paper": {
+            "utc": "2027-12-09T11:59:59.000Z",
+            "local": "2027-12-08 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-12-02T11:59:59.000Z",
+            "local": "2027-12-01 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/ccgrid.yml",
+          "url": "https://hpcclab.org/ccgrid27/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S142",
