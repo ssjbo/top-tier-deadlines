@@ -34,10 +34,9 @@ export async function checkHealth(browser: Browser, local: string) {
   await page.waitForFunction(() => document.querySelector<HTMLElement>('#collection-delay')?.hidden)
   online = false
   await page.reload()
-  await status.waitFor()
-  assert.match(await status.innerText(), /기록을 확인할 수 없/)
-  // The fresh run cached by the browser is still used, so no delay is claimed.
-  assert.doesNotMatch(await status.innerText(), /시간 전/)
+  // The fresh run cached by the browser is still used, so an unreachable API raises no warning.
+  await page.waitForFunction(() => /마지막/.test(document.querySelector('#checked')?.textContent ?? ''))
+  assert.equal(await status.isHidden(), true)
   await page.evaluate(() => localStorage.clear())
   await page.reload()
   await page.waitForFunction(() =>
