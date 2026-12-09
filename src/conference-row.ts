@@ -4,6 +4,7 @@ import { html, tier } from './helpers'
 import { deadlineDay, zoned, type Occurrence } from './time'
 import { dueChip } from './paper-deadline'
 import { homepage, meetingText } from './meeting'
+import { icon } from './icons'
 export function homeLink(c: Entry, r?: Round, estimated = false) {
   const url = homepage(c, r, estimated)
   return url
@@ -52,7 +53,9 @@ export function conferenceRow(
       ? [
           '<span class="fact-' +
             k +
-            '"><b>' +
+            '">' +
+            icon(k) +
+            '<b>' +
             (k === 'paper' ? '논문 마감' : '초록 마감') +
             '</b> ' +
             (estimated ? '예상 ' : '') +
@@ -104,6 +107,7 @@ export function conferenceRow(
     '</p><div class="row-facts">' +
     dates.join('') +
     '<span class="fact-meeting">' +
+    icon('pin') +
     (meeting === '개최 정보 미정' ? '' : '<b>개최</b> ') +
     html(meeting) +
     '</span>' +

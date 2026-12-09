@@ -670,6 +670,15 @@ main > section,
   font: 400 12px/1.2 var(--t-sans);
   color: var(--g-muted);
 }
+/* Each fact opens with a small line icon, so the three are told apart before their labels are read. */
+#schedule #rows .conf-row:not(.conf-card) .row-facts > span > svg {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  color: var(--g-ink);
+}
 #schedule #rows .conf-row:not(.conf-card) .home-link {
   margin-left: auto;
 }
