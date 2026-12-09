@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-08T18:25:33.499Z",
+  "collectedAt": "2026-12-09T03:00:20.506Z",
   "conferences": [
     {
       "id": "S001",
@@ -4407,8 +4407,32 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "",
+          "paper": {
+            "utc": "2027-12-08T22:59:59.000Z",
+            "local": "2027-12-08 22:59:59",
+            "zone": "UTC"
+          },
+          "abstract": {
+            "utc": "2027-12-01T22:59:59.000Z",
+            "local": "2027-12-01 22:59:59",
+            "zone": "UTC"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/osdi.yml",
+          "url": "https://www.usenix.org/conference/osdi27",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S035",
