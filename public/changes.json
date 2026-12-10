@@ -45,5 +45,89 @@
     },
     "at": "2026-12-07T04:13:49.726Z",
     "source": "https://www.comsoc.org/conferences-events/ieee-international-conference-network-softwarization-2027"
+  },
+  {
+    "id": "S018",
+    "year": 2027,
+    "slot": 2,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-01-18T22:59:59.000Z",
+      "local": "2027-01-18 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "at": "2026-12-10T15:00:23.198Z",
+    "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml"
+  },
+  {
+    "id": "S018",
+    "year": 2027,
+    "slot": 2,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-01-25T22:59:59.000Z",
+      "local": "2027-01-25 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "at": "2026-12-10T15:00:23.198Z",
+    "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml"
+  },
+  {
+    "id": "S038",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-03-04T22:59:59.000Z",
+      "local": "2027-03-04 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "at": "2026-12-10T15:00:23.198Z",
+    "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml"
+  },
+  {
+    "id": "S038",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-10T22:59:59.000Z",
+      "local": "2027-03-10 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "at": "2026-12-10T15:00:23.198Z",
+    "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml"
+  },
+  {
+    "id": "S104",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-01-08T22:59:59.000Z",
+      "local": "2027-01-08 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "at": "2026-12-10T15:00:23.198Z",
+    "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml"
+  },
+  {
+    "id": "S104",
+    "year": 2027,
+    "slot": 2,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-04-20T21:59:59.000Z",
+      "local": "2027-04-20 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "at": "2026-12-10T15:00:23.198Z",
+    "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml"
   }
 ]

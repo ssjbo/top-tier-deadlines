@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-09T15:00:18.724Z",
+  "collectedAt": "2026-12-10T15:00:23.198Z",
   "conferences": [
     {
       "id": "S001",
@@ -2098,57 +2098,40 @@
               "lat": 37.3394
             }
           ]
-        }
-      ],
-      "estimates": [
-        {
-          "year": 2028,
-          "slot": 1,
-          "label": "1st round of 2 total rounds",
-          "paper": {
-            "utc": "2027-07-27T11:59:59.000Z",
-            "local": "2027-07-26 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2027-07-20T11:59:59.000Z",
-            "local": "2027-07-19 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigkdd.yml",
-          "url": "https://kdd2027.kdd.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
         },
         {
           "year": 2027,
           "slot": 2,
-          "label": "second round",
+          "label": "",
           "paper": {
-            "utc": "2027-02-09T11:59:59.000Z",
-            "local": "2027-02-08 23:59:59",
-            "zone": "AoE"
+            "utc": "2027-01-25T22:59:59.000Z",
+            "local": "2027-01-25 23:59:59",
+            "zone": "Europe/Rome"
           },
           "abstract": {
-            "utc": "2027-02-02T11:59:59.000Z",
-            "local": "2027-02-01 23:59:59",
-            "zone": "AoE"
+            "utc": "2027-01-18T22:59:59.000Z",
+            "local": "2027-01-18 23:59:59",
+            "zone": "Europe/Rome"
           },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigkdd.yml",
+          "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml",
           "url": "https://kdd2027.kdd.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "event": "August 1-5, 2027",
+          "eventStart": "2027-08-01",
+          "eventEnd": "2027-08-05",
+          "place": "San Jose, CA, USA",
+          "placeKo": "미국 새너제이",
+          "hosts": [
+            {
+              "code": "US",
+              "city": "새너제이",
+              "lon": -121.895,
+              "lat": 37.3394
+            }
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S019",
@@ -5405,32 +5388,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-05-31T11:59:59.000Z",
-            "local": "2025-05-30 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ase.yml",
-          "url": "https://conf.researchr.org/home/ase-2025",
-          "event": "November 17-19, 2025",
-          "place": "Seoul, South Korea",
-          "eventStart": "2025-11-17",
-          "eventEnd": "2025-11-19",
-          "placeKo": "대한민국 서울",
-          "hosts": [
-            {
-              "code": "KR",
-              "city": "서울",
-              "lon": 126.9784,
-              "lat": 37.566
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "March 30 updates only",
@@ -5455,25 +5412,27 @@
               "lat": 48.1374
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
-          "label": "March 30 updates only",
+          "label": "",
           "paper": {
-            "utc": "2027-03-27T11:59:59.000Z",
-            "local": "2027-03-26 23:59:59",
-            "zone": "AoE"
+            "utc": "2027-03-10T22:59:59.000Z",
+            "local": "2027-03-10 23:59:59",
+            "zone": "Europe/Rome"
           },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ase.yml",
-          "url": "https://conf.researchr.org/home/ase-2026",
+          "abstract": {
+            "utc": "2027-03-04T22:59:59.000Z",
+            "local": "2027-03-04 23:59:59",
+            "zone": "Europe/Rome"
+          },
+          "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml",
+          "url": "https://conf.researchr.org/home/ase-2027",
           "event": "October 24-28, 2027",
-          "place": "El Paso, TX, USA",
           "eventStart": "2027-10-24",
           "eventEnd": "2027-10-28",
+          "place": "El Paso, Texas, USA",
           "placeKo": "미국 엘패소",
           "hosts": [
             {
@@ -5482,11 +5441,11 @@
               "lon": -106.4869,
               "lat": 31.7587
             }
-          ],
-          "meetingSource": "https://conf.researchr.org/home/ase-2027"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S039",
@@ -13217,58 +13176,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "Winter",
-          "paper": {
-            "utc": "2025-01-11T11:59:59.000Z",
-            "local": "2025-01-10 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml",
-          "url": "https://esorics2025.sciencesconf.org/",
-          "event": "September 22-24, 2025",
-          "place": "Toulouse, France",
-          "eventStart": "2025-09-22",
-          "eventEnd": "2025-09-24",
-          "placeKo": "프랑스 툴루즈",
-          "hosts": [
-            {
-              "code": "FR",
-              "city": "툴루즈",
-              "lon": 1.4437,
-              "lat": 43.6043
-            }
-          ]
-        },
-        {
-          "year": 2025,
-          "slot": 2,
-          "label": "Spring",
-          "paper": {
-            "utc": "2025-04-30T11:59:59.000Z",
-            "local": "2025-04-29 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml",
-          "url": "https://esorics2025.sciencesconf.org/",
-          "event": "September 22-24, 2025",
-          "place": "Toulouse, France",
-          "eventStart": "2025-09-22",
-          "eventEnd": "2025-09-24",
-          "placeKo": "프랑스 툴루즈",
-          "hosts": [
-            {
-              "code": "FR",
-              "city": "툴루즈",
-              "lon": 1.4437,
-              "lat": 43.6043
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "Winter",
@@ -13319,25 +13226,23 @@
               "lat": 41.8919
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
-          "label": "Winter",
+          "label": "",
           "paper": {
-            "utc": "2027-01-10T11:59:59.000Z",
-            "local": "2027-01-09 23:59:59",
-            "zone": "AoE"
+            "utc": "2027-01-08T22:59:59.000Z",
+            "local": "2027-01-08 23:59:59",
+            "zone": "Europe/Rome"
           },
           "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml",
-          "url": "https://sites.google.com/di.uniroma1.it/esorics2026/home",
+          "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml",
+          "url": "https://www.esorics2027.org",
           "event": "September 13-17, 2027",
-          "place": "Vienna, Austria",
           "eventStart": "2027-09-13",
           "eventEnd": "2027-09-17",
+          "place": "Vienna, Austria",
           "placeKo": "오스트리아 빈",
           "hosts": [
             {
@@ -13346,25 +13251,24 @@
               "lon": 16.3721,
               "lat": 48.2085
             }
-          ],
-          "meetingSource": "https://www.esorics2027.org/"
+          ]
         },
         {
           "year": 2027,
           "slot": 2,
-          "label": "Spring",
+          "label": "",
           "paper": {
-            "utc": "2027-04-22T11:59:59.000Z",
-            "local": "2027-04-21 23:59:59",
-            "zone": "AoE"
+            "utc": "2027-04-20T21:59:59.000Z",
+            "local": "2027-04-20 23:59:59",
+            "zone": "Europe/Rome"
           },
           "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml",
-          "url": "https://sites.google.com/di.uniroma1.it/esorics2026/home",
+          "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml",
+          "url": "https://www.esorics2027.org",
           "event": "September 13-17, 2027",
-          "place": "Vienna, Austria",
           "eventStart": "2027-09-13",
           "eventEnd": "2027-09-17",
+          "place": "Vienna, Austria",
           "placeKo": "오스트리아 빈",
           "hosts": [
             {
@@ -13373,11 +13277,11 @@
               "lon": 16.3721,
               "lat": 48.2085
             }
-          ],
-          "meetingSource": "https://www.esorics2027.org/"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S105",
