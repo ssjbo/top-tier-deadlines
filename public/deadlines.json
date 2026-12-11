@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-10T15:00:23.198Z",
+  "collectedAt": "2026-12-11T15:00:18.505Z",
   "conferences": [
     {
       "id": "S001",
@@ -8657,8 +8657,55 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "First Submission Cycle",
+          "paper": {
+            "utc": "2027-05-31T11:59:59.000Z",
+            "local": "2027-05-30 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-05-24T11:59:59.000Z",
+            "local": "2027-05-23 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml",
+          "url": "https://2027.sigmod.org/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        },
+        {
+          "year": 2028,
+          "slot": 2,
+          "label": "Second Submission Cycle",
+          "paper": {
+            "utc": "2027-12-11T11:59:59.000Z",
+            "local": "2027-12-10 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-12-04T11:59:59.000Z",
+            "local": "2027-12-03 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml",
+          "url": "https://2027.sigmod.org/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S066",
