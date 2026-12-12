@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-11T15:00:18.505Z",
+  "collectedAt": "2026-12-12T15:00:18.823Z",
   "conferences": [
     {
       "id": "S001",
@@ -10929,8 +10929,51 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "Main track",
+          "paper": {
+            "utc": "2027-10-09T11:59:59.000Z",
+            "local": "2027-10-08 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-10-02T11:59:59.000Z",
+            "local": "2027-10-01 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/aamas.yml",
+          "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        },
+        {
+          "year": 2028,
+          "slot": 2,
+          "label": "AAAI fast track; eligible AAAI-27 Main Technical Track resubmissions only",
+          "paper": {
+            "utc": "2027-12-12T11:59:59.000Z",
+            "local": "2027-12-11 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": null,
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/aamas.yml",
+          "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S083",
@@ -11364,8 +11407,47 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "1st round Deadline",
+          "paper": {
+            "utc": "2027-08-22T11:59:59.000Z",
+            "local": "2027-08-21 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": null,
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/asiaccs.yml",
+          "url": "https://asiaccs2027.cityu.edu.mo/index.html",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        },
+        {
+          "year": 2028,
+          "slot": 2,
+          "label": "2nd round Deadline",
+          "paper": {
+            "utc": "2027-12-12T11:59:59.000Z",
+            "local": "2027-12-11 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": null,
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/asiaccs.yml",
+          "url": "https://asiaccs2027.cityu.edu.mo/index.html",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S087",
