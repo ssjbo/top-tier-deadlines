@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-12T15:00:18.823Z",
+  "collectedAt": "2026-12-13T00:41:53.546Z",
   "conferences": [
     {
       "id": "S001",
@@ -4437,36 +4437,6 @@
       ],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-04-01T11:59:59.000Z",
-            "local": "2025-03-31 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-03-22T11:59:59.000Z",
-            "local": "2025-03-21 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/vis.yml",
-          "url": "https://ieeevis.org/year/2025/welcome",
-          "event": "November 4-7, 2025",
-          "place": "Vienna, Austria",
-          "eventStart": "2025-11-04",
-          "eventEnd": "2025-11-07",
-          "placeKo": "오스트리아 빈",
-          "hosts": [
-            {
-              "code": "AT",
-              "city": "빈",
-              "lon": 16.3721,
-              "lat": 48.2085
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -4501,9 +4471,7 @@
               "lat": 42.3584
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
@@ -4519,11 +4487,17 @@
             "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/vis.yml",
-          "url": "https://ieeevis.org/year/2026/welcome",
-          "event": "",
-          "place": "Chicago, IL, USA",
-          "eventStart": null,
-          "eventEnd": null,
+          "url": "https://ieeevis.org/year/2027/welcome/",
+          "event": "November 7-12, 2027",
+          "place": "Chicago, Illinois, USA",
+          "notification": {
+            "utc": "2027-07-16T11:59:59.000Z",
+            "local": "2027-07-15 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/vis.yml"
+          },
+          "eventStart": "2027-11-07",
+          "eventEnd": "2027-11-12",
           "placeKo": "미국 시카고",
           "hosts": [
             {
@@ -4532,11 +4506,11 @@
               "lon": -87.65,
               "lat": 41.85
             }
-          ],
-          "meetingSource": "https://ieeevis.org/year/2026/welcome"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S036",

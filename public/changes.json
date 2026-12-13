@@ -129,5 +129,33 @@
     },
     "at": "2026-12-10T15:00:23.198Z",
     "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml"
+  },
+  {
+    "id": "S035",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-03-22T11:59:59.000Z",
+      "local": "2027-03-21 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-13T00:41:53.546Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/vis.yml"
+  },
+  {
+    "id": "S035",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-04-01T11:59:59.000Z",
+      "local": "2027-03-31 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-13T00:41:53.546Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/vis.yml"
   }
 ]
