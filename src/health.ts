@@ -8,7 +8,7 @@ export const collectionRuns = () => listed
 export const successfulRuns = (runs: any[]): Run[] =>
   runs
     .filter((r) => r.conclusion === 'success' && r.updated_at)
-    .map((r) => ({ start: r.run_started_at ?? r.created_at, end: r.updated_at, url: r.html_url }))
+    .map((r) => ({ start: r.run_started_at ?? r.created_at, end: r.updated_at }))
 
 export interface Collection {
   time: string

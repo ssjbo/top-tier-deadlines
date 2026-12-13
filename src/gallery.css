@@ -1484,15 +1484,8 @@ footer.closing .update-log .log-open {
   cursor: pointer;
   transition: text-decoration-color 0.2s;
 }
-footer.closing .update-log .log-open:hover,
-footer.closing .update-log a.log-run:hover {
+footer.closing .update-log .log-open:hover {
   text-decoration-color: currentColor;
-}
-footer.closing .update-log a.log-run {
-  color: inherit;
-  text-decoration: underline transparent;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
 }
 @media (max-width: 719px) {
   footer.closing .update-log thead {

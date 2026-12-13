@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Change } from '../src/model'
 import { bulletins } from '../src/bulletin'
-import { changeKind, updateLog } from '../src/update-log'
+import { changeKind, updateLog, updateLogLines } from '../src/update-log'
 
 const stamp = (utc: string) => ({ utc, local: utc.slice(0, 19).replace('T', ' '), zone: 'UTC' })
 const change = (at: string, before: string | null, after: string | null, id = 'S001'): Change => ({
@@ -17,7 +17,6 @@ const change = (at: string, before: string | null, after: string | null, id = 'S
 const run = (start: string, minutes = 2) => ({
   start,
   end: new Date(Date.parse(start) + minutes * 60000).toISOString(),
-  url: 'https://example.org/run',
 })
 describe('수집 기록', () => {
   const changes = [
@@ -37,8 +36,12 @@ describe('수집 기록', () => {
       ['2026-12-07T09:02', ['S002', 'S003']],
       ['2026-12-07T03:50', ['S001']],
     ])
-    expect(rows[0].url).toBe('https://example.org/run')
-    expect(rows[1].url).toBeUndefined()
+  })
+  it('수집 시각은 링크 없이 표시하고 학회 버튼은 유지한다', () => {
+    const [line] = updateLogLines(updateLog(runs, changes), [])
+    expect(line).toContain(`<time datetime="${runs[3].end}">`)
+    expect(line).not.toContain('<a ')
+    expect(line).toContain('data-open="S002"')
   })
   it('변경 없이 끝난 수집은 싣지 않는다', () => {
     expect(updateLog(runs, [])).toEqual([])

@@ -6,12 +6,10 @@ import { kindName, zoned } from './time'
 export interface Run {
   start: string
   end: string
-  url: string
 }
 export interface LogRow {
   time: string
   changes: Change[]
-  url?: string
 }
 const MINUTE = 60000
 // How many table lines one page of the log holds.
@@ -31,7 +29,7 @@ export function updateLog(runs: Run[], changes: Change[]): LogRow[] {
         groups.delete(at)
       }
     }
-    if (found.length) rows.push({ time: run.end, changes: found, url: run.url })
+    if (found.length) rows.push({ time: run.end, changes: found })
   }
   // A change recorded outside any listed run, such as one collected before the run list begins.
   for (const [at, list] of groups) rows.push({ time: at, changes: list })
@@ -55,12 +53,6 @@ const short: Intl.DateTimeFormatOptions = {
 export function updateLogLines(rows: LogRow[], conferences: Entry[]) {
   const cell = (label: string, body: string, extra = '') =>
     '<td data-label="' + label + '"' + extra + '><span class="log-cell">' + body + '</span></td>'
-  const when = (row: LogRow) => {
-    const time = '<time datetime="' + html(row.time) + '">' + zoned(row.time) + '</time>'
-    return row.url
-      ? '<a class="log-run" title="GitHub 실행 기록 (새 탭)" target="_blank" rel="noopener noreferrer" href="' + html(row.url) + '">' + time + '</a>'
-      : time
-  }
   return rows.flatMap((row) =>
       row.changes.map((ch) => {
         const c = conferences.find((x) => x.id === ch.id)
@@ -68,7 +60,7 @@ export function updateLogLines(rows: LogRow[], conferences: Entry[]) {
         const stamp = (s: Change['after']) => (s ? zoned(s, short) : '')
         return (
           '<tr>' +
-          cell('수집 시각', when(row)) +
+          cell('수집 시각', '<time datetime="' + html(row.time) + '">' + zoned(row.time) + '</time>') +
           cell('변경', '<span class="log-kind" data-kind="' + kind.key + '">' + kind.text + '</span>') +
           cell(
             '학회',
