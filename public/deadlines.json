@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-14T03:00:16.028Z",
+  "collectedAt": "2026-12-14T15:00:16.035Z",
   "conferences": [
     {
       "id": "S001",
@@ -1975,8 +1975,55 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "Main Track; rebuttal/revision period: February 16-March 8, 2027",
+          "paper": {
+            "utc": "2027-11-17T11:59:59.000Z",
+            "local": "2027-11-16 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-11-10T11:59:59.000Z",
+            "local": "2027-11-09 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/isca.yml",
+          "url": "https://iscaconf.org/isca2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        },
+        {
+          "year": 2028,
+          "slot": 2,
+          "label": "Industry Track; rebuttal period: February 15-26, 2027",
+          "paper": {
+            "utc": "2027-12-14T11:59:59.000Z",
+            "local": "2027-12-13 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-12-07T11:59:59.000Z",
+            "local": "2027-12-06 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/isca.yml",
+          "url": "https://iscaconf.org/isca2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S018",
