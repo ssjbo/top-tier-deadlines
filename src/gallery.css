@@ -192,6 +192,7 @@ main > section,
   box-shadow: none;
 }
 #calendar .panel-tabs button,
+#calendar .month-tiers button,
 #schedule #filters .filter-options button,
 #schedule .results-head #clear,
 #schedule .view-switch button {
@@ -217,6 +218,7 @@ main > section,
   font-size: 15px;
 }
 #calendar .panel-tabs button:hover,
+#calendar .month-tiers button:hover,
 #schedule #filters .filter-options button:hover,
 #schedule .results-head #clear:hover,
 #schedule .view-switch button:hover {
@@ -225,6 +227,7 @@ main > section,
   transform: translateY(-1px);
 }
 #calendar .panel-tabs button:active,
+#calendar .month-tiers button:active,
 #schedule #filters .filter-options button:active,
 #schedule .results-head #clear:active,
 #schedule .view-switch button:active {
@@ -232,6 +235,7 @@ main > section,
 }
 #calendar .panel-tabs button[aria-selected="true"],
 #calendar .panel-tabs button[aria-selected="true"]:hover,
+#calendar .month-tiers button[aria-pressed="true"],
 #schedule #filters .filter-options button[aria-pressed="true"],
 #schedule .view-switch button[aria-pressed="true"] {
   background: var(--g-ink);
@@ -247,11 +251,59 @@ main > section,
   --cal-muted: #666666;
 }
 #calendar #calendar-pane .month-panel.app-frame {
+  container-type: inline-size;
   border-radius: 18px;
   box-shadow: 0 0 0 1px var(--g-line-strong);
 }
 #calendar #calendar-pane .month-bar {
   background: #fff;
+}
+#calendar .month-tiers {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+#calendar .month-tiers button {
+  min-width: 46px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+@container (max-width: 960px) {
+  #calendar .month-caption {
+    width: 100%;
+    flex-direction: row;
+  }
+  #calendar .month-tiers {
+    margin-left: 0;
+  }
+}
+@container (max-width: 580px) {
+  #calendar .month-tiers {
+    width: 100%;
+  }
+  #calendar .month-tiers button {
+    flex: 1;
+  }
+  #calendar #calendar-pane .month-controls {
+    width: 100%;
+  }
+  #calendar #calendar-pane .month-controls label {
+    flex: 1;
+  }
+  #calendar #calendar-pane .month-controls #month-picker {
+    width: calc(100% + 2px);
+    max-width: none;
+  }
+}
+@container (max-width: 310px) {
+  #calendar #calendar-pane .month-controls #month-picker {
+    padding-inline: 3px;
+    font-size: 13px;
+  }
+  #calendar #calendar-pane .month-controls #this-month {
+    padding-inline: 7px;
+    margin-left: 5px;
+  }
 }
 #calendar #calendar-pane .month-caption h2 {
   font-weight: 600;

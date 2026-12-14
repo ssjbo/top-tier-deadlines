@@ -106,17 +106,17 @@ export async function checkSchedule(page: Page) {
   }
   const picker = page.locator('#month-picker'),
     original = await picker.inputValue()
-  const expected = (month: string, includeEstimates = true, tier = 0) =>
+  const expected = (month: string, includeEstimates = true, tiers: number[] = []) =>
     data.conferences
-      .filter((c) => !tier || c.tier === tier)
+      .filter((c) => !tiers.length || tiers.includes(c.tier))
       .flatMap((c) =>
         [...c.rounds, ...(includeEstimates ? c.estimates : [])].flatMap((r) =>
           [r.abstract, r.paper].filter((s) => s && fmt.format(new Date(s.utc)).startsWith(month)),
         ),
       )
-  async function monthCount(includeEstimates = true, tier = 0) {
+  async function monthCount(includeEstimates = true, ...tiers: number[]) {
     const value = await picker.inputValue(),
-      expectedCount = expected(value, includeEstimates, tier).length
+      expectedCount = expected(value, includeEstimates, tiers).length
     const gridCount = await page
       .locator('#month-days [data-count]')
       .evaluateAll((cells) => cells.reduce((a, c) => a + Number(c.getAttribute('data-count')), 0))
@@ -185,10 +185,20 @@ export async function checkSchedule(page: Page) {
   await first.focus()
   await page.keyboard.press('ArrowRight')
   assert.equal(await page.locator(':focus').getAttribute('data-day'), original + '-02')
-  await page.locator('button[data-tier="1"]').click()
+  const tier = (n: number) => page.locator(`#calendar-pane [data-tier="${n}"]`)
+  await tier(1).click()
   await monthCount(true, 1)
   assert.equal(await rows.count(), data.conferences.filter((c) => c.tier === 1).length)
+  await tier(2).click()
+  await monthCount(true, 1, 2)
+  assert.equal(await page.locator('#filters [data-tier][aria-pressed="true"]').count(), 2)
+  await tier(1).click()
+  await monthCount(true, 2)
+  await tier(2).click()
+  await monthCount()
+  await tier(4).click()
   await page.locator('#clear').click()
+  assert.equal(await tier(4).getAttribute('aria-pressed'), 'false')
   await page.locator('#map-tab').click()
   const map = await checkMap(page, data)
   await page.locator('#calendar-tab').click()

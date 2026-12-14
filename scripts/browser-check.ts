@@ -4,7 +4,7 @@ import { checkSchedule } from './check-schedule'
 import { chromium } from 'playwright'
 import { createServer } from 'node:http'
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, rmSync } from 'node:fs'
-import { join, resolve, extname } from 'node:path'
+import { join, resolve, extname, sep } from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import assert from 'node:assert/strict'
@@ -45,7 +45,7 @@ const server = createServer((req, res) => {
   const rel = path.slice(prefix.length) || 'index.html',
     base = ['changes.json', 'deadlines.json'].includes(rel) ? join(dir, 'public') : join(root, 'dist')
   const target = resolve(base, rel)
-  if (!target.startsWith(base + '/') || !existsSync(target)) {
+  if (!target.startsWith(base + sep) || !existsSync(target)) {
     res.writeHead(404).end()
     return
   }
@@ -85,7 +85,8 @@ try {
   assert.equal(await page.locator('#rows details:not([open])').count(), 0)
   await page.locator('#sort').selectOption('name')
   assert.equal(await count.innerText(), '학회 194개')
-  await page.locator('[data-tier="1"]').click()
+  await page.locator('#filters [data-tier="1"]').click()
+  assert.equal(await page.locator('#calendar-pane [data-tier="1"]').getAttribute('aria-pressed'), 'true')
   assert.equal(await count.innerText(), '194개 중 37개')
   assert.equal(await rows.count(), 37)
   await page.locator('#clear').click()
