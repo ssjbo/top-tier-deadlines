@@ -157,5 +157,61 @@
     },
     "at": "2026-12-13T00:41:53.546Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/vis.yml"
+  },
+  {
+    "id": "S131",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-04-02T11:59:59.000Z",
+      "local": "2027-04-01 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-14T03:00:16.028Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/recsys.yml"
+  },
+  {
+    "id": "S131",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-04-09T11:59:59.000Z",
+      "local": "2027-04-08 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-14T03:00:16.028Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/recsys.yml"
+  },
+  {
+    "id": "S181",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-03-06T11:59:59.000Z",
+      "local": "2027-03-05 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-14T03:00:16.028Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml"
+  },
+  {
+    "id": "S181",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-13T11:59:59.000Z",
+      "local": "2027-03-12 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-14T03:00:16.028Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml"
   }
 ]

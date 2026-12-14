@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-13T00:41:53.546Z",
+  "collectedAt": "2026-12-14T03:00:16.028Z",
   "conferences": [
     {
       "id": "S001",
@@ -16228,36 +16228,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-04-09T11:59:59.000Z",
-            "local": "2025-04-08 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-04-02T11:59:59.000Z",
-            "local": "2025-04-01 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/recsys.yml",
-          "url": "https://recsys.acm.org/recsys25",
-          "event": "September 23-25, 2025",
-          "place": "Prague, Czech Republic",
-          "eventStart": "2025-09-23",
-          "eventEnd": "2025-09-25",
-          "placeKo": "체코 프라하",
-          "hosts": [
-            {
-              "code": "CZ",
-              "city": "프라하",
-              "lon": 14.4208,
-              "lat": 50.088
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -16286,27 +16256,31 @@
               "lat": 44.98
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-04-22T11:59:59.000Z",
-            "local": "2027-04-21 23:59:59",
+            "utc": "2027-04-09T11:59:59.000Z",
+            "local": "2027-04-08 23:59:59",
             "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-04-15T11:59:59.000Z",
-            "local": "2027-04-14 23:59:59",
+            "utc": "2027-04-02T11:59:59.000Z",
+            "local": "2027-04-01 23:59:59",
             "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/recsys.yml",
           "url": "https://recsys.acm.org/recsys27/",
           "event": "August 23-27, 2027",
-          "place": "Honolulu, HI, USA",
+          "place": "Honolulu, O‘ahu, Hawaii, USA",
+          "notification": {
+            "utc": "2027-06-25T11:59:59.000Z",
+            "local": "2027-06-24 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/recsys.yml"
+          },
           "eventStart": "2027-08-23",
           "eventEnd": "2027-08-27",
           "placeKo": "미국 호놀룰루",
@@ -16317,11 +16291,11 @@
               "lon": -157.8583,
               "lat": 21.3069
             }
-          ],
-          "meetingSource": "https://recsys.acm.org/recsys27/"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S132",
@@ -21038,118 +21012,6 @@
       ],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "Paper submission",
-          "paper": {
-            "utc": "2025-03-15T11:59:59.000Z",
-            "local": "2025-03-14 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-03-08T11:59:59.000Z",
-            "local": "2025-03-07 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/huggingface/ai-deadlines/blob/main/src/data/conferences/ecml_pkdd.yml",
-          "url": "https://ecmlpkdd.org/2025/",
-          "event": "September 15 - 19, 2025",
-          "eventStart": "2025-09-15",
-          "eventEnd": "2025-09-19",
-          "place": "Alfândega Porto Congress Centre, Porto, Portugal",
-          "placeKo": "포르투갈 포르투",
-          "hosts": [
-            {
-              "code": "PT",
-              "city": "포르투",
-              "lon": -8.611,
-              "lat": 41.1485
-            }
-          ]
-        },
-        {
-          "year": 2025,
-          "slot": 2,
-          "label": "Journal track, cycle 2",
-          "paper": {
-            "utc": "2024-12-14T11:59:59.000Z",
-            "local": "2024-12-13 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml",
-          "url": "https://ecmlpkdd.org/2025/",
-          "event": "September 15-18, 2025",
-          "place": "Porto, Portugal",
-          "eventStart": "2025-09-15",
-          "eventEnd": "2025-09-18",
-          "placeKo": "포르투갈 포르투",
-          "hosts": [
-            {
-              "code": "PT",
-              "city": "포르투",
-              "lon": -8.611,
-              "lat": 41.1485
-            }
-          ]
-        },
-        {
-          "year": 2025,
-          "slot": 3,
-          "label": "Journal track, cycle 3",
-          "paper": {
-            "utc": "2025-02-15T11:59:59.000Z",
-            "local": "2025-02-14 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml",
-          "url": "https://ecmlpkdd.org/2025/",
-          "event": "September 15-18, 2025",
-          "place": "Porto, Portugal",
-          "eventStart": "2025-09-15",
-          "eventEnd": "2025-09-18",
-          "placeKo": "포르투갈 포르투",
-          "hosts": [
-            {
-              "code": "PT",
-              "city": "포르투",
-              "lon": -8.611,
-              "lat": 41.1485
-            }
-          ]
-        },
-        {
-          "year": 2025,
-          "slot": 4,
-          "label": "Research track",
-          "paper": {
-            "utc": "2025-03-15T11:59:59.000Z",
-            "local": "2025-03-14 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-03-08T11:59:59.000Z",
-            "local": "2025-03-07 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml",
-          "url": "https://ecmlpkdd.org/2025/",
-          "event": "September 15-18, 2025",
-          "place": "Porto, Portugal",
-          "eventStart": "2025-09-15",
-          "eventEnd": "2025-09-18",
-          "placeKo": "포르투갈 포르투",
-          "hosts": [
-            {
-              "code": "PT",
-              "city": "포르투",
-              "lon": -8.611,
-              "lat": 41.1485
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "Journal track, cycle 1; CMT abstract and journal manuscript",
@@ -21238,43 +21100,10 @@
               "lat": 40.8522
             }
           ]
-        }
-      ],
-      "estimates": [
-        {
-          "year": 2027,
-          "slot": 2,
-          "label": "Journal track, cycle 2; CMT abstract and journal manuscript",
-          "paper": {
-            "utc": "2027-01-16T11:59:59.000Z",
-            "local": "2027-01-15 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2027-01-16T11:59:59.000Z",
-            "local": "2027-01-15 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml",
-          "url": "https://ecmlpkdd.org/2027/",
-          "event": "August 30 - September 3, 2027",
-          "place": "Eindhoven, Netherlands",
-          "eventStart": "2027-08-30",
-          "eventEnd": "2027-09-03",
-          "placeKo": "네덜란드 에인트호번",
-          "hosts": [
-            {
-              "code": "NL",
-              "city": "에인트호번",
-              "lon": 5.4778,
-              "lat": 51.4408
-            }
-          ],
-          "meetingSource": "https://ecmlpkdd.org/2027/"
         },
         {
           "year": 2027,
-          "slot": 3,
+          "slot": 1,
           "label": "Research track",
           "paper": {
             "utc": "2027-03-13T11:59:59.000Z",
@@ -21289,7 +21118,13 @@
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml",
           "url": "https://ecmlpkdd.org/2027/",
           "event": "August 30 - September 3, 2027",
-          "place": "Eindhoven, Netherlands",
+          "place": "Eindhoven, The Netherlands",
+          "notification": {
+            "utc": "2027-05-27T11:59:59.000Z",
+            "local": "2027-05-26 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pkdd.yml"
+          },
           "eventStart": "2027-08-30",
           "eventEnd": "2027-09-03",
           "placeKo": "네덜란드 에인트호번",
@@ -21300,11 +21135,11 @@
               "lon": 5.4778,
               "lat": 51.4408
             }
-          ],
-          "meetingSource": "https://ecmlpkdd.org/2027/"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S182",
