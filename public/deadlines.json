@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-14T15:00:16.035Z",
+  "collectedAt": "2026-12-14T21:00:21.101Z",
   "conferences": [
     {
       "id": "S001",
@@ -9759,32 +9759,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-02-11T11:59:59.000Z",
-            "local": "2025-02-10 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/uai.yml",
-          "url": "https://www.auai.org/uai2025/",
-          "event": "July 22-24, 2025",
-          "place": "Rio de Janeiro, Brazil (Hybrid)",
-          "eventStart": "2025-07-22",
-          "eventEnd": "2025-07-24",
-          "placeKo": "브라질 리우데자네이루 / 하이브리드",
-          "hosts": [
-            {
-              "code": "BR",
-              "city": "리우데자네이루",
-              "lon": -43.1822,
-              "lat": -22.9064
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -9809,30 +9783,42 @@
               "lat": 52.374
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-02-26T11:59:59.000Z",
-            "local": "2027-02-25 23:59:59",
+            "utc": "2027-02-27T11:59:59.000Z",
+            "local": "2027-02-26 23:59:59",
             "zone": "AoE"
           },
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/uai.yml",
-          "url": "https://www.auai.org/uai2026/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "url": "https://www.auai.org/uai2027/",
+          "event": "August 17-19, 2027",
+          "place": "Toronto, Canada",
+          "notification": {
+            "utc": "2027-06-02T11:59:59.000Z",
+            "local": "2027-06-01 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/uai.yml"
+          },
+          "eventStart": "2027-08-17",
+          "eventEnd": "2027-08-19",
+          "placeKo": "캐나다 토론토",
+          "hosts": [
+            {
+              "code": "CA",
+              "city": "토론토",
+              "lon": -79.3839,
+              "lat": 43.6533
+            }
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S075",
