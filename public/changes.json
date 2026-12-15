@@ -227,5 +227,41 @@
     },
     "at": "2026-12-14T21:00:21.101Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/uai.yml"
+  },
+  {
+    "id": "S104",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": {
+      "utc": "2027-01-08T22:59:59.000Z",
+      "local": "2027-01-08 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "after": {
+      "utc": "2027-01-09T11:59:59.000Z",
+      "local": "2027-01-08 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-15T09:00:22.110Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml"
+  },
+  {
+    "id": "S104",
+    "year": 2027,
+    "slot": 2,
+    "kind": "paper",
+    "before": {
+      "utc": "2027-04-20T21:59:59.000Z",
+      "local": "2027-04-20 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "after": {
+      "utc": "2027-04-21T11:59:59.000Z",
+      "local": "2027-04-20 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-15T09:00:22.110Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/esorics.yml"
   }
 ]
