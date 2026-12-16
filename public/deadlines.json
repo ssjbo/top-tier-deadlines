@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-15T21:00:17.681Z",
+  "collectedAt": "2026-12-16T15:00:29.014Z",
   "conferences": [
     {
       "id": "S001",
@@ -21440,8 +21440,28 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "Full papers",
+          "paper": {
+            "utc": "2027-12-16T11:59:59.000Z",
+            "local": "2027-12-15 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": null,
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/sec.yml",
+          "url": "https://ifipsec.org/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S185",
