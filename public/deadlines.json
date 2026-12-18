@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-17T21:00:18.456Z",
+  "collectedAt": "2026-12-18T21:00:26.252Z",
   "conferences": [
     {
       "id": "S001",
@@ -8445,66 +8445,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2026,
-          "slot": 1,
-          "label": "First submission cycle",
-          "paper": {
-            "utc": "2025-06-11T11:59:59.000Z",
-            "local": "2025-06-10 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-06-04T11:59:59.000Z",
-            "local": "2025-06-03 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml",
-          "url": "https://2026.sigmod.org/",
-          "event": "May 31-June 3, 2026",
-          "place": "Bengaluru, India",
-          "eventStart": "2026-05-31",
-          "eventEnd": "2026-06-03",
-          "placeKo": "인도 벵갈루루",
-          "hosts": [
-            {
-              "code": "IN",
-              "city": "벵갈루루",
-              "lon": 77.5937,
-              "lat": 12.9719
-            }
-          ]
-        },
-        {
-          "year": 2026,
-          "slot": 2,
-          "label": "Second submission cycle",
-          "paper": {
-            "utc": "2025-12-11T11:59:59.000Z",
-            "local": "2025-12-10 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-12-04T11:59:59.000Z",
-            "local": "2025-12-03 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml",
-          "url": "https://2026.sigmod.org/",
-          "event": "May 31-June 3, 2026",
-          "place": "Bengaluru, India",
-          "eventStart": "2026-05-31",
-          "eventEnd": "2026-06-03",
-          "placeKo": "인도 벵갈루루",
-          "hosts": [
-            {
-              "code": "IN",
-              "city": "벵갈루루",
-              "lon": 77.5937,
-              "lat": 12.9719
-            }
-          ]
-        },
-        {
           "year": 2027,
           "slot": 1,
           "label": "First Submission Cycle",
@@ -8575,57 +8515,82 @@
               "lat": 33.6603
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2028,
           "slot": 1,
           "label": "First Submission Cycle",
           "paper": {
-            "utc": "2027-05-31T11:59:59.000Z",
-            "local": "2027-05-30 23:59:59",
+            "utc": "2027-06-03T11:59:59.000Z",
+            "local": "2027-06-02 23:59:59",
             "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-05-24T11:59:59.000Z",
-            "local": "2027-05-23 23:59:59",
+            "utc": "2027-05-27T11:59:59.000Z",
+            "local": "2027-05-26 23:59:59",
             "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml",
-          "url": "https://2027.sigmod.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "url": "https://2028.sigmod.org/calls/pods-research/",
+          "event": "June 17-23, 2028",
+          "place": "Seoul, South Korea",
+          "notification": {
+            "utc": "2027-09-02T11:59:59.000Z",
+            "local": "2027-09-01 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
+          },
+          "eventStart": "2028-06-17",
+          "eventEnd": "2028-06-23",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ]
         },
         {
           "year": 2028,
           "slot": 2,
           "label": "Second Submission Cycle",
           "paper": {
-            "utc": "2027-12-11T11:59:59.000Z",
-            "local": "2027-12-10 23:59:59",
+            "utc": "2027-12-09T11:59:59.000Z",
+            "local": "2027-12-08 23:59:59",
             "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-12-04T11:59:59.000Z",
-            "local": "2027-12-03 23:59:59",
+            "utc": "2027-12-02T11:59:59.000Z",
+            "local": "2027-12-01 23:59:59",
             "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml",
-          "url": "https://2027.sigmod.org/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "url": "https://2028.sigmod.org/calls/pods-research/",
+          "event": "June 17-23, 2028",
+          "place": "Seoul, South Korea",
+          "notification": {
+            "utc": "2028-03-02T11:59:59.000Z",
+            "local": "2028-03-01 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
+          },
+          "eventStart": "2028-06-17",
+          "eventEnd": "2028-06-23",
+          "placeKo": "대한민국 서울",
+          "hosts": [
+            {
+              "code": "KR",
+              "city": "서울",
+              "lon": 126.9784,
+              "lat": 37.566
+            }
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S066",

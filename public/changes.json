@@ -393,5 +393,61 @@
     },
     "at": "2026-12-17T21:00:18.456Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigmod.yml"
+  },
+  {
+    "id": "S065",
+    "year": 2028,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-05-27T11:59:59.000Z",
+      "local": "2027-05-26 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-18T21:00:26.252Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
+  },
+  {
+    "id": "S065",
+    "year": 2028,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-06-03T11:59:59.000Z",
+      "local": "2027-06-02 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-18T21:00:26.252Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
+  },
+  {
+    "id": "S065",
+    "year": 2028,
+    "slot": 2,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-12-02T11:59:59.000Z",
+      "local": "2027-12-01 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-18T21:00:26.252Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
+  },
+  {
+    "id": "S065",
+    "year": 2028,
+    "slot": 2,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-12-09T11:59:59.000Z",
+      "local": "2027-12-08 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-18T21:00:26.252Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/pods.yml"
   }
 ]
