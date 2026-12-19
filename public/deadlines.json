@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-18T21:00:26.252Z",
+  "collectedAt": "2026-12-19T14:46:21.119Z",
   "conferences": [
     {
       "id": "S001",
@@ -19883,8 +19883,32 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "",
+          "paper": {
+            "utc": "2027-12-19T11:59:59.000Z",
+            "local": "2027-12-18 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": {
+            "utc": "2027-12-12T11:59:59.000Z",
+            "local": "2027-12-11 23:59:59",
+            "zone": "AoE"
+          },
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ispass.yml",
+          "url": "https://ispass.org/2027/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S171",
