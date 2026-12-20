@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-20T08:48:39.434Z",
+  "collectedAt": "2026-12-20T18:57:49.356Z",
   "conferences": [
     {
       "id": "S001",
@@ -9208,6 +9208,12 @@
           "url": "https://www.sigmetrics.org/sigmetrics2027/",
           "event": "June 7-10, 2027",
           "place": "Atlanta, Georgia, USA",
+          "notification": {
+            "utc": "2026-09-10T11:59:59.000Z",
+            "local": "2026-09-09 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/sigmetrics.yml"
+          },
           "eventStart": "2027-06-07",
           "eventEnd": "2027-06-10",
           "placeKo": "미국 애틀랜타",
@@ -9238,6 +9244,12 @@
           "url": "https://www.sigmetrics.org/sigmetrics2027/",
           "event": "June 7-10, 2027",
           "place": "Atlanta, Georgia, USA",
+          "notification": {
+            "utc": "2026-12-10T11:59:59.000Z",
+            "local": "2026-12-09 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/sigmetrics.yml"
+          },
           "eventStart": "2027-06-07",
           "eventEnd": "2027-06-10",
           "placeKo": "미국 애틀랜타",
@@ -9268,6 +9280,12 @@
           "url": "https://www.sigmetrics.org/sigmetrics2027/",
           "event": "June 7-10, 2027",
           "place": "Atlanta, Georgia, USA",
+          "notification": {
+            "utc": "2027-03-11T11:59:59.000Z",
+            "local": "2027-03-10 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/sigmetrics.yml"
+          },
           "eventStart": "2027-06-07",
           "eventEnd": "2027-06-10",
           "placeKo": "미국 애틀랜타",
