@@ -485,5 +485,33 @@
     },
     "at": "2026-12-20T08:48:39.434Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/ase.yml"
+  },
+  {
+    "id": "S187",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-02-19T11:59:59.000Z",
+      "local": "2027-02-18 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-21T21:00:23.631Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/soups.yml"
+  },
+  {
+    "id": "S187",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-02-26T11:59:59.000Z",
+      "local": "2027-02-25 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-21T21:00:23.631Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/soups.yml"
   }
 ]
