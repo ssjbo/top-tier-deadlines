@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-23T09:00:30.567Z",
+  "collectedAt": "2026-12-23T15:00:20.075Z",
   "conferences": [
     {
       "id": "S001",
@@ -21423,8 +21423,28 @@
           ]
         }
       ],
-      "estimates": [],
-      "status": "확정"
+      "estimates": [
+        {
+          "year": 2028,
+          "slot": 1,
+          "label": "",
+          "paper": {
+            "utc": "2027-12-23T11:59:59.000Z",
+            "local": "2027-12-22 23:59:59",
+            "zone": "AoE"
+          },
+          "abstract": null,
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/NW/secon.yml",
+          "url": "https://secon2027.ieee-secon.org/",
+          "event": "",
+          "place": "",
+          "eventStart": null,
+          "eventEnd": null,
+          "placeKo": "",
+          "hosts": []
+        }
+      ],
+      "status": "예상"
     },
     {
       "id": "S186",
