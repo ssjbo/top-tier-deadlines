@@ -513,5 +513,33 @@
     },
     "at": "2026-12-21T21:00:23.631Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/soups.yml"
+  },
+  {
+    "id": "S013",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-03-05T11:59:59.000Z",
+      "local": "2027-03-04 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-23T09:00:30.567Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/iccv.yml"
+  },
+  {
+    "id": "S013",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-12T11:59:59.000Z",
+      "local": "2027-03-11 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-23T09:00:30.567Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/iccv.yml"
   }
 ]

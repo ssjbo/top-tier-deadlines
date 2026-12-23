@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-21T21:00:23.631Z",
+  "collectedAt": "2026-12-23T09:00:30.567Z",
   "conferences": [
     {
       "id": "S001",
@@ -1437,63 +1437,31 @@
       "every": 2,
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-03-08T09:59:59.000Z",
-            "local": "2025-03-08 09:59:59",
-            "zone": "UTC+0"
-          },
-          "abstract": {
-            "utc": "2025-03-04T09:59:59.000Z",
-            "local": "2025-03-04 09:59:59",
-            "zone": "UTC+0"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/iccv.yml",
-          "url": "https://iccv.thecvf.com/Conferences/2025",
-          "event": "October 21-23, 2025",
-          "place": "Honolulu, Hawaii (Hybrid)",
-          "notification": {
-            "utc": "2025-06-21T11:59:59.000Z",
-            "local": "2025-06-20 23:59:59",
-            "zone": "AoE",
-            "source": "https://github.com/huggingface/ai-deadlines/blob/main/src/data/conferences/iccv.yml"
-          },
-          "eventStart": "2025-10-21",
-          "eventEnd": "2025-10-23",
-          "placeKo": "미국 호놀룰루 / 하이브리드",
-          "hosts": [
-            {
-              "code": "US",
-              "city": "호놀룰루",
-              "lon": -157.8583,
-              "lat": 21.3069
-            }
-          ]
-        }
-      ],
-      "estimates": [
-        {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-03-08T09:59:59.000Z",
-            "local": "2027-03-08 09:59:59",
-            "zone": "UTC+0"
+            "utc": "2027-03-12T11:59:59.000Z",
+            "local": "2027-03-11 23:59:59",
+            "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-03-04T09:59:59.000Z",
-            "local": "2027-03-04 09:59:59",
-            "zone": "UTC+0"
+            "utc": "2027-03-05T11:59:59.000Z",
+            "local": "2027-03-04 23:59:59",
+            "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/iccv.yml",
           "url": "https://iccv.thecvf.com/Conferences/2027",
-          "event": "October 2-8, 2027",
+          "event": "October 5-7, 2027",
           "place": "Hong Kong, China",
-          "eventStart": "2027-10-02",
-          "eventEnd": "2027-10-08",
+          "notification": {
+            "utc": "2027-06-10T11:59:59.000Z",
+            "local": "2027-06-09 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/iccv.yml"
+          },
+          "eventStart": "2027-10-05",
+          "eventEnd": "2027-10-07",
           "placeKo": "중국 홍콩",
           "hosts": [
             {
@@ -1502,11 +1470,11 @@
               "lon": 114.1747,
               "lat": 22.2783
             }
-          ],
-          "meetingSource": "https://iccv.thecvf.com/Conferences/2027"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S014",
