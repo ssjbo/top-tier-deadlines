@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-24T15:00:19.024Z",
+  "collectedAt": "2026-12-24T20:21:26.288Z",
   "conferences": [
     {
       "id": "S001",
@@ -6407,10 +6407,16 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/eurosys.yml",
           "url": "https://2027.eurosys.org/",
-          "event": "April 19-23, 2027",
+          "event": "April 19-22, 2027",
           "place": "Rabat, Morocco",
+          "notification": {
+            "utc": "2026-08-22T11:59:59.000Z",
+            "local": "2026-08-21 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/eurosys.yml"
+          },
           "eventStart": "2027-04-19",
-          "eventEnd": "2027-04-23",
+          "eventEnd": "2027-04-22",
           "placeKo": "모로코 라바트",
           "hosts": [
             {
@@ -6437,10 +6443,16 @@
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/eurosys.yml",
           "url": "https://2027.eurosys.org/",
-          "event": "April 19-23, 2027",
+          "event": "April 19-22, 2027",
           "place": "Rabat, Morocco",
+          "notification": {
+            "utc": "2027-01-30T11:59:59.000Z",
+            "local": "2027-01-29 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/eurosys.yml"
+          },
           "eventStart": "2027-04-19",
-          "eventEnd": "2027-04-23",
+          "eventEnd": "2027-04-22",
           "placeKo": "모로코 라바트",
           "hosts": [
             {
