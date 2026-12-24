@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-23T15:00:20.075Z",
+  "collectedAt": "2026-12-24T15:00:19.024Z",
   "conferences": [
     {
       "id": "S001",
@@ -7884,7 +7884,7 @@
         }
       ],
       "estimates": [],
-      "status": "확정"
+      "status": "지남"
     },
     {
       "id": "S061",
@@ -11963,7 +11963,7 @@
         }
       ],
       "estimates": [],
-      "status": "확정"
+      "status": "지남"
     },
     {
       "id": "S094",
