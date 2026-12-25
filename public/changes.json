@@ -541,5 +541,41 @@
     },
     "at": "2026-12-23T09:00:30.567Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/iccv.yml"
+  },
+  {
+    "id": "S018",
+    "year": 2027,
+    "slot": 2,
+    "kind": "abstract",
+    "before": {
+      "utc": "2027-01-18T22:59:59.000Z",
+      "local": "2027-01-18 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "after": {
+      "utc": "2027-01-19T11:59:59.000Z",
+      "local": "2027-01-18 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-25T20:18:35.970Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigkdd.yml"
+  },
+  {
+    "id": "S018",
+    "year": 2027,
+    "slot": 2,
+    "kind": "paper",
+    "before": {
+      "utc": "2027-01-25T22:59:59.000Z",
+      "local": "2027-01-25 23:59:59",
+      "zone": "Europe/Rome"
+    },
+    "after": {
+      "utc": "2027-01-26T11:59:59.000Z",
+      "local": "2027-01-25 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-25T20:18:35.970Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigkdd.yml"
   }
 ]

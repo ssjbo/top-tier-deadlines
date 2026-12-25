@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-24T20:21:26.288Z",
+  "collectedAt": "2026-12-25T20:18:35.970Z",
   "conferences": [
     {
       "id": "S001",
@@ -2117,23 +2117,29 @@
         {
           "year": 2027,
           "slot": 2,
-          "label": "",
+          "label": "2nd round of 2 total rounds",
           "paper": {
-            "utc": "2027-01-25T22:59:59.000Z",
+            "utc": "2027-01-26T11:59:59.000Z",
             "local": "2027-01-25 23:59:59",
-            "zone": "Europe/Rome"
+            "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-01-18T22:59:59.000Z",
+            "utc": "2027-01-19T11:59:59.000Z",
             "local": "2027-01-18 23:59:59",
-            "zone": "Europe/Rome"
+            "zone": "AoE"
           },
-          "source": "https://github.com/DS-Deadlines/DS-Deadlines.github.io/blob/gh-pages/_data/conferences.yml",
+          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigkdd.yml",
           "url": "https://kdd2027.kdd.org/",
           "event": "August 1-5, 2027",
+          "place": "San Jose, California, USA",
+          "notification": {
+            "utc": "2027-05-04T11:59:59.000Z",
+            "local": "2027-05-03 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigkdd.yml"
+          },
           "eventStart": "2027-08-01",
           "eventEnd": "2027-08-05",
-          "place": "San Jose, CA, USA",
           "placeKo": "미국 새너제이",
           "hosts": [
             {
