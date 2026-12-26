@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-26T09:00:26.336Z",
+  "collectedAt": "2026-12-26T19:11:22.885Z",
   "conferences": [
     {
       "id": "S001",
@@ -17759,7 +17759,7 @@
           },
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/conll.yml",
-          "url": "https://www.conll.org/",
+          "url": "https://www.conll.org/2026",
           "event": "July 3 - 4, 2026",
           "place": "San Diego, California, United States",
           "notification": {
@@ -17797,7 +17797,7 @@
           },
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/conll.yml",
-          "url": "https://conll.org/",
+          "url": "https://www.conll.org/2027",
           "event": "August 18-19, 2027",
           "place": "Kyoto, Japan",
           "notification": {
