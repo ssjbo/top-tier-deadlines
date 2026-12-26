@@ -577,5 +577,61 @@
     },
     "at": "2026-12-25T20:18:35.970Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DB/sigkdd.yml"
+  },
+  {
+    "id": "S045",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-04-06T11:59:59.000Z",
+      "local": "2027-04-05 23:59:59",
+      "zone": "UTC-12"
+    },
+    "at": "2026-12-26T09:00:26.336Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/emnlp.yml"
+  },
+  {
+    "id": "S119",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-03-09T11:59:59.000Z",
+      "local": "2027-03-08 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-26T09:00:26.336Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/ismar.yml"
+  },
+  {
+    "id": "S119",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-16T11:59:59.000Z",
+      "local": "2027-03-15 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-26T09:00:26.336Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/CG/ismar.yml"
+  },
+  {
+    "id": "S147",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-19T11:59:59.000Z",
+      "local": "2027-03-18 23:59:59",
+      "zone": "UTC-12"
+    },
+    "at": "2026-12-26T09:00:26.336Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/conll.yml"
   }
 ]
