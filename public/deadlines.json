@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-26T19:11:22.885Z",
+  "collectedAt": "2026-12-27T19:15:56.160Z",
   "conferences": [
     {
       "id": "S001",
@@ -17987,6 +17987,12 @@
           "url": "https://dis.acm.org/2027/",
           "event": "June 28 - July 2, 2027",
           "place": "Stockholm, Sweden",
+          "notification": {
+            "utc": "2027-03-20T11:59:59.000Z",
+            "local": "2027-03-19 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/HI/dis.yml"
+          },
           "eventStart": "2027-06-28",
           "eventEnd": "2027-07-02",
           "placeKo": "스웨덴 스톡홀름",
