@@ -633,5 +633,61 @@
     },
     "at": "2026-12-26T09:00:26.336Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/conll.yml"
+  },
+  {
+    "id": "S092",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-03-23T11:59:59.000Z",
+      "local": "2027-03-22 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-30T09:00:22.658Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/codesisss.yml"
+  },
+  {
+    "id": "S092",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-30T11:59:59.000Z",
+      "local": "2027-03-29 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-30T09:00:22.658Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/codesisss.yml"
+  },
+  {
+    "id": "S101",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-03-23T11:59:59.000Z",
+      "local": "2027-03-22 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-30T09:00:22.658Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/emsoft.yml"
+  },
+  {
+    "id": "S101",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-30T11:59:59.000Z",
+      "local": "2027-03-29 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-30T09:00:22.658Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/emsoft.yml"
   }
 ]

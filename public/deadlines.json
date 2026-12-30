@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-27T19:15:56.160Z",
+  "collectedAt": "2026-12-30T09:00:22.658Z",
   "conferences": [
     {
       "id": "S001",
@@ -601,6 +601,12 @@
           "url": "https://www.sigsac.org/ccs/CCS2027/",
           "event": "October 11-15, 2027",
           "place": "Atlanta, USA",
+          "notification": {
+            "utc": "2027-04-15T11:59:59.000Z",
+            "local": "2027-04-14 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/ccs.yml"
+          },
           "eventStart": "2027-10-11",
           "eventEnd": "2027-10-15",
           "placeKo": "미국 애틀랜타",
@@ -631,6 +637,12 @@
           "url": "https://www.sigsac.org/ccs/CCS2027/",
           "event": "October 11-15, 2027",
           "place": "Atlanta, USA",
+          "notification": {
+            "utc": "2027-07-15T11:59:59.000Z",
+            "local": "2027-07-14 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SC/ccs.yml"
+          },
           "eventStart": "2027-10-11",
           "eventEnd": "2027-10-15",
           "placeKo": "미국 애틀랜타",
@@ -11744,32 +11756,6 @@
       ],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "CFP March 30; portal March 31 upload scope unconfirmed",
-          "paper": null,
-          "abstract": {
-            "utc": "2025-03-31T11:59:59.000Z",
-            "local": "2025-03-30 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/codesisss.yml",
-          "url": "https://2025.esweek.org/",
-          "event": "September 29-October 1, 2025",
-          "place": "Taipei, Taiwan",
-          "eventStart": "2025-09-29",
-          "eventEnd": "2025-10-01",
-          "placeKo": "대만 타이베이",
-          "hosts": [
-            {
-              "code": "TW",
-              "city": "타이베이",
-              "lon": 121.5264,
-              "lat": 25.0531
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -11798,27 +11784,31 @@
               "lat": 41.3888
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-03-31T11:59:59.000Z",
-            "local": "2027-03-30 23:59:59",
+            "utc": "2027-03-30T11:59:59.000Z",
+            "local": "2027-03-29 23:59:59",
             "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-03-24T11:59:59.000Z",
-            "local": "2027-03-23 23:59:59",
+            "utc": "2027-03-23T11:59:59.000Z",
+            "local": "2027-03-22 23:59:59",
             "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/codesisss.yml",
           "url": "https://esweek.org/codes_isss_cfp/",
           "event": "October 10-15, 2027",
-          "place": "Long Beach, CA, USA",
+          "place": "Long Beach, California, USA",
+          "notification": {
+            "utc": "2027-07-17T11:59:59.000Z",
+            "local": "2027-07-16 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/codesisss.yml"
+          },
           "eventStart": "2027-10-10",
           "eventEnd": "2027-10-15",
           "placeKo": "미국 롱비치",
@@ -11829,11 +11819,11 @@
               "lon": -118.1892,
               "lat": 33.767
             }
-          ],
-          "meetingSource": "https://esweek.org/"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S093",
@@ -12861,36 +12851,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-03-31T11:59:59.000Z",
-            "local": "2025-03-30 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-03-24T11:59:59.000Z",
-            "local": "2025-03-23 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/emsoft.yml",
-          "url": "https://esweek.org/emsoft/",
-          "event": "September 29 - October 1, 2025",
-          "place": "TAIPEI, TAIWAN",
-          "eventStart": "2025-09-29",
-          "eventEnd": "2025-10-01",
-          "placeKo": "대만 타이베이",
-          "hosts": [
-            {
-              "code": "TW",
-              "city": "타이베이",
-              "lon": 121.5264,
-              "lat": 25.0531
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -12919,27 +12879,31 @@
               "lat": 41.3888
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-03-31T11:59:59.000Z",
-            "local": "2027-03-30 23:59:59",
+            "utc": "2027-03-30T11:59:59.000Z",
+            "local": "2027-03-29 23:59:59",
             "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-03-24T11:59:59.000Z",
-            "local": "2027-03-23 23:59:59",
+            "utc": "2027-03-23T11:59:59.000Z",
+            "local": "2027-03-22 23:59:59",
             "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/emsoft.yml",
           "url": "https://esweek.org/emsoft/",
           "event": "October 10-15, 2027",
-          "place": "Long Beach, CA, USA",
+          "place": "Long Beach, California, USA",
+          "notification": {
+            "utc": "2027-07-17T11:59:59.000Z",
+            "local": "2027-07-16 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/emsoft.yml"
+          },
           "eventStart": "2027-10-10",
           "eventEnd": "2027-10-15",
           "placeKo": "미국 롱비치",
@@ -12950,11 +12914,11 @@
               "lon": -118.1892,
               "lat": 33.767
             }
-          ],
-          "meetingSource": "https://esweek.org/"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S102",
