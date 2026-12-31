@@ -689,5 +689,61 @@
     },
     "at": "2026-12-30T09:00:22.658Z",
     "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/emsoft.yml"
+  },
+  {
+    "id": "S064",
+    "year": 2027,
+    "slot": 1,
+    "kind": "abstract",
+    "before": null,
+    "after": {
+      "utc": "2027-02-03T11:59:59.000Z",
+      "local": "2027-02-02 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-31T21:00:41.669Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/podc.yml"
+  },
+  {
+    "id": "S064",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-02-09T11:59:59.000Z",
+      "local": "2027-02-08 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-31T21:00:41.669Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/podc.yml"
+  },
+  {
+    "id": "S115",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-04T11:59:59.000Z",
+      "local": "2027-03-03 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-31T21:00:41.669Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/icws.yml"
+  },
+  {
+    "id": "S143",
+    "year": 2027,
+    "slot": 1,
+    "kind": "paper",
+    "before": null,
+    "after": {
+      "utc": "2027-03-04T11:59:59.000Z",
+      "local": "2027-03-03 23:59:59",
+      "zone": "AoE"
+    },
+    "at": "2026-12-31T21:00:41.669Z",
+    "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/cloud.yml"
   }
 ]

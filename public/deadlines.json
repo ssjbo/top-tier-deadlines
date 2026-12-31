@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-30T09:00:22.658Z",
+  "collectedAt": "2026-12-31T21:00:41.669Z",
   "conferences": [
     {
       "id": "S001",
@@ -8271,33 +8271,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-02-09T11:59:59.000Z",
-            "local": "2025-02-08 23:59:59",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-02-05T11:59:59.000Z",
-            "local": "2025-02-04 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/podc.yml",
-          "url": "https://www.podc.org/podc2025/",
-          "event": "June 17-19, 2025",
-          "place": "Santa María Huatulco, Mexico",
-          "eventStart": "2025-06-17",
-          "eventEnd": "2025-06-19",
-          "placeKo": "멕시코 산타마리아우아툴코",
-          "hosts": [
-            {
-              "code": "MX"
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -8326,27 +8299,25 @@
               "lat": 51.4316
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-02-17T11:59:59.000Z",
-            "local": "2027-02-16 23:59:59",
+            "utc": "2027-02-09T11:59:59.000Z",
+            "local": "2027-02-08 23:59:59",
             "zone": "AoE"
           },
           "abstract": {
-            "utc": "2027-02-12T11:59:59.000Z",
-            "local": "2027-02-11 23:59:59",
+            "utc": "2027-02-03T11:59:59.000Z",
+            "local": "2027-02-02 23:59:59",
             "zone": "AoE"
           },
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/DS/podc.yml",
-          "url": "https://www.podc.org/podc2026/",
+          "url": "https://www.podc.org/podc2027/",
           "event": "June 21-25, 2027",
-          "place": "Reykjavik, Iceland",
+          "place": "Reykjavik University, Reykjavik, Iceland",
           "eventStart": "2027-06-21",
           "eventEnd": "2027-06-25",
           "placeKo": "아이슬란드 레이캬비크",
@@ -8357,11 +8328,11 @@
               "lon": -21.8954,
               "lat": 64.1355
             }
-          ],
-          "meetingSource": "https://www.podc.org/podc2027/"
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S065",
@@ -14330,36 +14301,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-03-11T11:00:00.000Z",
-            "local": "2025-03-10 23:00:00",
-            "zone": "AoE"
-          },
-          "abstract": {
-            "utc": "2025-02-25T11:59:59.000Z",
-            "local": "2025-02-24 23:59:59",
-            "zone": "AoE"
-          },
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/icws.yml",
-          "url": "https://services.conferences.computer.org/2025/icws-2025/",
-          "event": "July 8-12, 2025",
-          "place": "Helsinki, Finland",
-          "eventStart": "2025-07-08",
-          "eventEnd": "2025-07-12",
-          "placeKo": "핀란드 헬싱키",
-          "hosts": [
-            {
-              "code": "FI",
-              "city": "헬싱키",
-              "lon": 24.9354,
-              "lat": 60.1695
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -14384,30 +14325,39 @@
               "lat": -33.8678
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-03-23T11:59:59.000Z",
-            "local": "2027-03-22 23:59:59",
+            "utc": "2027-03-04T11:59:59.000Z",
+            "local": "2027-03-03 23:59:59",
             "zone": "AoE"
           },
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/icws.yml",
-          "url": "https://services.conferences.computer.org/2026/icws/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "url": "https://services.conferences.computer.org/2027/icws-2027/",
+          "event": "July 5-9, 2027",
+          "place": "Abu Dhabi, UAE",
+          "notification": {
+            "utc": "2027-05-11T11:59:59.000Z",
+            "local": "2027-05-10 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/SE/icws.yml"
+          },
+          "eventStart": "2027-07-05",
+          "eventEnd": "2027-07-09",
+          "placeKo": "아랍에미리트 Abu Dhabi",
+          "hosts": [
+            {
+              "code": "AE"
+            }
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S116",
@@ -17287,32 +17237,6 @@
       "aliases": [],
       "rounds": [
         {
-          "year": 2025,
-          "slot": 1,
-          "label": "",
-          "paper": {
-            "utc": "2025-03-11T11:00:00.000Z",
-            "local": "2025-03-10 23:00:00",
-            "zone": "AoE"
-          },
-          "abstract": null,
-          "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/cloud.yml",
-          "url": "https://services.conferences.computer.org/2025/cloud/",
-          "event": "July 8-11, 2025",
-          "place": "Helsinki, Finland",
-          "eventStart": "2025-07-08",
-          "eventEnd": "2025-07-11",
-          "placeKo": "핀란드 헬싱키",
-          "hosts": [
-            {
-              "code": "FI",
-              "city": "헬싱키",
-              "lon": 24.9354,
-              "lat": 60.1695
-            }
-          ]
-        },
-        {
           "year": 2026,
           "slot": 1,
           "label": "",
@@ -17337,30 +17261,39 @@
               "lat": -33.8678
             }
           ]
-        }
-      ],
-      "estimates": [
+        },
         {
           "year": 2027,
           "slot": 1,
           "label": "",
           "paper": {
-            "utc": "2027-03-23T11:00:00.000Z",
-            "local": "2027-03-22 23:00:00",
+            "utc": "2027-03-04T11:59:59.000Z",
+            "local": "2027-03-03 23:59:59",
             "zone": "AoE"
           },
           "abstract": null,
           "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/cloud.yml",
-          "url": "https://services.conferences.computer.org/2026/cloud/",
-          "event": "",
-          "place": "",
-          "eventStart": null,
-          "eventEnd": null,
-          "placeKo": "",
-          "hosts": []
+          "url": "https://services.conferences.computer.org/2027/cloud-2027/",
+          "event": "July 5-9, 2027",
+          "place": "Abu Dhabi, UAE",
+          "notification": {
+            "utc": "2027-05-11T11:59:59.000Z",
+            "local": "2027-05-10 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/MX/cloud.yml"
+          },
+          "eventStart": "2027-07-05",
+          "eventEnd": "2027-07-09",
+          "placeKo": "아랍에미리트 Abu Dhabi",
+          "hosts": [
+            {
+              "code": "AE"
+            }
+          ]
         }
       ],
-      "status": "예상"
+      "estimates": [],
+      "status": "확정"
     },
     {
       "id": "S144",
@@ -19318,6 +19251,12 @@
           "url": "https://www.icwsm.org/2027/",
           "event": "TBD",
           "place": "Edinburgh, Scotland",
+          "notification": {
+            "utc": "2027-03-16T11:59:59.000Z",
+            "local": "2027-03-15 23:59:59",
+            "zone": "AoE",
+            "source": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/HI/icwsm.yml"
+          },
           "eventStart": null,
           "eventEnd": null,
           "placeKo": "영국 에든버러",
